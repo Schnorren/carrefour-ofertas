@@ -1,0 +1,13 @@
+{
+  "name": "carrefour-ofertas",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Varre o Mercado Carrefour, guarda todos os produtos e mostra descontos e promoções com filtros e ordenação de verdade.",
+  "scripts": {
+    "start": "node src/servidor.js",
+    "varrer": "node src/varrer.js",
+    "abrir": "node src/abrir.js",
+    "regerar": "node src/regerar.js"
+  }
+}

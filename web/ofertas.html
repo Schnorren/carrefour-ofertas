@@ -1,0 +1,808 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ofertas do Mercado Carrefour</title>
+<style>
+  :root {
+    --fundo: #f5f6f8; --painel: #fff; --borda: #e2e5ea; --texto: #1d2230; --suave: #5d6576;
+    --acento: #1f5fd6; --acento-claro: #e8f0ff; --verde: #0d8a4f; --verde-claro: #e3f6ec;
+    --roxo: #6a2bd9; --roxo-claro: #f0e8ff; --laranja: #c25400; --laranja-claro: #fff0e2;
+    --azul: #0b6e8a; --azul-claro: #e0f4f9;
+    --raio: 10px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--fundo); color: var(--texto); }
+  header { background: var(--painel); border-bottom: 1px solid var(--borda); padding: 12px 20px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; position: sticky; top: 0; z-index: 5; }
+  header h1 { font-size: 17px; margin: 0; }
+  header .meta { color: var(--suave); font-size: 12.5px; }
+  header input[type=search] { flex: 1; min-width: 220px; padding: 9px 12px; border: 1px solid var(--borda); border-radius: 8px; font-size: 14px; }
+  .layout { display: grid; grid-template-columns: 300px 1fr; gap: 16px; padding: 16px 20px; align-items: start; }
+  @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
+  aside { background: var(--painel); border: 1px solid var(--borda); border-radius: var(--raio); padding: 14px; position: sticky; top: 70px; max-height: calc(100vh - 86px); overflow: auto; }
+  aside h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--suave); margin: 16px 0 8px; }
+  aside h2:first-child { margin-top: 0; }
+  label { display: flex; align-items: center; gap: 7px; margin: 5px 0; cursor: pointer; }
+  select, input[type=number], input[type=text] { width: 100%; padding: 7px 8px; border: 1px solid var(--borda); border-radius: 7px; font-size: 13.5px; background: #fff; }
+  .linha { display: flex; gap: 8px; align-items: center; }
+  .linha > * { flex: 1; }
+  .faixa { display: flex; align-items: center; gap: 10px; }
+  .faixa input { flex: 1; }
+  .faixa output { min-width: 44px; font-weight: 600; text-align: right; }
+  .ajuda { color: var(--suave); font-size: 12px; margin: 2px 0 6px; }
+  .seg { display: flex; border: 1px solid var(--borda); border-radius: 7px; overflow: hidden; }
+  .seg button { flex: 1; border: 0; background: #fff; padding: 6px; cursor: pointer; font-size: 12.5px; color: var(--suave); }
+  .seg button.ativo { background: var(--acento); color: #fff; }
+  .seg button b { font-size: 13.5px; }
+  .seg.apagado { opacity: .45; }
+  .combinar { display: flex; align-items: center; gap: 8px; background: var(--acento-claro); border: 1px solid #c9dafc; border-radius: 999px; padding: 3px 4px 3px 12px; font-size: 12.5px; }
+  .combinar .seg { border-radius: 999px; }
+  .combinar .seg button { padding: 4px 12px; }
+  .atalhos { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { border: 1px solid var(--borda); background: #fff; border-radius: 999px; padding: 5px 10px; font-size: 12.5px; cursor: pointer; }
+  .chip:hover { border-color: var(--acento); color: var(--acento); }
+  .chip .x { margin-left: 6px; color: var(--suave); }
+  .btn { border: 1px solid var(--borda); background: #fff; border-radius: 7px; padding: 7px 10px; cursor: pointer; font-size: 13px; }
+  .btn.primario { background: var(--acento); border-color: var(--acento); color: #fff; }
+  .barra { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+  .barra .total { font-weight: 600; font-size: 15px; margin-right: auto; }
+  .barra select { width: auto; }
+  .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+  .card { background: var(--painel); border: 1px solid var(--borda); border-radius: var(--raio); padding: 10px; display: flex; flex-direction: column; gap: 6px; position: relative; }
+  .card img { width: 100%; aspect-ratio: 1; object-fit: contain; background: #fff; }
+  .card .nome { font-size: 13px; line-height: 1.3; color: var(--texto); text-decoration: none; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; min-height: 3.9em; }
+  .card .nome:hover { color: var(--acento); text-decoration: underline; }
+  .card .marca, .card .cat { font-size: 11.5px; color: var(--suave); }
+  .selos { display: flex; flex-wrap: wrap; gap: 4px; min-height: 22px; }
+  .selo { font-size: 11.5px; font-weight: 700; border-radius: 5px; padding: 2px 6px; }
+  .selo.desc { background: var(--verde-claro); color: var(--verde); }
+  .selo.promo { background: var(--roxo-claro); color: var(--roxo); }
+  .selo.atacado { background: var(--laranja-claro); color: var(--laranja); }
+  .selo.regional { background: var(--azul-claro); color: var(--azul); }
+  .semcep { font-size: 12px; color: var(--azul); }
+  .semcep s { color: var(--suave); }
+  .selo.lojas { background: #fdeaf3; color: #a3175c; }
+  .porloja { font-size: 12px; color: var(--suave); border-top: 1px dashed var(--borda); margin-top: 4px; padding-top: 4px; }
+  .porloja div { display: flex; justify-content: space-between; gap: 6px; }
+  .porloja .esta { color: var(--texto); font-weight: 700; }
+  .porloja .sem { text-decoration: line-through; }
+  .loja-nome { font-size: 11.5px; font-weight: 600; color: #a3175c; }
+  .selo.outro { background: #eef0f3; color: var(--suave); }
+  .selo.indisp { background: #fde8e8; color: #b42318; }
+  .precos { margin-top: auto; }
+  .de { color: var(--suave); text-decoration: line-through; font-size: 12px; }
+  .por { font-size: 18px; font-weight: 700; }
+  .efetivo { font-size: 12px; color: var(--roxo); font-weight: 600; }
+  .economia { font-size: 12px; color: var(--verde); }
+  table { width: 100%; border-collapse: collapse; background: var(--painel); border: 1px solid var(--borda); border-radius: var(--raio); overflow: hidden; }
+  th, td { padding: 7px 9px; border-bottom: 1px solid var(--borda); text-align: left; font-size: 13px; vertical-align: middle; }
+  th { background: #fafbfc; font-size: 12px; color: var(--suave); cursor: pointer; white-space: nowrap; user-select: none; }
+  th:hover { color: var(--acento); }
+  td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  td img { width: 40px; height: 40px; object-fit: contain; }
+  td:nth-child(2) { min-width: 260px; }
+  td.promo-col { white-space: nowrap; font-size: 12px; }
+  .rolagem { overflow-x: auto; border-radius: var(--raio); }
+  main { min-width: 0; }
+  td a { color: var(--texto); }
+  .mais { display: block; margin: 16px auto; }
+  .vazio { text-align: center; color: var(--suave); padding: 50px 0; }
+  .salvos { display: flex; flex-direction: column; gap: 4px; }
+  .salvos .item { display: flex; gap: 6px; align-items: center; }
+  .salvos .item button:first-child { flex: 1; text-align: left; }
+  dialog { border: 1px solid var(--borda); border-radius: var(--raio); }
+  #dlgLojas { width: min(720px, 94vw); max-height: 88vh; padding: 0; }
+  #dlgLojas::backdrop { background: rgba(20, 25, 40, .45); }
+  .dlg-topo { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 1px solid var(--borda); position: sticky; top: 0; background: #fff; z-index: 1; }
+  .dlg-topo h2 { margin: 0; font-size: 16px; }
+  #dlgCorpo { padding: 12px 18px 18px; }
+  #dlgCorpo h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--suave); margin: 14px 0 4px; }
+  #dlgCorpo h4 { font-size: 12.5px; margin: 10px 0 2px; }
+  #dlgCorpo label { align-items: flex-start; }
+  #dlgCorpo label small { display: block; color: var(--suave); font-size: 11.5px; }
+  .badge { font-size: 11px; border-radius: 999px; padding: 1px 8px; background: var(--verde-claro); color: var(--verde); white-space: nowrap; margin-left: auto; }
+  .badge.tira { background: #fde8e8; color: #b42318; }
+  .badge.le { background: var(--acento-claro); color: var(--acento); }
+  .dlg-rodape { position: sticky; bottom: 0; background: #fff; border-top: 1px solid var(--borda); margin: 14px -18px -18px; padding: 12px 18px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .dlg-rodape .resumo { flex: 1; font-size: 13px; }
+  #dlgCorpo pre { background: #0f1420; color: #d6deeb; font-size: 11.5px; padding: 10px; border-radius: 8px; max-height: 300px; overflow: auto; white-space: pre-wrap; }
+  .erro { color: #b42318; }
+  #btnLojas { flex: 0 0 auto; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Ofertas do Mercado Carrefour</h1>
+  <button class="btn primario" id="btnLojas" type="button">Lojas…</button>
+  <span class="meta" id="meta"></span>
+  <input type="search" id="busca" placeholder="Buscar produto ou marca (ex.: cerveja lata, omo, picanha)" autocomplete="off">
+</header>
+
+<div class="layout">
+  <aside>
+    <div id="secaoLojas">
+      <h2>Lojas</h2>
+      <div id="lojas"></div>
+      <div class="ajuda">Nenhuma marcada = todas. Cada produto aparece uma vez, com o menor preço entre as lojas marcadas.</div>
+    </div>
+
+    <h2>Atalhos</h2>
+    <div class="atalhos" id="atalhos"></div>
+
+    <h2>Filtros salvos</h2>
+    <div class="salvos" id="salvos"></div>
+    <div class="linha" style="margin-top:6px">
+      <input type="text" id="nomeFiltro" placeholder="Nome do filtro atual">
+      <button class="btn" id="salvarFiltro" style="flex:0">Salvar</button>
+    </div>
+
+    <h2>Tipo de oferta</h2>
+    <div class="ajuda" style="margin-top:0">Marcando mais de um, o produto precisa ter:</div>
+    <div class="seg" id="modoTipo" style="margin-bottom:8px">
+      <button data-v="ou" class="ativo" title="Aparece o produto que tiver pelo menos um dos tipos marcados"><b>OU</b> — qualquer um</button>
+      <button data-v="e" title="Só aparece o produto que tiver todos os tipos marcados ao mesmo tempo"><b>E</b> — todos juntos</button>
+    </div>
+    <label><input type="checkbox" name="tipo" value="desconto"> Desconto no preço</label>
+    <div class="faixa" style="padding-left:24px"><span class="ajuda" style="margin:0;flex:0">mín.</span><input type="range" id="descPrecoMin" min="0" max="80" step="5" value="0"><output id="descPrecoMinOut">0%</output></div>
+    <div id="tipoLojas">
+      <label><input type="checkbox" name="tipo" value="lojas"> Mais barato que nas outras lojas</label>
+      <div class="faixa" style="padding-left:24px"><span class="ajuda" style="margin:0;flex:0">mín.</span><input type="range" id="lojasMin" min="0" max="80" step="5" value="0"><output id="lojasMinOut">0%</output></div>
+      <div class="ajuda" style="padding-left:24px">Preço da loja menor que o da mais barata entre as outras lojas marcadas.</div>
+    </div>
+    <label><input type="checkbox" name="tipo" value="regional"> Mais barato que sem CEP <span class="ajuda" style="margin:0" id="qtdRegional"></span></label>
+    <div class="faixa" style="padding-left:24px"><span class="ajuda" style="margin:0;flex:0">mín.</span><input type="range" id="regMin" min="0" max="80" step="5" value="0"><output id="regMinOut">0%</output></div>
+    <div class="ajuda" style="padding-left:24px" id="ajudaRegional">Preço da loja menor que o do site sem CEP. O site não mostra isso como desconto.</div>
+    <label><input type="checkbox" name="tipo" value="leve-pague"> Leve X Pague Y</label>
+    <label><input type="checkbox" name="tipo" value="n-unidade"> Xª unidade com % off</label>
+    <label><input type="checkbox" name="tipo" value="a-partir-de"> Mais barato a partir de N un.</label>
+    <label><input type="checkbox" name="tipo" value="leve-por"> Leve N por R$</label>
+    <label><input type="checkbox" name="tipo" value="cartao"> % off no cartão Carrefour</label>
+    <label><input type="checkbox" name="tipo" value="compre-junto"> Compre junto</label>
+    <div style="margin-top:8px">
+      <select id="regra"><option value="">Qualquer regra de “leve mais”</option></select>
+    </div>
+
+    <h2>Desconto total mínimo</h2>
+    <div class="faixa"><input type="range" id="descMin" min="0" max="90" step="5" value="0"><output id="descMinOut">0%</output></div>
+    <div class="ajuda">Vale para todos os produtos e conta as promoções de quantidade: Leve 4 Pague 2 = 50% por unidade, somado ao desconto do preço. Quando o preço sem CEP é maior que o "de" da loja, ele vira a base do desconto.</div>
+
+    <h2>Tipo de produto</h2>
+    <select id="departamento"></select>
+    <div style="height:6px"></div>
+    <select id="categoria"></select>
+    <div style="height:6px"></div>
+    <select id="subcategoria"></select>
+    <div style="height:6px"></div>
+    <input type="text" id="marca" list="marcas" placeholder="Marca (qualquer)">
+    <datalist id="marcas"></datalist>
+
+    <h2>Preço (R$)</h2>
+    <div class="linha">
+      <input type="number" id="precoMin" min="0" step="0.5" placeholder="mín.">
+      <input type="number" id="precoMax" min="0" step="0.5" placeholder="máx.">
+    </div>
+
+    <h2>Outros</h2>
+    <label><input type="checkbox" id="soDisponiveis" checked> Só com estoque</label>
+    <label><input type="checkbox" id="soCarrefour"> Só vendido pelo Carrefour</label>
+    <label><input type="checkbox" id="esconderRemedios" checked> Esconder remédios <span class="ajuda" style="margin:0" id="qtdRemedios"></span></label>
+    <div class="ajuda" style="padding-left:24px">Drogaria › Medicamentos. Aparecem se você escolher o departamento Drogaria.</div>
+
+    <div style="margin-top:16px" class="linha">
+      <button class="btn" id="limpar">Limpar tudo</button>
+      <button class="btn" id="exportar">Baixar CSV</button>
+    </div>
+  </aside>
+
+  <main>
+    <div class="barra">
+      <span class="total" id="total"></span>
+      <span>Ordenar por</span>
+      <select id="ordem1"></select>
+      <span>depois por</span>
+      <select id="ordem2"></select>
+      <div class="seg" id="vista" style="width:150px">
+        <button data-v="grade" class="ativo">Grade</button>
+        <button data-v="tabela">Tabela</button>
+      </div>
+    </div>
+    <div class="atalhos" id="ativos" style="margin-bottom:12px"></div>
+    <div id="resultado"></div>
+    <button class="btn mais" id="mais">Mostrar mais</button>
+  </main>
+</div>
+
+<dialog id="dlgLojas">
+  <div class="dlg-topo"><h2>Escolher lojas</h2><button class="btn" type="button" id="dlgFechar">✕</button></div>
+  <div id="dlgCorpo"></div>
+</dialog>
+
+<script>
+// ---------- escolher e carregar lojas (precisa do npm start) ----------
+(() => {
+  const q = (s) => document.querySelector(s);
+  const dlg = q('#dlgLojas'), corpo = q('#dlgCorpo'), botao = q('#btnLojas');
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const quando = (s) => (s ? new Date(s).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) : '');
+  const servidor = location.protocol.startsWith('http');
+  const api = async (caminho, corpoJson) => {
+    const r = await fetch(caminho, corpoJson ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpoJson) } : undefined);
+    const j = await r.json();
+    if (!r.ok && r.status !== 202) throw new Error(j.erro || `HTTP ${r.status}`);
+    return j;
+  };
+  let info = null, relogio = null;
+
+  async function abrir() {
+    if (!dlg.open) dlg.showModal();
+    if (!servidor) {
+      corpo.innerHTML = '<p>Para escolher e carregar lojas pela tela, rode no terminal:</p><pre>npm start</pre><p>A tela abre sozinha em <b>http://localhost:3210</b>.</p>';
+      return;
+    }
+    corpo.innerHTML = '<p>Buscando a lista de lojas no site…</p>';
+    try {
+      const v = await api('/api/varredura');
+      if (v.rodando) return acompanhar();
+      info = await api('/api/lojas');
+      lista(v);
+    } catch (erro) {
+      corpo.innerHTML = `<p class="erro">Não deu para buscar as lojas: ${esc(erro.message)}</p>`;
+    }
+  }
+
+  function lista(v) {
+    const grupos = new Map();
+    for (const l of info.lojas) {
+      const k = l.soManter ? 'Outros locais carregados' : l.uf;
+      if (!grupos.has(k)) grupos.set(k, new Map());
+      const cid = grupos.get(k);
+      if (!cid.has(l.cidade)) cid.set(l.cidade, []);
+      cid.get(l.cidade).push(l);
+    }
+    const falhou = v.fim && v.codigo !== 0;
+    corpo.innerHTML = `
+      ${falhou ? `<p class="erro">A última varredura parou (${esc(quando(v.fim))}).</p><pre>${esc(v.log.slice(-8).join('\n'))}</pre>
+        ${info.temProgresso ? '<p><button class="btn primario" type="button" id="dlgContinuar">Continuar de onde parou</button></p>' : ''}` : ''}
+      <p class="ajuda" style="margin-top:0">Lojas de retirada do site em ${esc(info.ufs.join(' e '))}. Marque as que quer na tela: as novas são lidas
+        (~${info.minPorLoja} min cada), as já carregadas ficam como estão e as desmarcadas saem.</p>
+      <div class="linha" style="margin-bottom:6px"><button class="btn" type="button" data-todas="1" style="flex:0">Marcar todas</button><button class="btn" type="button" data-todas="0" style="flex:0">Desmarcar todas</button><span></span></div>
+      ${[...grupos].map(([uf, cidades]) => `<h3>${esc(uf)}</h3>${[...cidades].map(([cidade, lojas]) => `
+        ${cidade ? `<h4>${esc(cidade)}</h4>` : ''}
+        ${lojas.map((l) => `<label><input type="checkbox" name="dl" value="${esc(l.id)}" ${l.carregada ? 'checked' : ''}>
+          <span style="flex:1">${esc(l.nome)}<small>${esc(l.endereco)}</small></span>
+          <span class="badge" data-badge="${esc(l.id)}"></span></label>`).join('')}`).join('')}`).join('')}
+      <h3>Opções</h3>
+      <label><input type="checkbox" id="dlgAtualizar"> Ler de novo as lojas já carregadas (preços de hoje)</label>
+      <label><input type="checkbox" id="dlgComparar" checked> Comparar com o preço sem CEP (~${info.minPorLoja} min a mais)</label>
+      <div class="dlg-rodape"><span class="resumo" id="dlgResumo"></span><button class="btn primario" type="button" id="dlgCarregar">Carregar</button></div>`;
+    corpo.onchange = resumo;
+    corpo.onclick = (e) => {
+      const t = e.target.closest('[data-todas]');
+      if (t) { corpo.querySelectorAll('input[name=dl]').forEach((i) => (i.checked = t.dataset.todas === '1')); resumo(); }
+      if (e.target.id === 'dlgCarregar') carregar();
+      if (e.target.id === 'dlgContinuar') continuar();
+    };
+    resumo();
+  }
+
+  function escolha() {
+    const marcadas = new Set([...corpo.querySelectorAll('input[name=dl]:checked')].map((i) => i.value));
+    const atualizar = q('#dlgAtualizar').checked;
+    const ler = [], manter = [], tirar = [];
+    for (const l of info.lojas) {
+      if (marcadas.has(l.id)) (l.carregada && (!atualizar || l.soManter) ? manter : ler).push(l.id);
+      else if (l.carregada) tirar.push(l.id);
+    }
+    return { ler, manter, tirar, comparar: q('#dlgComparar').checked };
+  }
+
+  function resumo() {
+    const { ler, manter, tirar, comparar } = escolha();
+    for (const l of info.lojas) {
+      const b = corpo.querySelector(`[data-badge="${CSS.escape(l.id)}"]`);
+      const [cls, txt] = ler.includes(l.id) ? ['le', l.carregada ? 'ler de novo' : 'vai ler']
+        : tirar.includes(l.id) ? ['tira', 'sai da tela']
+        : l.carregada ? ['', `carregada ${quando(l.atualizadoEm)}`] : [null, ''];
+      b.className = `badge ${cls ?? ''}`; b.textContent = txt; b.hidden = cls === null;
+    }
+    const min = ler.length ? ler.length * info.minPorLoja + (comparar ? info.minPorLoja : 0) : 0;
+    const partes = [];
+    if (ler.length) partes.push(`<b>Lê ${ler.length} loja${ler.length > 1 ? 's' : ''}</b> (~${min} min)`);
+    if (manter.length) partes.push(`mantém ${manter.length}`);
+    if (tirar.length) partes.push(`tira ${tirar.length}`);
+    q('#dlgResumo').innerHTML = partes.join(' · ') || 'Nada a mudar.';
+    q('#dlgCarregar').disabled = !ler.length && !tirar.length;
+    q('#dlgCarregar').textContent = ler.length ? 'Carregar' : 'Aplicar';
+  }
+
+  async function carregar() {
+    const { ler, manter, comparar } = escolha();
+    q('#dlgCarregar').disabled = true;
+    try {
+      const r = await api('/api/carregar', { ler, manter, comparar });
+      if (r.feito) return location.reload();
+      acompanhar();
+    } catch (erro) {
+      q('#dlgResumo').innerHTML = `<span class="erro">${esc(erro.message)}</span>`;
+    }
+  }
+
+  async function continuar() {
+    try { await api('/api/continuar', {}); acompanhar(); } catch (erro) { alert(erro.message); }
+  }
+
+  // Mostra o andamento; segue consultando mesmo com a janela fechada.
+  function acompanhar() {
+    clearInterval(relogio);
+    const passo = async () => {
+      let v;
+      try { v = await api('/api/varredura'); } catch { return; }
+      const lojas = v.log.filter((l) => l.startsWith('=== ')).length;
+      botao.textContent = v.rodando ? `Lojas… (carregando${lojas ? ` · etapa ${lojas}` : ''})` : 'Lojas…';
+      if (dlg.open) {
+        const decorrido = Math.round((Date.now() - new Date(v.inicio)) / 60000);
+        corpo.innerHTML = `<p><b>${v.rodando ? 'Carregando' : v.codigo === 0 ? 'Pronto' : 'Parou'}</b> — ${esc(v.descricao)} · ${decorrido} min</p>
+          <p class="ajuda">Pode fechar esta janela e continuar usando a tela; o botão “Lojas…” mostra o andamento.</p>
+          <pre id="dlgLog">${esc(v.log.slice(-40).join('\n'))}</pre>
+          <div class="dlg-rodape"><span class="resumo"></span>${v.rodando ? '<button class="btn" type="button" id="dlgParar">Parar</button>' : ''}</div>`;
+        const pre = q('#dlgLog'); pre.scrollTop = pre.scrollHeight;
+        const parar = q('#dlgParar');
+        if (parar) parar.onclick = async () => { await api('/api/parar', {}); };
+      }
+      if (!v.rodando) {
+        clearInterval(relogio);
+        if (v.codigo === 0) {
+          if (dlg.open) { corpo.insertAdjacentHTML('beforeend', '<p>Recarregando a tela…</p>'); setTimeout(() => location.reload(), 1200); }
+          else botao.textContent = 'Lojas novas prontas — recarregar';
+          botao.dataset.recarregar = '1';
+        } else if (dlg.open) {
+          info = await api('/api/lojas'); lista(v);
+        }
+      }
+    };
+    passo();
+    relogio = setInterval(passo, 2500);
+  }
+
+  botao.addEventListener('click', () => (botao.dataset.recarregar ? location.reload() : abrir()));
+  q('#dlgFechar').addEventListener('click', () => dlg.close());
+  if (servidor) api('/api/varredura').then((v) => v.rodando && acompanhar()).catch(() => {});
+  window.abrirLojas = abrir;
+})();
+</script>
+
+<script>
+const DADOS = /*__DADOS__*/null;
+
+// ---------- utilidades ----------
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => [...document.querySelectorAll(s)];
+const brl = (n) => n == null ? '—' : n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const pct = (n) => `${(Math.round(n * 10) / 10).toLocaleString('pt-BR')}%`;
+const semAcento = (s) => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+if (!DADOS || !DADOS.locais?.length) {
+  document.querySelector('.layout').innerHTML = '<p style="padding:40px">Nenhuma loja carregada ainda. Clique em <b>Lojas…</b>, marque as lojas e carregue.</p>';
+  abrirLojas();
+  throw new Error('sem dados');
+}
+
+// Cálculo das promoções: o mesmo código de src/normalizar.js, embutido.
+const OFERTAS = (() => {
+/*__CALCULO__*/
+return { calcularOfertas };
+})();
+
+// Lojas (ou CEPs) varridas. Cada produto tem `lojas[id]` com o que muda por
+// loja; aqui vira um registro completo por loja em `p._r[id]`.
+const LOCAIS = DADOS.locais;
+const VARIAS = LOCAIS.length > 1;
+const NOME = Object.fromEntries(LOCAIS.map((l) => [l.id, l.nome.replace(/^(hiper|super|market|express|bairro)\s+/i, '')]));
+const CATALOGO = ['id', 'nome', 'marca', 'departamento', 'categoria', 'subcategoria', 'link', 'imagem', 'unidade', 'precoSemCep'];
+const P = DADOS.produtos;
+for (const p of P) {
+  p._busca = semAcento(`${p.nome} ${p.marca}`);
+  p._r = {};
+  for (const [id, l] of Object.entries(p.lojas)) {
+    const r = OFERTAS.calcularOfertas({ ...l, precoSemCep: p.precoSemCep });
+    for (const k of CATALOGO) r[k] = p[k];
+    r._p = p; r._loja = id;
+    r._tipos = new Set(r.promos.map((x) => x.tipo));
+    if (r.descontoPct > 0) r._tipos.add('desconto');
+    if (r.descontoRegionalPct > 0) r._tipos.add('regional');
+    p._r[id] = r;
+  }
+}
+const REGISTROS = P.flatMap((p) => Object.values(p._r));
+const comparados = P.filter((p) => p.precoSemCep != null).length;
+$('#qtdRegional').textContent = `(${P.filter((p) => Object.values(p._r).some((r) => r.descontoRegionalPct > 0)).length.toLocaleString('pt-BR')})`;
+$('#secaoLojas').hidden = !VARIAS;
+$('#tipoLojas').hidden = !VARIAS;
+$('#lojas').innerHTML = LOCAIS.map((l) => `<label title="${esc(l.endereco || l.cep || '')}"><input type="checkbox" name="loja" value="${esc(l.id)}"> ${esc(l.nome)} <span class="ajuda" style="margin:0">(${P.filter((p) => p.lojas[l.id]).length.toLocaleString('pt-BR')})</span></label>`).join('');
+let ATIVAS = LOCAIS.map((l) => l.id);
+if (!comparados) $('#ajudaRegional').textContent = 'Sem dados: rode npm run varrer de novo (sem --sem-comparar) para buscar o preço sem CEP.';
+
+const geradoEm = new Date(DADOS.geradoEm);
+$('#meta').textContent = `${P.length.toLocaleString('pt-BR')} produtos · ${LOCAIS.map((l) => l.nome).join(', ')} · atualizado em ${geradoEm.toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}`;
+
+// ---------- ordenação ----------
+const ORDENS = {
+  descEfetivo: { rotulo: 'Maior desconto (com promoções)', f: (a, b) => b.descontoEfetivoPct - a.descontoEfetivoPct },
+  descPreco: { rotulo: 'Maior desconto no preço', f: (a, b) => b.descontoPct - a.descontoPct },
+  descLojas: { rotulo: 'Mais barato que nas outras lojas', f: (a, b) => (b.descontoLojasPct || 0) - (a.descontoLojasPct || 0) },
+  descRegional: { rotulo: 'Mais barato que sem CEP', f: (a, b) => (b.descontoRegionalPct || 0) - (a.descontoRegionalPct || 0) },
+  economia: { rotulo: 'Maior economia em R$', f: (a, b) => b.economia - a.economia },
+  precoAsc: { rotulo: 'Menor preço', f: (a, b) => (a.preco ?? 1e9) - (b.preco ?? 1e9) },
+  precoDesc: { rotulo: 'Maior preço', f: (a, b) => (b.preco ?? 0) - (a.preco ?? 0) },
+  efetivoAsc: { rotulo: 'Menor preço por un. na promoção', f: (a, b) => (a.precoEfetivo ?? 1e9) - (b.precoEfetivo ?? 1e9) },
+  tipo: { rotulo: 'Tipo de produto (A–Z)', f: (a, b) => `${a.departamento}/${a.categoria}/${a.subcategoria}`.localeCompare(`${b.departamento}/${b.categoria}/${b.subcategoria}`, 'pt-BR') },
+  marca: { rotulo: 'Marca (A–Z)', f: (a, b) => a.marca.localeCompare(b.marca, 'pt-BR') },
+  nome: { rotulo: 'Nome (A–Z)', f: (a, b) => a.nome.localeCompare(b.nome, 'pt-BR') },
+};
+if (!VARIAS) delete ORDENS.descLojas;
+for (const id of ['#ordem1', '#ordem2']) {
+  $(id).innerHTML = (id === '#ordem2' ? '<option value="">—</option>' : '') +
+    Object.entries(ORDENS).map(([k, o]) => `<option value="${k}">${o.rotulo}</option>`).join('');
+}
+
+// ---------- estado ----------
+const PADRAO = {
+  q: '', lojas: [], tipos: [], modoTipo: 'ou', regra: '', descPrecoMin: 0, regMin: 0, lojasMin: 0, descMin: 0,
+  departamento: '', categoria: '', subcategoria: '', marca: '',
+  precoMin: '', precoMax: '', soDisponiveis: true, soCarrefour: false, esconderRemedios: true,
+  ordem1: 'descEfetivo', ordem2: '', vista: 'grade',
+};
+let E = { ...PADRAO };
+let limite = 60;
+
+function lerHash() {
+  try {
+    const h = decodeURIComponent(location.hash.slice(1));
+    if (h) E = { ...PADRAO, ...JSON.parse(h) };
+  } catch {}
+}
+function gravarHash() {
+  const dif = Object.fromEntries(Object.entries(E).filter(([k, v]) => JSON.stringify(v) !== JSON.stringify(PADRAO[k])));
+  history.replaceState(null, '', Object.keys(dif).length ? '#' + encodeURIComponent(JSON.stringify(dif)) : location.pathname);
+}
+
+// ---------- opções dependentes ----------
+function contar(lista, campo) {
+  const m = new Map();
+  for (const p of lista) if (p[campo]) m.set(p[campo], (m.get(p[campo]) || 0) + 1);
+  return [...m].sort((a, b) => a[0].localeCompare(b[0], 'pt-BR'));
+}
+function opcoes(sel, pares, vazio, atual) {
+  $(sel).innerHTML = `<option value="">${vazio}</option>` +
+    pares.map(([v, n]) => `<option value="${esc(v)}" ${v === atual ? 'selected' : ''}>${esc(v)} (${n})</option>`).join('');
+}
+function atualizarOpcoes() {
+  opcoes('#departamento', contar(P, 'departamento'), 'Todos os departamentos', E.departamento);
+  const d = E.departamento ? P.filter((p) => p.departamento === E.departamento) : [];
+  opcoes('#categoria', contar(d, 'categoria'), E.departamento ? 'Todas as categorias' : '— escolha o departamento', E.categoria);
+  $('#categoria').disabled = !E.departamento;
+  const c = E.categoria ? d.filter((p) => p.categoria === E.categoria) : [];
+  opcoes('#subcategoria', contar(c, 'subcategoria'), E.categoria ? 'Todas as subcategorias' : '— escolha a categoria', E.subcategoria);
+  $('#subcategoria').disabled = !E.categoria;
+  const base = c.length ? c : d.length ? d : P;
+  $('#marcas').innerHTML = contar(base, 'marca').map(([m]) => `<option value="${esc(m)}">`).join('');
+}
+const regras = [...new Set(REGISTROS.flatMap((p) => (p.promos || []).filter((x) => x.tipo !== 'compre-junto' && x.tipo !== 'cartao').map((x) => x.tipo === 'a-partir-de' ? `A partir de ${x.leve} un.` : x.rotulo)))]
+  .sort((a, b) => a.localeCompare(b, 'pt-BR', { numeric: true }));
+$('#regra').innerHTML += regras.map((r) => `<option>${esc(r)}</option>`).join('');
+const rotuloRegra = (x) => x.tipo === 'a-partir-de' ? `A partir de ${x.leve} un.` : x.rotulo;
+
+// ---------- filtro ----------
+const ehRemedio = (p) => p.departamento === 'Drogaria' && p.categoria === 'Medicamentos';
+$('#qtdRemedios').textContent = `(${P.filter(ehRemedio).length.toLocaleString('pt-BR')})`;
+const lojasAtivas = () => {
+  const marcadas = E.lojas.filter((id) => NOME[id]);
+  return marcadas.length ? marcadas : LOCAIS.map((l) => l.id);
+};
+// Devolve um registro por produto: o da loja mais barata, entre as marcadas,
+// que passa nos filtros de loja (preço, estoque, tipo de oferta...).
+function filtrar() {
+  ATIVAS = lojasAtivas();
+  const termos = semAcento(E.q).split(/\s+/).filter(Boolean);
+  const marca = semAcento(E.marca);
+  const min = E.precoMin === '' ? null : +E.precoMin;
+  const max = E.precoMax === '' ? null : +E.precoMax;
+  // "Desconto no preço" e as comparações têm nível próprio (ex.: ≥ 30%).
+  const tem = (r, t) =>
+    t === 'desconto' ? r.descontoPct > 0 && r.descontoPct >= E.descPrecoMin
+    : t === 'regional' ? r.descontoRegionalPct > 0 && r.descontoRegionalPct >= E.regMin
+    : t === 'lojas' ? r.descontoLojasPct > 0 && r.descontoLojasPct >= E.lojasMin
+    : r._tipos.has(t);
+  const passa = (r) => {
+    if (E.soDisponiveis && !r.disponivel) return false;
+    if (E.soCarrefour && r.vendedor && !/carrefour/i.test(r.vendedor)) return false;
+    if (min != null && (r.preco ?? 0) < min) return false;
+    if (max != null && (r.preco ?? Infinity) > max) return false;
+    if (E.descMin > 0 && r.descontoEfetivoPct < E.descMin) return false;
+    if (E.tipos.length) {
+      const ok = E.modoTipo === 'e' ? E.tipos.every((t) => tem(r, t)) : E.tipos.some((t) => tem(r, t));
+      if (!ok) return false;
+    }
+    if (E.regra && !(r.promos || []).some((x) => rotuloRegra(x) === E.regra)) return false;
+    return true;
+  };
+  const saida = [];
+  produto: for (const p of P) {
+    if (E.esconderRemedios && ehRemedio(p) && E.departamento !== 'Drogaria') continue;
+    if (E.departamento && p.departamento !== E.departamento) continue;
+    if (E.categoria && p.categoria !== E.categoria) continue;
+    if (E.subcategoria && p.subcategoria !== E.subcategoria) continue;
+    if (marca && !semAcento(p.marca).includes(marca)) continue;
+    for (const t of termos) if (!p._busca.includes(t)) continue produto;
+    let melhor = null;
+    for (const id of ATIVAS) {
+      const r = p._r[id];
+      if (!r) continue;
+      // Comparação com a mais barata entre as outras lojas marcadas.
+      let outras = Infinity;
+      for (const o of ATIVAS) if (o !== id && p._r[o]?.preco) outras = Math.min(outras, p._r[o].preco);
+      r.precoOutras = outras < Infinity ? outras : null;
+      r.descontoLojasPct = r.preco && r.precoOutras && r.preco < r.precoOutras ? Math.round((1 - r.preco / r.precoOutras) * 1000) / 10 : 0;
+      if (!passa(r)) continue;
+      if (!melhor || (r.precoEfetivo ?? 1e9) < (melhor.precoEfetivo ?? 1e9) || (r.precoEfetivo === melhor.precoEfetivo && r.disponivel && !melhor.disponivel)) melhor = r;
+    }
+    if (melhor) saida.push(melhor);
+  }
+  return saida;
+}
+function ordenar(lista) {
+  const f1 = ORDENS[E.ordem1]?.f, f2 = ORDENS[E.ordem2]?.f;
+  return lista.sort((a, b) => (f1 ? f1(a, b) : 0) || (f2 ? f2(a, b) : 0) || a.nome.localeCompare(b.nome, 'pt-BR'));
+}
+
+// ---------- desenho ----------
+function selosHtml(p) {
+  const s = [];
+  if (!p.disponivel) s.push('<span class="selo indisp">Sem estoque</span>');
+  if (p.descontoPct > 0) s.push(`<span class="selo desc">−${pct(p.descontoPct)}</span>`);
+  if (p.descontoLojasPct > 0) s.push(`<span class="selo lojas" title="Mais barata entre as outras lojas: ${brl(p.precoOutras)}">−${pct(p.descontoLojasPct)} vs outras lojas</span>`);
+  if (p.descontoRegionalPct > 0) s.push(`<span class="selo regional" title="Sem CEP: ${brl(p.precoSemCep)}">−${pct(p.descontoRegionalPct)} vs sem CEP</span>`);
+  for (const x of p.promos || []) {
+    const cls = x.tipo === 'a-partir-de' || x.tipo === 'cartao' ? 'atacado' : x.tipo === 'compre-junto' ? 'outro' : 'promo';
+    s.push(`<span class="selo ${cls}">${esc(x.rotulo)}</span>`);
+  }
+  for (const t of p.selos || []) if (!t.lido) s.push(`<span class="selo outro">${esc(t.texto)}</span>`);
+  return s.join('');
+}
+function cardHtml(p) {
+  const temPromo = p.promo?.fator && p.promo.fator < 1;
+  return `<div class="card">
+    <a href="${esc(p.link)}" target="_blank" rel="noopener">${p.imagem ? `<img loading="lazy" src="${esc(p.imagem)}" alt="">` : ''}</a>
+    <div class="selos">${selosHtml(p)}</div>
+    <a class="nome" href="${esc(p.link)}" target="_blank" rel="noopener" title="${esc(p.nome)}">${esc(p.nome)}</a>
+    <div class="marca">${esc(p.marca)}</div>
+    <div class="cat">${esc([p.departamento, p.categoria, p.subcategoria].filter(Boolean).join(' › '))}</div>
+    <div class="precos">
+      ${p.precoDe > p.preco ? `<div class="de">${brl(p.precoDe)}</div>` : ''}
+      <div class="por">${brl(p.preco)}${p.unidade && p.unidade !== 'un' ? ` <small>/${esc(p.unidade)}</small>` : ''}</div>
+      ${p.descontoRegionalPct > 0 ? `<div class="semcep">Sem CEP: <s>${brl(p.precoSemCep)}</s></div>` : ''}
+      ${temPromo ? `<div class="efetivo">${brl(p.precoEfetivo)} por un. levando ${p.promo.leve} (−${pct(p.descontoEfetivoPct)})</div>` : ''}
+      ${p.economia > 0 ? `<div class="economia">Economia de ${brl(p.economia)}</div>` : ''}
+      ${porLojaHtml(p)}
+    </div>
+  </div>`;
+}
+// Preço em cada loja marcada; a loja do preço mostrado vem em negrito.
+function porLojaHtml(r) {
+  if (!VARIAS) return '';
+  return `<div class="porloja">${ATIVAS.map((id) => {
+    const o = r._p._r[id];
+    if (!o) return `<div><span>${esc(NOME[id])}</span><span>não vende</span></div>`;
+    return `<div class="${id === r._loja ? 'esta' : ''}"><span>${esc(NOME[id])}</span><span class="${o.disponivel ? '' : 'sem'}" title="${o.disponivel ? '' : 'sem estoque'}">${brl(o.preco)}</span></div>`;
+  }).join('')}</div>`;
+}
+function colunas() {
+  return [
+    ['', null], ['Produto', 'nome'], ['Marca', 'marca'], ['Tipo', 'tipo'],
+    ...(VARIAS ? [['Loja', null]] : []), ['De', null], ['Por', 'precoAsc'], ['Desc. preço', 'descPreco'],
+    ...(VARIAS ? ATIVAS.map((id) => [esc(NOME[id]), null]).concat([['Desc. lojas', 'descLojas']]) : []),
+    ['Sem CEP', null], ['Desc. sem CEP', 'descRegional'], ['Promoção', null], ['Por un. na promo', 'efetivoAsc'], ['Desc. total', 'descEfetivo'],
+  ];
+}
+function tabelaHtml(lista) {
+  return `<div class="rolagem"><table><thead><tr>${colunas().map(([t, o]) => `<th ${o ? `data-ordem="${o}"` : ''}>${t}${o === E.ordem1 ? ' ▾' : ''}</th>`).join('')}</tr></thead><tbody>
+  ${lista.map((p) => `<tr>
+    <td>${p.imagem ? `<img loading="lazy" src="${esc(p.imagem)}" alt="">` : ''}</td>
+    <td><a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.nome)}</a>${p.disponivel ? '' : ' <span class="selo indisp">Sem estoque</span>'}</td>
+    <td>${esc(p.marca)}</td>
+    <td>${esc([p.departamento, p.categoria].filter(Boolean).join(' › '))}</td>
+    ${VARIAS ? `<td class="loja-nome">${esc(NOME[p._loja])}</td>` : ''}
+    <td class="num">${p.precoDe > p.preco ? brl(p.precoDe) : ''}</td>
+    <td class="num"><b>${brl(p.preco)}</b></td>
+    <td class="num">${p.descontoPct > 0 ? pct(p.descontoPct) : ''}</td>
+    ${VARIAS ? ATIVAS.map((id) => { const o = p._p._r[id]; return `<td class="num">${o ? (o.disponivel ? brl(o.preco) : `<s title="sem estoque">${brl(o.preco)}</s>`) : '—'}</td>`; }).join('') + `<td class="num">${p.descontoLojasPct > 0 ? pct(p.descontoLojasPct) : ''}</td>` : ''}
+    <td class="num">${p.precoSemCep != null && p.precoSemCep !== p.preco ? brl(p.precoSemCep) : ''}</td>
+    <td class="num">${p.descontoRegionalPct > 0 ? pct(p.descontoRegionalPct) : ''}</td>
+    <td class="promo-col">${(p.promos || []).map((x) => esc(x.rotulo)).join('<br>')}</td>
+    <td class="num">${p.promo?.fator && p.promo.fator < 1 ? brl(p.precoEfetivo) : ''}</td>
+    <td class="num">${p.descontoEfetivoPct > 0 ? `<b>${pct(p.descontoEfetivoPct)}</b>` : ''}</td>
+  </tr>`).join('')}</tbody></table></div>`;
+}
+
+let ultimaLista = [];
+function render() {
+  gravarHash();
+  ultimaLista = ordenar(filtrar());
+  $('#total').textContent = `${ultimaLista.length.toLocaleString('pt-BR')} produto${ultimaLista.length === 1 ? '' : 's'}`;
+  const mostrar = ultimaLista.slice(0, limite);
+  $('#resultado').innerHTML = !ultimaLista.length
+    ? `<div class="vazio">${E.tipos.includes('regional') && !comparados
+        ? 'Estes dados não têm o preço sem CEP, então não dá para comparar com ele.<br>Rode <code>npm run varrer</code> (sem <code>--sem-comparar</code>), espere terminar e abra a tela de novo.'
+        : 'Nenhum produto com esses filtros.'}</div>`
+    : E.vista === 'tabela' ? tabelaHtml(mostrar) : `<div class="grade">${mostrar.map(cardHtml).join('')}</div>`;
+  $('#mais').style.display = ultimaLista.length > limite ? '' : 'none';
+  $('#mais').textContent = `Mostrar mais (${(ultimaLista.length - limite).toLocaleString('pt-BR')} restantes)`;
+  renderAtivos();
+}
+
+function renderAtivos() {
+  const nomesTipo = { desconto: 'Desconto no preço', regional: 'Mais barato que sem CEP', lojas: 'Mais barato que nas outras lojas', 'leve-pague': 'Leve X Pague Y', 'n-unidade': 'Xª unidade', 'a-partir-de': 'A partir de N un.', 'leve-por': 'Leve N por R$', cartao: 'Cartão Carrefour', 'compre-junto': 'Compre junto' };
+  const c = [];
+  if (E.q) c.push(['q', `“${E.q}”`]);
+  if (VARIAS && E.lojas.length) c.push(['lojas', `Lojas: ${E.lojas.filter((id) => NOME[id]).map((id) => NOME[id]).join(', ')}`]);
+  if (E.tipos.length) c.push(['tipos', E.tipos.map((t) => t === 'desconto' && E.descPrecoMin ? `Desconto ≥ ${E.descPrecoMin}%` : t === 'regional' && E.regMin ? `Mais barato que sem CEP ≥ ${E.regMin}%` : t === 'lojas' && E.lojasMin ? `Mais barato que nas outras lojas ≥ ${E.lojasMin}%` : nomesTipo[t]).join(E.modoTipo === 'e' ? ' E ' : ' OU ')]);
+  if (E.regra) c.push(['regra', E.regra]);
+  if (E.descMin) c.push(['descMin', `Desconto total ≥ ${E.descMin}%`]);
+  if (E.departamento) c.push(['departamento', [E.departamento, E.categoria, E.subcategoria].filter(Boolean).join(' › ')]);
+  if (E.marca) c.push(['marca', `Marca: ${E.marca}`]);
+  if (E.precoMin !== '' || E.precoMax !== '') c.push(['preco', `R$ ${E.precoMin || '0'} – ${E.precoMax || '∞'}`]);
+  const combinar = E.tipos.length >= 2
+    ? `<span class="combinar">Combinar os tipos de oferta:<span class="seg">${[['ou', 'OU'], ['e', 'E']].map(([v, t]) =>
+        `<button data-modo="${v}" class="${E.modoTipo === v ? 'ativo' : ''}">${t}</button>`).join('')}</span></span>`
+    : '';
+  $('#ativos').innerHTML = combinar + c.map(([k, t]) => `<button class="chip" data-tira="${k}">${esc(t)}<span class="x">✕</span></button>`).join('');
+  // O seletor da lateral só vale com dois ou mais tipos marcados.
+  $('#modoTipo').classList.toggle('apagado', E.tipos.length < 2);
+}
+
+// ---------- estado ⇄ controles ----------
+function paraControles() {
+  $('#busca').value = E.q;
+  $$('input[name=tipo]').forEach((i) => (i.checked = E.tipos.includes(i.value)));
+  $$('#modoTipo button').forEach((b) => b.classList.toggle('ativo', b.dataset.v === E.modoTipo));
+  $('#descPrecoMin').value = E.descPrecoMin; $('#descPrecoMinOut').textContent = `${E.descPrecoMin}%`;
+  $('#regMin').value = E.regMin; $('#regMinOut').textContent = `${E.regMin}%`;
+  $('#lojasMin').value = E.lojasMin; $('#lojasMinOut').textContent = `${E.lojasMin}%`;
+  $$('input[name=loja]').forEach((i) => (i.checked = E.lojas.includes(i.value)));
+  $$('#vista button').forEach((b) => b.classList.toggle('ativo', b.dataset.v === E.vista));
+  $('#regra').value = E.regra;
+  $('#descMin').value = E.descMin; $('#descMinOut').textContent = `${E.descMin}%`;
+  $('#marca').value = E.marca;
+  $('#precoMin').value = E.precoMin; $('#precoMax').value = E.precoMax;
+  $('#soDisponiveis').checked = E.soDisponiveis; $('#soCarrefour').checked = E.soCarrefour;
+  $('#esconderRemedios').checked = E.esconderRemedios;
+  $('#ordem1').value = E.ordem1; $('#ordem2').value = E.ordem2;
+  atualizarOpcoes();
+}
+function mudar(parcial) {
+  Object.assign(E, parcial); limite = 60;
+  $$('#modoTipo button').forEach((b) => b.classList.toggle('ativo', b.dataset.v === E.modoTipo));
+  render();
+}
+
+let espera;
+$('#busca').addEventListener('input', (e) => { clearTimeout(espera); espera = setTimeout(() => mudar({ q: e.target.value.trim() }), 150); });
+$$('input[name=tipo]').forEach((i) => i.addEventListener('change', () => mudar({ tipos: $$('input[name=tipo]:checked').map((x) => x.value) })));
+for (const [id, campo] of [['#modoTipo', 'modoTipo'], ['#vista', 'vista']]) {
+  $(id).addEventListener('click', (e) => {
+    const botao = e.target.closest('button[data-v]'); if (!botao) return;
+    const v = botao.dataset.v;
+    $$(`${id} button`).forEach((b) => b.classList.toggle('ativo', b === botao));
+    mudar({ [campo]: v });
+  });
+}
+$('#regra').addEventListener('change', (e) => mudar({ regra: e.target.value }));
+$('#descPrecoMin').addEventListener('input', (e) => {
+  $('#descPrecoMinOut').textContent = `${e.target.value}%`;
+  // Mexer no nível já marca a condição "Desconto no preço".
+  const tipos = new Set(E.tipos); if (+e.target.value > 0) tipos.add('desconto');
+  $$('input[name=tipo]').forEach((i) => (i.checked = tipos.has(i.value)));
+  mudar({ descPrecoMin: +e.target.value, tipos: [...tipos] });
+});
+$('#regMin').addEventListener('input', (e) => {
+  $('#regMinOut').textContent = `${e.target.value}%`;
+  const tipos = new Set(E.tipos); if (+e.target.value > 0) tipos.add('regional');
+  $$('input[name=tipo]').forEach((i) => (i.checked = tipos.has(i.value)));
+  mudar({ regMin: +e.target.value, tipos: [...tipos] });
+});
+$('#lojasMin').addEventListener('input', (e) => {
+  $('#lojasMinOut').textContent = `${e.target.value}%`;
+  const tipos = new Set(E.tipos); if (+e.target.value > 0) tipos.add('lojas');
+  $$('input[name=tipo]').forEach((i) => (i.checked = tipos.has(i.value)));
+  mudar({ lojasMin: +e.target.value, tipos: [...tipos] });
+});
+$('#lojas').addEventListener('change', () => mudar({ lojas: $$('input[name=loja]:checked').map((x) => x.value) }));
+$('#descMin').addEventListener('input', (e) => { $('#descMinOut').textContent = `${e.target.value}%`; mudar({ descMin: +e.target.value }); });
+$('#departamento').addEventListener('change', (e) => { E.departamento = e.target.value; E.categoria = ''; E.subcategoria = ''; atualizarOpcoes(); mudar({}); });
+$('#categoria').addEventListener('change', (e) => { E.categoria = e.target.value; E.subcategoria = ''; atualizarOpcoes(); mudar({}); });
+$('#subcategoria').addEventListener('change', (e) => mudar({ subcategoria: e.target.value }));
+$('#marca').addEventListener('input', (e) => { clearTimeout(espera); espera = setTimeout(() => mudar({ marca: e.target.value.trim() }), 200); });
+$('#precoMin').addEventListener('input', (e) => mudar({ precoMin: e.target.value }));
+$('#precoMax').addEventListener('input', (e) => mudar({ precoMax: e.target.value }));
+$('#soDisponiveis').addEventListener('change', (e) => mudar({ soDisponiveis: e.target.checked }));
+$('#soCarrefour').addEventListener('change', (e) => mudar({ soCarrefour: e.target.checked }));
+$('#esconderRemedios').addEventListener('change', (e) => mudar({ esconderRemedios: e.target.checked }));
+$('#ordem1').addEventListener('change', (e) => mudar({ ordem1: e.target.value }));
+$('#ordem2').addEventListener('change', (e) => mudar({ ordem2: e.target.value }));
+$('#mais').addEventListener('click', () => { limite += 120; render(); });
+$('#limpar').addEventListener('click', () => { E = { ...PADRAO }; paraControles(); mudar({}); });
+$('#resultado').addEventListener('click', (e) => {
+  const o = e.target.closest('th')?.dataset.ordem; if (!o) return;
+  E.ordem2 = E.ordem1 !== o ? E.ordem1 : E.ordem2; E.ordem1 = o; paraControles(); mudar({});
+});
+$('#ativos').addEventListener('click', (e) => {
+  const modo = e.target.closest('[data-modo]')?.dataset.modo;
+  if (modo) return mudar({ modoTipo: modo });
+  const k = e.target.closest('[data-tira]')?.dataset.tira; if (!k) return;
+  const tira = { q: { q: '' }, lojas: { lojas: [] }, tipos: { tipos: [], descPrecoMin: 0, regMin: 0, lojasMin: 0 }, regra: { regra: '' }, descMin: { descMin: 0 }, departamento: { departamento: '', categoria: '', subcategoria: '' }, marca: { marca: '' }, preco: { precoMin: '', precoMax: '' } }[k];
+  Object.assign(E, tira); paraControles(); mudar({});
+});
+
+// ---------- atalhos e filtros salvos ----------
+const ATALHOS = [
+  ['Maiores descontos', { ordem1: 'descEfetivo', descMin: 20 }],
+  ['Leve X Pague Y', { tipos: ['leve-pague'], ordem1: 'descEfetivo' }],
+  ['Desconto ≥ 30% OU Leve-Pague', { tipos: ['desconto', 'leve-pague'], modoTipo: 'ou', descPrecoMin: 30, ordem1: 'descEfetivo' }],
+  ['Desconto E Leve-Pague', { tipos: ['desconto', 'leve-pague'], modoTipo: 'e', ordem1: 'descEfetivo' }],
+  ['Preço de atacado', { tipos: ['a-partir-de'], ordem1: 'descEfetivo' }],
+  ['Mais barato que sem CEP', { tipos: ['regional'], ordem1: 'descRegional' }],
+  ['Maior economia em R$', { tipos: ['desconto'], ordem1: 'economia' }],
+  ...(VARIAS ? [['Mais barato que nas outras lojas', { tipos: ['lojas'], ordem1: 'descLojas' }]] : []),
+];
+$('#atalhos').innerHTML = ATALHOS.map(([n], i) => `<button class="chip" data-i="${i}">${esc(n)}</button>`).join('');
+$('#atalhos').addEventListener('click', (e) => {
+  const i = e.target.dataset.i; if (i == null) return;
+  E = { ...PADRAO, lojas: E.lojas, ...ATALHOS[i][1] }; paraControles(); mudar({});
+});
+
+const CHAVE = 'carrefour-ofertas:filtros';
+const salvos = () => JSON.parse(localStorage.getItem(CHAVE) || '[]');
+function renderSalvos() {
+  const s = salvos();
+  $('#salvos').innerHTML = s.length
+    ? s.map((f, i) => `<div class="item"><button class="btn" data-abre="${i}">${esc(f.nome)}</button><button class="btn" data-apaga="${i}" title="Apagar">✕</button></div>`).join('')
+    : '<div class="ajuda">Monte os filtros e salve com um nome para reusar.</div>';
+}
+$('#salvarFiltro').addEventListener('click', () => {
+  const nome = $('#nomeFiltro').value.trim() || `Filtro ${salvos().length + 1}`;
+  const s = salvos().filter((f) => f.nome !== nome); s.push({ nome, estado: { ...E } });
+  localStorage.setItem(CHAVE, JSON.stringify(s)); $('#nomeFiltro').value = ''; renderSalvos();
+});
+$('#salvos').addEventListener('click', (e) => {
+  const s = salvos();
+  const a = e.target.dataset.abre, d = e.target.dataset.apaga;
+  if (a != null) { E = { ...PADRAO, ...s[a].estado }; paraControles(); mudar({}); }
+  if (d != null) { s.splice(d, 1); localStorage.setItem(CHAVE, JSON.stringify(s)); renderSalvos(); }
+});
+
+// ---------- CSV ----------
+$('#exportar').addEventListener('click', () => {
+  const porLoja = VARIAS ? ATIVAS.map((id) => `preco ${NOME[id]}`) : [];
+  const cols = ['nome', 'marca', 'departamento', 'categoria', 'subcategoria', ...(VARIAS ? ['loja'] : []), 'precoDe', 'preco', 'descontoPct', ...porLoja, ...(VARIAS ? ['descontoLojasPct'] : []), 'precoSemCep', 'descontoRegionalPct', 'economia', 'promocao', 'precoEfetivo', 'descontoEfetivoPct', 'disponivel', 'link'];
+  const linhas = ultimaLista.map((p) => cols.map((c) => {
+    const v = c === 'promocao' ? (p.promos || []).map((x) => x.rotulo).join(' + ')
+      : c === 'loja' ? NOME[p._loja]
+      : c.startsWith('preco ') ? p._p._r[ATIVAS[porLoja.indexOf(c)]]?.preco
+      : p[c];
+    const s = typeof v === 'number' ? String(v).replace('.', ',') : String(v ?? '');
+    return /[;"\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  }).join(';'));
+  const blob = new Blob(['﻿' + [cols.join(';'), ...linhas].join('\n')], { type: 'text/csv;charset=utf-8' });
+  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: 'ofertas-carrefour.csv' });
+  a.click();
+});
+
+lerHash();
+paraControles();
+renderSalvos();
+render();
+</script>
+</body>
+</html>
