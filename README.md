@@ -1,72 +1,106 @@
 # Ofertas do Mercado Carrefour
 
-Varre o catálogo inteiro do [mercado.carrefour.com.br](https://mercado.carrefour.com.br/) em uma ou
-mais lojas (ou CEPs) e abre uma tela onde dá para filtrar, ordenar e comparar os preços entre as
-lojas, o que o site não faz direito.
+Lê o catálogo inteiro do [mercado.carrefour.com.br](https://mercado.carrefour.com.br/) nas lojas que
+você escolher, em qualquer lugar do Brasil, e abre uma tela para filtrar, ordenar e comparar os
+preços, coisa que o site não faz direito.
 
-## Uso
+O site cobra preços diferentes em cada loja e não mostra a diferença como desconto. Um mesmo
+drink em lata custava R$ 1,95 numa loja de Porto Alegre e R$ 6,99 em outras três da mesma
+região; sem escolher loja, o site mostrava R$ 4,99. A tela mostra o preço de cada loja lado a
+lado e separa esses casos.
+
+## Instalar
+
+Precisa só do [Node.js](https://nodejs.org/) 22 ou mais novo (Windows, Mac ou Linux). Não tem
+outras dependências.
 
 ```bash
-npm start               # abre a tela em http://localhost:3210
+git clone https://github.com/Schnorren/carrefour-ofertas.git
+cd carrefour-ofertas
+npm start
 ```
 
-Na tela, o botão **Lojas…** lista as lojas de retirada do site em RS e SC. Marque as que quer e
-clique em **Carregar**: as lojas novas são lidas (~7 min cada, mais ~7 min da comparação sem CEP),
-as já carregadas ficam como estão e as desmarcadas saem da tela. O andamento aparece ali mesmo;
-dá para fechar a janela e seguir usando a tela, parar e continuar depois. Marque "Ler de novo as
-lojas já carregadas" para atualizar os preços delas.
+## Usar
 
-As UFs listadas e as lojas da última escolha ficam em `config.json`:
+O `npm start` abre a tela no navegador, em http://localhost:3210. Na primeira vez ela está vazia:
+
+1. Clique em **Lojas…**. Aparecem as lojas de retirada que o site tem (135 em 14 estados).
+   Filtre pelo seu estado ou busque pela cidade ou bairro.
+2. Marque as lojas que quer comparar. Se não houver loja de retirada perto de você, adicione o
+   **CEP de entrega** da sua casa: aí vale o preço de entrega desse CEP.
+3. Clique em **Carregar**. Cada loja leva uns 7 minutos, mais uns 7 minutos no fim para comparar
+   com o preço sem CEP. O andamento aparece na janela; dá para fechar a janela e seguir usando a
+   tela, parar e continuar depois.
+
+Para mudar depois, abra **Lojas…** de novo. Lojas novas são lidas; as já carregadas ficam como
+estão (marque "Ler de novo as já carregadas" para atualizar os preços delas); as desmarcadas
+saem da tela na hora.
+
+Preços e promoções mudam o tempo todo: carregue de novo antes de ir às compras.
+
+### Pelo terminal
+
+O `config.json` lista **todas as lojas de retirada do site** (135, em 14 estados). Para escolher
+sem a tela, troque `"carregar": false` por `true` nas lojas que quiser e ponha CEPs de entrega em
+`"ceps"`. A tela grava a escolha ali também.
 
 ```json
 {
-  "ufs": ["RS", "SC"],
-  "lojas": ["Hiper Partenon", "Hiper Passo d Areia", "Hiper Cristal", "Hiper Viamão"],
-  "ceps": []
+  "lojas": [
+    {
+      "id": "hiper-partenon",
+      "nome": "Hiper Partenon",
+      "cidade": "Porto Alegre",
+      "uf": "RS",
+      "endereco": "Rua Albion, Partenon",
+      "carregar": true
+    }
+  ],
+  "ceps": ["01310100"]
 }
 ```
 
-Sem a tela, pelo terminal:
+A lista é conferida com o site a cada uso (`npm start`, `npm run varrer`, `npm run lojas`): loja
+nova entra com `false` e loja que fechou sai.
 
 ```bash
-npm run varrer          # lê as lojas de config.json
-npm run abrir           # abre dados/ofertas.html direto do disco (sem o botão de carregar lojas)
-```
-
-Outras opções da varredura:
-
-```bash
-npm run varrer -- --listar-lojas "porto alegre"   # nomes das lojas de retirada de uma cidade
-npm run varrer -- --lojas "Hiper Partenon,Hiper Cristal"   # outras lojas, sem mexer no config.json
-npm run varrer -- --cep 90670001,01310100         # CEPs de entrega em vez de lojas
+npm run lojas                                     # atualiza a lista em config.json e mostra todas
+npm run varrer                                    # lê as lojas marcadas e os CEPs de config.json
+npm run abrir                                     # abre a tela direto do disco (sem o botão Lojas…)
+npm run varrer -- --listar-lojas "campinas"       # lojas de uma cidade, estado ou bairro
+npm run varrer -- --lojas "Hiper Osasco - Vila Yara,Hiper Barueri"
+npm run varrer -- --cep 01310100,90670001         # preço de entrega em CEPs
 npm run varrer -- --lojas "Hiper Canoas" --manter hiper-cristal   # lê uma e mantém outra já carregada
 npm run varrer -- --pausa 2500          # mais devagar (ms entre requisições; padrão 1200)
 npm run varrer -- --continuar           # retoma uma varredura que parou no meio
 npm run varrer -- --departamento bebidas  # só um departamento (para testar)
-npm run varrer -- --sem-comparar        # não busca o preço sem CEP (leva metade do tempo)
+npm run varrer -- --sem-comparar        # não busca o preço sem CEP
 npm run regerar                          # refaz a tela com os dados já baixados
+PORTA=8080 npm start                     # a tela em outra porta
 ```
 
-Não precisa instalar nada além do Node 22 ou mais novo: sem dependências.
+Quando o site tem duas lojas com o mesmo nome (há dois "Hiper Osasco"), o bairro entra no nome:
+`--listar-lojas` mostra como escrever.
 
 ## O que a tela faz
 
 - **Lojas**: marque quais lojas entram (nenhuma = todas). Cada produto aparece uma vez, com o menor
   preço entre as marcadas, e o card mostra o preço em cada loja. O tipo de oferta **mais barato que
-  nas outras lojas** pega o produto cuja loja está abaixo da mais barata entre as outras (ex.: chá a
-  R$ 0,98 no Cristal e R$ 4,39 nas outras três).
+  nas outras lojas** pega o produto cuja loja está abaixo da mais barata entre as outras (ex.: um chá
+  a R$ 0,98 numa loja e R$ 4,39 nas outras três).
 - **Tipo de oferta**, combináveis com "qualquer um" (OU) ou "todos" (E):
   desconto no preço · Leve X Pague Y · Xª unidade com % off · mais barato a partir de N unidades ·
-  Leve N por R$ · % off no cartão Carrefour · Compre junto · **mais barato no seu CEP**. Dá também para escolher uma regra exata ("Leve 4 Pague 2").
+  Leve N por R$ · % off no cartão Carrefour · Compre junto · **mais barato que sem CEP** ·
+  **mais barato que nas outras lojas**. Dá também para escolher uma regra exata ("Leve 4 Pague 2").
 - **Nível de desconto no preço** (ex.: só descontos ≥ 30%), que vale só para essa condição; e um
   **desconto total mínimo** geral, que soma a promoção de quantidade.
   O desconto total calcula o desconto por unidade: Leve 4 Pague 2 = 50%; preço de R$ 3,99 que cai para
   R$ 3,19 a partir de 12 unidades = 20%; e soma com o desconto do preço quando há os dois.
-- **Mais barato no seu CEP**: produtos cujo preço no seu CEP é menor que o do site sem CEP
-  (ex.: Drink Beats Senses lata, R$ 1,95 no CEP 90670-001 e R$ 4,99 sem CEP = −60,9%). O site não
-  marca isso como desconto (no CEP o "de" e o "por" são iguais), então a varredura busca o preço sem
-  CEP numa segunda passada. Tem nível mínimo próprio (ex.: só ≥ 30%), atalho e ordenação. No desconto
-  total, a base passa a ser o maior entre o "de" do CEP e o preço sem CEP.
+- **Mais barato que sem CEP**: produtos cujo preço na loja é menor que o do site sem loja nem CEP
+  (ex.: R$ 1,95 na loja e R$ 4,99 sem CEP = −60,9%). O site não marca isso como desconto (na loja o
+  "de" e o "por" são iguais), então a varredura busca o preço sem CEP numa passada final. Tem nível
+  mínimo próprio (ex.: só ≥ 30%), atalho e ordenação. No desconto total, a base passa a ser o maior
+  entre o "de" da loja e o preço sem CEP.
 - **Tipo de produto**: departamento › categoria › subcategoria, e marca.
 - **Preço** mínimo e máximo, só com estoque, só vendido pelo Carrefour.
 - **Ordenação em dois níveis** (ex.: tipo de produto, depois maior desconto). Na tabela, clicar no
@@ -77,9 +111,9 @@ Não precisa instalar nada além do Node 22 ou mais novo: sem dependências.
 
 ## Como funciona
 
-- A loja é escolhida como no seletor "retire na loja" do site: a lista vem de
-  `/action/stores-from-pickups` e a escolha vai para `/action/set-regionalization` (o mesmo
-  formulário do CEP). O site devolve a região, e todas as páginas seguintes vêm com o preço e o
+- A loja é escolhida como no seletor "retire na loja" do site: a lista (todas as lojas do Brasil)
+  vem de `/action/stores-from-pickups` e a escolha vai para `/action/set-regionalization` (o mesmo
+  formulário do CEP de entrega). O site devolve a região, e todas as páginas seguintes vêm com o preço e o
   estoque daquela loja. Cada loja é lida numa sessão própria; duas que caiam na mesma região são
   lidas uma vez só.
 - As listagens são lidas em ordem de nome (`sort=name_asc`): na ordem padrão a paginação muda
@@ -89,9 +123,10 @@ Não precisa instalar nada além do Node 22 ou mais novo: sem dependências.
   ao navegar (React Router, codificado em "turbo-stream" — ver `src/turbo-stream.js`).
 - A lista de categorias vem do `sitemap.xml` público.
 - Depois das lojas, uma sessão sem CEP relê as listagens dos departamentos que tiveram
-  produtos e guarda só o preço (`precoSemCep`) de quem existe no CEP. Produtos que só aparecem na
-  região ficam sem comparação. A diferença vale para os dois lados: há produtos mais caros no CEP,
-  e esses não contam como desconto.
+  produtos e guarda só o preço (`precoSemCep`) de quem existe nas lojas. Produtos que só aparecem
+  na região ficam sem comparação. A diferença vale para os dois lados: há produtos mais caros na
+  loja, e esses não contam como desconto.
+- O servidor do `npm start` só atende no próprio computador (127.0.0.1).
 - Cada listagem tem teto de 50 páginas; com 100 produtos por página, uma categoria com mais de
   5.000 produtos é dividida nas subcategorias.
 - Uma requisição por vez, com pausa. Se o site pedir verificação de humano (Cloudflare), a
@@ -107,10 +142,16 @@ Não precisa instalar nada além do Node 22 ou mais novo: sem dependências.
 | `src/carrefour.js` | cliente do site (CEP, listagens, árvore de categorias, pausas) |
 | `src/normalizar.js` | produto do site → registro simples; lê os selos de promoção (o cálculo vai embutido na tela) |
 | `src/formato.js` | monta `produtos.json`: catálogo uma vez, preço por loja; converte o formato antigo |
-| `config.json` | lojas e CEPs padrão da varredura |
+| `config.json` | todas as lojas do site, com `"carregar"` marcando as escolhidas, e os CEPs |
+| `src/config.js` | lê, grava e sincroniza o `config.json` com a lista do site |
+| `src/navegador.js` | abre a tela no navegador (Windows, WSL, Mac, Linux) |
 | `src/turbo-stream.js` | decodificador do formato de dados do site |
 | `web/ofertas.html` | a tela (modelo; os dados entram no lugar de `/*__DADOS__*/null`) |
 | `dados/produtos.json` | o catálogo baixado |
 | `dados/ofertas.html` | a tela pronta, com os dados dentro |
 
-Preços e promoções mudam o tempo todo: rode `npm run varrer` de novo antes de ir às compras.
+## Aviso
+
+Projeto independente, sem ligação com o Carrefour. Lê só as páginas públicas que qualquer
+visitante vê, uma requisição por vez e com pausa; preços conferem com o site no momento da
+leitura, mas valem os do site (ou do caixa) na hora da compra.

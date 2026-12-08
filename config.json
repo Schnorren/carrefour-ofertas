@@ -1,14 +1,1085 @@
 {
-  "ufs": [
-    "RS",
-    "SC"
-  ],
   "lojas": [
-    "Hiper Cristal",
-    "Hiper Partenon",
-    "Hiper Passo d Areia",
-    "Hiper Viamão",
-    "Hiper Canoas"
+    {
+      "id": "hiper-manaus-adrianopolis",
+      "nome": "Hiper Manaus Adrianópolis",
+      "cidade": "Manaus",
+      "uf": "AM",
+      "endereco": "Avenida Jornalista Humberto Calderaro, Adrianópolis",
+      "carregar": false
+    },
+    {
+      "id": "hiper-manaus-manpar",
+      "nome": "Hiper Manaus Manpar",
+      "cidade": "Manaus",
+      "uf": "AM",
+      "endereco": "Avenida Djalma Batista, Flores",
+      "carregar": false
+    },
+    {
+      "id": "hiper-manaus-ponta-negra",
+      "nome": "Hiper Manaus Ponta Negra",
+      "cidade": "Manaus",
+      "uf": "AM",
+      "endereco": "Avenida Pedro Teixeira, 52, Dom Pedro",
+      "carregar": false
+    },
+    {
+      "id": "hiper-manaus-shopping",
+      "nome": "Hiper Manaus Shopping",
+      "cidade": "Manaus",
+      "uf": "AM",
+      "endereco": "Avenida Djalma Batista, Chapada",
+      "carregar": false
+    },
+    {
+      "id": "bairro-asa-norte-ii",
+      "nome": "Bairro Asa Norte Ii",
+      "cidade": "Brasília",
+      "uf": "DF",
+      "endereco": "SEP/NORTE EQ, Asa Norte",
+      "carregar": false
+    },
+    {
+      "id": "bairro-asa-norte-iv",
+      "nome": "Bairro Asa Norte Iv",
+      "cidade": "Brasília",
+      "uf": "DF",
+      "endereco": "Quadra EQN 512/513 - Bloco A, Asa Norte",
+      "carregar": false
+    },
+    {
+      "id": "bairro-asa-sul-i",
+      "nome": "Bairro Asa Sul I",
+      "cidade": "Brasília",
+      "uf": "DF",
+      "endereco": "Quadra EQS 402/403 - Lote 1 - Bloco A, Asa Sul",
+      "carregar": false
+    },
+    {
+      "id": "bairro-asa-sul-ii",
+      "nome": "Bairro Asa Sul II",
+      "cidade": "Brasília",
+      "uf": "DF",
+      "endereco": "Quadra SQS 311 EQ 310/311 - Bloco A, Asa Sul",
+      "carregar": false
+    },
+    {
+      "id": "bairro-bom-motivo",
+      "nome": "Bairro Bom Motivo",
+      "cidade": "Brasília",
+      "uf": "DF",
+      "endereco": "SHIS QI, Lago Sul",
+      "carregar": false
+    },
+    {
+      "id": "bairro-lago-sul",
+      "nome": "Bairro Lago Sul",
+      "cidade": "Brasília",
+      "uf": "DF",
+      "endereco": "Quadra SHIS QI 25 Lote G, Lago Sul",
+      "carregar": false
+    },
+    {
+      "id": "hiper-aguas-claras",
+      "nome": "Hiper Águas Claras",
+      "cidade": "Brasília",
+      "uf": "DF",
+      "endereco": "Rua Copaíba, Águas Claras",
+      "carregar": false
+    },
+    {
+      "id": "hiper-asa-norte",
+      "nome": "Hiper Asa Norte",
+      "cidade": "Brasília",
+      "uf": "DF",
+      "endereco": "ST Setor Terminal Norte, Asa Norte",
+      "carregar": false
+    },
+    {
+      "id": "hiper-brasilia-sul",
+      "nome": "Hiper Brasília Sul",
+      "cidade": "Brasília",
+      "uf": "DF",
+      "endereco": "SCEE / Sul, Guará",
+      "carregar": false
+    },
+    {
+      "id": "hiper-vila-velha",
+      "nome": "Hiper Vila Velha",
+      "cidade": "Vila Velha",
+      "uf": "ES",
+      "endereco": "Avenida Luciano das Neves, Divino Espírito Santo",
+      "carregar": false
+    },
+    {
+      "id": "hiper-anapolis",
+      "nome": "Hiper Anápolis",
+      "cidade": "Goiânia",
+      "uf": "GO",
+      "endereco": "Avenida Brasil, Cidade Anápolis",
+      "carregar": false
+    },
+    {
+      "id": "hiper-avenida-t9",
+      "nome": "Hiper Avenida T9",
+      "cidade": "Goiânia",
+      "uf": "GO",
+      "endereco": "Avenida T 9, Vila Bela",
+      "carregar": false
+    },
+    {
+      "id": "hiper-goiania-sul",
+      "nome": "Hiper Goiânia Sul",
+      "cidade": "Goiânia",
+      "uf": "GO",
+      "endereco": "Avenida Jamel Cecílio, Jardim Goiás",
+      "carregar": false
+    },
+    {
+      "id": "hiper-bh-america",
+      "nome": "Hiper BH América",
+      "cidade": "Belo Horizonte",
+      "uf": "MG",
+      "endereco": "Avenida das Andradas, Santa Efigênia",
+      "carregar": false
+    },
+    {
+      "id": "hiper-bh-shopping",
+      "nome": "Hiper BH Shopping",
+      "cidade": "Belo Horizonte",
+      "uf": "MG",
+      "endereco": "Rodovia BR-356, Belvedere",
+      "carregar": false
+    },
+    {
+      "id": "hiper-contagem",
+      "nome": "Hiper Contagem",
+      "cidade": "Belo Horizonte",
+      "uf": "MG",
+      "endereco": "Rodovia BR-381, Riacho das Pedras",
+      "carregar": false
+    },
+    {
+      "id": "hiper-pampulha",
+      "nome": "Hiper Pampulha",
+      "cidade": "Belo Horizonte",
+      "uf": "MG",
+      "endereco": "Avenida Presidente Carlos Luz, Engenheiro Nogueira",
+      "carregar": false
+    },
+    {
+      "id": "hiper-juiz-de-fora",
+      "nome": "Hiper Juiz de Fora",
+      "cidade": "Juiz de Fora",
+      "uf": "MG",
+      "endereco": "Avenida Barão do Rio Branco, Graminha",
+      "carregar": false
+    },
+    {
+      "id": "hiper-uberlandia",
+      "nome": "Hiper Uberlândia",
+      "cidade": "Uberlândia",
+      "uf": "MG",
+      "endereco": "Av Joao Naves de Ávila, Santa Mônica",
+      "carregar": false
+    },
+    {
+      "id": "hiper-campo-grande-santa-fe",
+      "nome": "Hiper Campo Grande - Santa Fé",
+      "cidade": "Campo Grande",
+      "uf": "MS",
+      "endereco": "Avenida Afonso Pena, Santa Fé",
+      "carregar": false
+    },
+    {
+      "id": "hiper-campina-grande",
+      "nome": "Hiper Campina Grande",
+      "cidade": "Campina Grande",
+      "uf": "PB",
+      "endereco": "AV PROFESSOR ALMEIDA BARRETO, S JOSE",
+      "carregar": false
+    },
+    {
+      "id": "hiper-joao-pessoa",
+      "nome": "Hiper João Pessoa",
+      "cidade": "João Pessoa",
+      "uf": "PB",
+      "endereco": "Rua Bacharel Irenaldo de Albuquerque Chaves, Bessa",
+      "carregar": false
+    },
+    {
+      "id": "hiper-joao-pessoa-bancarios",
+      "nome": "Hiper João Pessoa Bancários",
+      "cidade": "João Pessoa",
+      "uf": "PB",
+      "endereco": "Rua Empresário João Rodrigues Alves, Jardim São Paulo",
+      "carregar": false
+    },
+    {
+      "id": "hiper-shopping-guararapes",
+      "nome": "Hiper Shopping Guararapes",
+      "cidade": "Jaboatão dos Guararapes",
+      "uf": "PE",
+      "endereco": "AV BARRETO DE MENEZES, PIEDADE",
+      "carregar": false
+    },
+    {
+      "id": "hiper-shopping-petrolina",
+      "nome": "Hiper Shopping Petrolina",
+      "cidade": "Petrolina",
+      "uf": "PE",
+      "endereco": "AV MONSENHOR ÂNGELO SAMPAIO, CENTRO",
+      "carregar": false
+    },
+    {
+      "id": "hiper-avenida-recife",
+      "nome": "Hiper Avenida Recife",
+      "cidade": "Recife",
+      "uf": "PE",
+      "endereco": "AV CAPITÃO GREGÓRIO DE CALDAS, AREIAS",
+      "carregar": false
+    },
+    {
+      "id": "hiper-recife-domingos-ferreira",
+      "nome": "Hiper Recife Domingos Ferreira",
+      "cidade": "Recife",
+      "uf": "PE",
+      "endereco": "Rua Francisco da Cunha, Boa Viagem",
+      "carregar": false
+    },
+    {
+      "id": "hiper-recife-torre",
+      "nome": "Hiper Recife Torre",
+      "cidade": "Recife",
+      "uf": "PE",
+      "endereco": "Rua José Bonifácio, Torre",
+      "carregar": false
+    },
+    {
+      "id": "hiper-shopping-tacaruna",
+      "nome": "Hiper Shopping Tacaruna",
+      "cidade": "Recife",
+      "uf": "PE",
+      "endereco": "AV GOVERNADOR AGAMENON MAGALHÃES, SANTO AMARO",
+      "carregar": false
+    },
+    {
+      "id": "super-shopping-recife",
+      "nome": "Super Shopping Recife",
+      "cidade": "Recife",
+      "uf": "PE",
+      "endereco": "Rua Padre Carapuceiro, Boa Viagem",
+      "carregar": false
+    },
+    {
+      "id": "hiper-cabral",
+      "nome": "Hiper Cabral",
+      "cidade": "Curitiba",
+      "uf": "PR",
+      "endereco": "Avenida Paraná, Cabral",
+      "carregar": false
+    },
+    {
+      "id": "hiper-champagnat",
+      "nome": "Hiper Champagnat",
+      "cidade": "Curitiba",
+      "uf": "PR",
+      "endereco": "Rua Deputado Heitor Alencar Furtado, Mossunguê",
+      "carregar": false
+    },
+    {
+      "id": "hiper-parolim",
+      "nome": "Hiper Parolim",
+      "cidade": "Curitiba",
+      "uf": "PR",
+      "endereco": "Avenida Marechal Floriano Peixoto, Rebouças",
+      "carregar": false
+    },
+    {
+      "id": "hiper-pinhais",
+      "nome": "Hiper Pinhais",
+      "cidade": "Curitiba",
+      "uf": "PR",
+      "endereco": "Rodovia Joao Leopoldo Jacomel, Vila Amélia",
+      "carregar": false
+    },
+    {
+      "id": "hiper-portao",
+      "nome": "Hiper Portão",
+      "cidade": "Curitiba",
+      "uf": "PR",
+      "endereco": "Avenida Presidente Arthur Bernardes, Portao",
+      "carregar": false
+    },
+    {
+      "id": "hiper-londrina",
+      "nome": "Hiper Londrina",
+      "cidade": "Londrina",
+      "uf": "PR",
+      "endereco": "Rodovia Celso Garcia Cid, Gleba Palhano",
+      "carregar": false
+    },
+    {
+      "id": "hiper-campos-de-goytacazes",
+      "nome": "Hiper Campos de Goytacazes",
+      "cidade": "Campos dos Goytacazes",
+      "uf": "RJ",
+      "endereco": "Avenida Nilo Peçanha, Queimados",
+      "carregar": false
+    },
+    {
+      "id": "hiper-duque-de-caxias",
+      "nome": "Hiper Duque de Caxias",
+      "cidade": "Duque de Caxias",
+      "uf": "RJ",
+      "endereco": "Av Washington Luiz, Vila São Luis",
+      "carregar": false
+    },
+    {
+      "id": "hiper-duque-de-caxias-brigadeiro",
+      "nome": "Hiper Duque de Caxias Brigadeiro",
+      "cidade": "Duque de Caxias",
+      "uf": "RJ",
+      "endereco": "Avenida Brigadeiro Lima e Silva, Jardim 25 de Agosto",
+      "carregar": false
+    },
+    {
+      "id": "hiper-macae",
+      "nome": "Hiper Macaé",
+      "cidade": "Macaé",
+      "uf": "RJ",
+      "endereco": "Avenida Aluizio da Silva Gomes, Glória",
+      "carregar": false
+    },
+    {
+      "id": "hiper-alcantara",
+      "nome": "Hiper Alcântara",
+      "cidade": "Rio de Janeiro",
+      "uf": "RJ",
+      "endereco": "Rua Doutor Alfredo Backer, Alcântara",
+      "carregar": false
+    },
+    {
+      "id": "hiper-campo-grande-campo-grande",
+      "nome": "Hiper Campo Grande - Campo Grande",
+      "cidade": "Rio de Janeiro",
+      "uf": "RJ",
+      "endereco": "Estrada das Capoeiras, Campo Grande",
+      "carregar": false
+    },
+    {
+      "id": "hiper-norte-shopping",
+      "nome": "Hiper Norte Shopping",
+      "cidade": "Rio de Janeiro",
+      "uf": "RJ",
+      "endereco": "Avenida Dom Helder Câmara, Cachambi",
+      "carregar": false
+    },
+    {
+      "id": "hiper-rio-barra",
+      "nome": "Hiper Rio Barra",
+      "cidade": "Rio de Janeiro",
+      "uf": "RJ",
+      "endereco": "Avenida das Américas, Barra da Tijuca",
+      "carregar": false
+    },
+    {
+      "id": "hiper-sulacap",
+      "nome": "Hiper Sulacap",
+      "cidade": "Rio de Janeiro",
+      "uf": "RJ",
+      "endereco": "Avenida Marechal Fontelli, Jardim Sulacap",
+      "carregar": false
+    },
+    {
+      "id": "hiper-mossoro",
+      "nome": "Hiper Mossoró",
+      "cidade": "Mossoró",
+      "uf": "RN",
+      "endereco": "R DIOCESANA, DOZE ANOS",
+      "carregar": false
+    },
+    {
+      "id": "hiper-natal",
+      "nome": "Hiper Natal",
+      "cidade": "Natal",
+      "uf": "RN",
+      "endereco": "BR 101, Lagoa Nova",
+      "carregar": false
+    },
+    {
+      "id": "hiper-natal-zona-norte",
+      "nome": "Hiper Natal Zona Norte",
+      "cidade": "Natal",
+      "uf": "RN",
+      "endereco": "Avenida Doutor João Medeiros Filho, Potengi",
+      "carregar": false
+    },
+    {
+      "id": "carrefour-barra-do-ribeiro",
+      "nome": "Carrefour Barra do Ribeiro",
+      "cidade": "Barra do Ribeiro",
+      "uf": "RS",
+      "endereco": "Avenida Visconde do Rio Grande, Centro",
+      "carregar": false
+    },
+    {
+      "id": "hiper-canoas",
+      "nome": "Hiper Canoas",
+      "cidade": "Canoas",
+      "uf": "RS",
+      "endereco": "Rua Mathias Velho, Mathias Velho",
+      "carregar": false
+    },
+    {
+      "id": "hiper-caxias",
+      "nome": "Hiper Caxias",
+      "cidade": "Caxias do Sul",
+      "uf": "RS",
+      "endereco": "Rodovia RS-122 (Machado de Assis até N. S. Aparecida), Distrito Industrial",
+      "carregar": false
+    },
+    {
+      "id": "carrefour-gramado",
+      "nome": "Carrefour Gramado",
+      "cidade": "Gramado",
+      "uf": "RS",
+      "endereco": "Avenida Borges de Medeiros, Centro",
+      "carregar": false
+    },
+    {
+      "id": "hiper-gravatai",
+      "nome": "Hiper Gravataí",
+      "cidade": "Gravataí",
+      "uf": "RS",
+      "endereco": "Avenida Dorival Cândido Luz de Oliveira, Centro",
+      "carregar": false
+    },
+    {
+      "id": "carrefour-guaiba",
+      "nome": "Carrefour Guaíba",
+      "cidade": "Guaíba",
+      "uf": "RS",
+      "endereco": "Avenida Nestor de Moura Jardim, Schell",
+      "carregar": false
+    },
+    {
+      "id": "carrefour-general-osorio",
+      "nome": "Carrefour General Osório",
+      "cidade": "Pelotas",
+      "uf": "RS",
+      "endereco": "Rua General Osório, Centro",
+      "carregar": false
+    },
+    {
+      "id": "hiper-pelotas",
+      "nome": "Hiper Pelotas",
+      "cidade": "Pelotas",
+      "uf": "RS",
+      "endereco": "Avenida Presidente Juscelino Kubtscheck De Oliveira, AREAL",
+      "carregar": false
+    },
+    {
+      "id": "hiper-cristal",
+      "nome": "Hiper Cristal",
+      "cidade": "Porto Alegre",
+      "uf": "RS",
+      "endereco": "Avenida Diario De Noticias, CRISTAL",
+      "carregar": false
+    },
+    {
+      "id": "hiper-partenon",
+      "nome": "Hiper Partenon",
+      "cidade": "Porto Alegre",
+      "uf": "RS",
+      "endereco": "Rua Albion, Partenon",
+      "carregar": false
+    },
+    {
+      "id": "hiper-passo-d-areia",
+      "nome": "Hiper Passo d Areia",
+      "cidade": "Porto Alegre",
+      "uf": "RS",
+      "endereco": "Avenida Plínio Brasil Milano, Passo d Areia",
+      "carregar": false
+    },
+    {
+      "id": "hiper-santa-maria",
+      "nome": "Hiper Santa Maria",
+      "cidade": "Santa Maria",
+      "uf": "RS",
+      "endereco": "Avenida Rio Branco, Centro",
+      "carregar": false
+    },
+    {
+      "id": "hiper-viamao",
+      "nome": "Hiper Viamão",
+      "cidade": "Viamão",
+      "uf": "RS",
+      "endereco": "Avenida Senador Salgado Filho, SANTA CECILIA",
+      "carregar": false
+    },
+    {
+      "id": "hiper-balneario-camboriu",
+      "nome": "Hiper Balneário Camboriu",
+      "cidade": "Balneário Camboriú",
+      "uf": "SC",
+      "endereco": "Avenida Brasil, Centro",
+      "carregar": false
+    },
+    {
+      "id": "hiper-florianopolis-shopping",
+      "nome": "Hiper Florianópolis Shopping",
+      "cidade": "Florianópolis",
+      "uf": "SC",
+      "endereco": "Avenida Madre Benvenuta, SANTA MONICA",
+      "carregar": false
+    },
+    {
+      "id": "hiper-barueri-tambore",
+      "nome": "Hiper Barueri Tamboré",
+      "cidade": "Barueri",
+      "uf": "SP",
+      "endereco": "Alameda Araguaia, Tamboré",
+      "carregar": false
+    },
+    {
+      "id": "hiper-tambore",
+      "nome": "Hiper Tamboré",
+      "cidade": "Barueri",
+      "uf": "SP",
+      "endereco": "Avenida Piracema, Tamboré",
+      "carregar": false
+    },
+    {
+      "id": "bairro-cacapava",
+      "nome": "Bairro Caçapava",
+      "cidade": "Caçapava",
+      "uf": "SP",
+      "endereco": "Avenida Brasil, Centro",
+      "carregar": false
+    },
+    {
+      "id": "bairro-campinas",
+      "nome": "Bairro Campinas",
+      "cidade": "Campinas",
+      "uf": "SP",
+      "endereco": "Avenida José de Souza Campos, Cambuí",
+      "carregar": false
+    },
+    {
+      "id": "hiper-campinas",
+      "nome": "Hiper Campinas",
+      "cidade": "Campinas",
+      "uf": "SP",
+      "endereco": "Rodovia Dom Pedro I, Jardim Nilópolis",
+      "carregar": false
+    },
+    {
+      "id": "hiper-iguatemi",
+      "nome": "Hiper Iguatemi",
+      "cidade": "Campinas",
+      "uf": "SP",
+      "endereco": "Avenida Projetada, Vila Brandina",
+      "carregar": false
+    },
+    {
+      "id": "hiper-valinhos",
+      "nome": "Hiper Valinhos",
+      "cidade": "Campinas",
+      "uf": "SP",
+      "endereco": "Avenida Engenheiro Antônio Francisco Paula de Souza, Jardim Von Zuben",
+      "carregar": false
+    },
+    {
+      "id": "hiper-guaruja",
+      "nome": "Hiper Guarujá",
+      "cidade": "Guarujá",
+      "uf": "SP",
+      "endereco": "Avenida Dom Pedro I, Jardim Bel Mar",
+      "carregar": false
+    },
+    {
+      "id": "hiper-guarulhos-macedo",
+      "nome": "Hiper Guarulhos - Macedo",
+      "cidade": "Guarulhos",
+      "uf": "SP",
+      "endereco": "Avenida Paulo Faccini, Macedo",
+      "carregar": false
+    },
+    {
+      "id": "hiper-guarulhos-vila-rio-de-janeiro",
+      "nome": "Hiper Guarulhos - Vila Rio De Janeiro",
+      "cidade": "Guarulhos",
+      "uf": "SP",
+      "endereco": "Avenida Benjamin Harris Hunnicutt, Vila Rio de Janeiro",
+      "carregar": false
+    },
+    {
+      "id": "bairro-indaiatuba",
+      "nome": "Bairro Indaiatuba",
+      "cidade": "Indaiatuba",
+      "uf": "SP",
+      "endereco": "Avenida Presidente Kennedy, Cidade Nova",
+      "carregar": false
+    },
+    {
+      "id": "bairro-itu",
+      "nome": "Bairro Itu",
+      "cidade": "Itu",
+      "uf": "SP",
+      "endereco": "Avenida Dr. Otaviano Pereira Mendes, Jd. Corazza",
+      "carregar": false
+    },
+    {
+      "id": "hiper-jundiai",
+      "nome": "Hiper Jundiaí",
+      "cidade": "Jundiaí",
+      "uf": "SP",
+      "endereco": "Avenida Professora Maria do Carmo Guimarães Pellegrini, Moisés",
+      "carregar": false
+    },
+    {
+      "id": "hiper-osasco-centro",
+      "nome": "Hiper Osasco - Centro",
+      "cidade": "Osasco",
+      "uf": "SP",
+      "endereco": "Avenida Dos Autonomistas, CENTRO",
+      "carregar": false
+    },
+    {
+      "id": "hiper-osasco-vila-yara",
+      "nome": "Hiper Osasco - Vila Yara",
+      "cidade": "Osasco",
+      "uf": "SP",
+      "endereco": "Avenida dos Autonomistas, Vila Yara",
+      "carregar": false
+    },
+    {
+      "id": "hiper-nova-piracicaba",
+      "nome": "Hiper Nova Piracicaba",
+      "cidade": "Piracicaba",
+      "uf": "SP",
+      "endereco": "Avenida Ruy Teixeira Mendes, Glebas Califórnia",
+      "carregar": false
+    },
+    {
+      "id": "bairro-praia-grande",
+      "nome": "Bairro Praia Grande",
+      "cidade": "Praia Grande",
+      "uf": "SP",
+      "endereco": "Avenida Castelo Branco, Vila Guilhermina",
+      "carregar": false
+    },
+    {
+      "id": "hiper-prudente",
+      "nome": "Hiper Prudente",
+      "cidade": "Presidente Prudente",
+      "uf": "SP",
+      "endereco": "Avenida Manoel Goulart, Jardim das Rosas",
+      "carregar": false
+    },
+    {
+      "id": "bairro-ribeirao-preto",
+      "nome": "Bairro Ribeirão Preto",
+      "cidade": "Ribeirão Preto",
+      "uf": "SP",
+      "endereco": "Rua Rui Barbosa, Centro",
+      "carregar": false
+    },
+    {
+      "id": "hiper-ribeirao-preto-via-norte",
+      "nome": "Hiper Ribeirão Preto Via Norte",
+      "cidade": "Ribeirão Preto",
+      "uf": "SP",
+      "endereco": "Rua Municipal, Ipiranga",
+      "carregar": false
+    },
+    {
+      "id": "hiper-ribeirao-shopping",
+      "nome": "Hiper Ribeirão Shopping",
+      "cidade": "Ribeirão Preto",
+      "uf": "SP",
+      "endereco": "Avenida Coronel Fernando Ferreira Leite, Jardim California",
+      "carregar": false
+    },
+    {
+      "id": "bairro-salto",
+      "nome": "Bairro Salto",
+      "cidade": "Salto",
+      "uf": "SP",
+      "endereco": "Rua Campos Sales, Vila Nova",
+      "carregar": false
+    },
+    {
+      "id": "bairro-alphaville",
+      "nome": "Bairro Alphaville",
+      "cidade": "Santana de Parnaíba",
+      "uf": "SP",
+      "endereco": "Avenida Dr. Yojiro Takaoka, Tamboré",
+      "carregar": false
+    },
+    {
+      "id": "hiper-santo-andre",
+      "nome": "Hiper Santo André",
+      "cidade": "Santo André",
+      "uf": "SP",
+      "endereco": "Avenida Pedro Américo, Vila Humaitá",
+      "carregar": false
+    },
+    {
+      "id": "hiper-santo-andre-oratorio",
+      "nome": "Hiper Santo André Oratório",
+      "cidade": "Santo André",
+      "uf": "SP",
+      "endereco": "Rua Oratório, Jardim do Carmo",
+      "carregar": false
+    },
+    {
+      "id": "hiper-santo-andre-shopping",
+      "nome": "Hiper Santo Andre Shopping",
+      "cidade": "Santo André",
+      "uf": "SP",
+      "endereco": "Rua Pereira Barreto, Jardim Paraíso",
+      "carregar": false
+    },
+    {
+      "id": "hiper-praiamar-shopping",
+      "nome": "Hiper Praiamar Shopping",
+      "cidade": "Santos",
+      "uf": "SP",
+      "endereco": "Rua Alexandre Martins, Aparecida",
+      "carregar": false
+    },
+    {
+      "id": "hiper-santos",
+      "nome": "Hiper Santos",
+      "cidade": "Santos",
+      "uf": "SP",
+      "endereco": "Av. Conselheiro Nébias, Boqueirão",
+      "carregar": false
+    },
+    {
+      "id": "bairro-sao-bernardo",
+      "nome": "Bairro São Bernardo",
+      "cidade": "São Bernardo do Campo",
+      "uf": "SP",
+      "endereco": "Rua José Benedetti, Centro",
+      "carregar": false
+    },
+    {
+      "id": "hiper-demarchi",
+      "nome": "Hiper Demarchi",
+      "cidade": "São Bernardo do Campo",
+      "uf": "SP",
+      "endereco": "Avenida Maria Servidei Demarchi, Demarchi",
+      "carregar": false
+    },
+    {
+      "id": "hiper-sao-bernardo-do-campo-pauliceia",
+      "nome": "Hiper São Bernardo do Campo Pauliceia",
+      "cidade": "São Bernardo do Campo",
+      "uf": "SP",
+      "endereco": "Avenida do Taboão, Taboão",
+      "carregar": false
+    },
+    {
+      "id": "hiper-senador-vergueiro",
+      "nome": "Hiper Senador Vergueiro",
+      "cidade": "São Bernardo do Campo",
+      "uf": "SP",
+      "endereco": "Avenida Senador Vergueiro, Jardim Três Marias",
+      "carregar": false
+    },
+    {
+      "id": "hiper-sao-caetano-do-sul",
+      "nome": "Hiper São Caetano do Sul",
+      "cidade": "São Caetano do Sul",
+      "uf": "SP",
+      "endereco": "Rua Aquidaban, Fundação",
+      "carregar": false
+    },
+    {
+      "id": "bairro-sao-carlos-santa-felicia",
+      "nome": "Bairro São Carlos - Santa Felícia",
+      "cidade": "São Carlos",
+      "uf": "SP",
+      "endereco": "Avenida Bruno Ruggiero Filho, Santa Felícia",
+      "carregar": false
+    },
+    {
+      "id": "bairro-sao-carlos-vila-costa-do-sol",
+      "nome": "Bairro São Carlos - Vila Costa Do Sol",
+      "cidade": "São Carlos",
+      "uf": "SP",
+      "endereco": "Avenida São Carlos, Vila Costa do Sol",
+      "carregar": false
+    },
+    {
+      "id": "hiper-sao-jose-do-rio-preto",
+      "nome": "Hiper São José do Rio Preto",
+      "cidade": "São José do Rio Preto",
+      "uf": "SP",
+      "endereco": "Avenida Tancredo Neves, Cristo Rei",
+      "carregar": false
+    },
+    {
+      "id": "hiper-sao-jose-do-rio-preto-shopping",
+      "nome": "Hiper São Jose do Rio Preto Shopping",
+      "cidade": "São José do Rio Preto",
+      "uf": "SP",
+      "endereco": "Avenida Brigadeiro Faria Lima, Jardim Fernandes",
+      "carregar": false
+    },
+    {
+      "id": "hiper-sao-jose-dos-campos",
+      "nome": "Hiper São José dos Campos",
+      "cidade": "São José dos Campos",
+      "uf": "SP",
+      "endereco": "Avenida Deputado Benedito Matarazzo, Jardim Serimbura",
+      "carregar": false
+    },
+    {
+      "id": "bairro-interlagos",
+      "nome": "Bairro Interlagos",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "endereco": "Avenida Interlagos, Estrada Rio Branco",
+      "carregar": false
+    },
+    {
+      "id": "bairro-morumbi",
+      "nome": "Bairro Morumbi",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "endereco": "Avenida Guilherme Dumont Vilares, Morumbi",
+      "carregar": false
+    },
+    {
+      "id": "carrefour-market-aclimacao",
+      "nome": "Carrefour Market Aclimação",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "endereco": "Avenida da Aclimação, Aclimação",
+      "carregar": false
+    },
+    {
+      "id": "express-horto-do-ype",
+      "nome": "Express Horto do Ypê",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "endereco": "Rua Francisco da Cruz Mellão, Parque Munhoz",
+      "carregar": false
+    },
+    {
+      "id": "hiper-analia-franco",
+      "nome": "Hiper Anália Franco",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "endereco": "Avenida Regente Feijó, Vila Regente Feijó",
+      "carregar": false
+    },
+    {
+      "id": "hiper-anchieta",
+      "nome": "Hiper Anchieta",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "endereco": "Via Anchieta, Saúde",
+      "carregar": false
+    },
+    {
+      "id": "hiper-aricanduva",
+      "nome": "Hiper Aricanduva",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "endereco": "Avenida Rio das Pedras, Jardim Aricanduva",
+      "carregar": false
+    },
+    {
+      "id": "hiper-brooklin",
+      "nome": "Hiper Brooklin",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "endereco": "Avenida Santo Amaro, Brooklin",
+      "carregar": false
+    },
+    {
+      "id": "hiper-butanta",
+      "nome": "Hiper Butantã",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "endereco": "Avenida Professor Francisco Morato, Caxingui",
+      "carregar": false
+    },
+    {
+      "id": "hiper-cambuci",
+      "nome": "Hiper Cambuci",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "endereco": "Praça Alberto Lion, Cambuci",
+      "carregar": false
+    },
+    {
+      "id": "hiper-casa-verde",
+      "nome": "Hiper Casa Verde",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "endereco": "Rua Marambaia, Casa Verde",
+      "carregar": false
+    },
+    {
+      "id": "hiper-giovani-gronchi",
+      "nome": "Hiper Giovani Gronchi",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "endereco": "Avenida Alberto Augusto Alves, Vila Andrade",
+      "carregar": false
+    },
+    {
+      "id": "hiper-imigrantes",
+      "nome": "Hiper Imigrantes",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "endereco": "Rua Ribeiro Lacerda, Bosque da Saúde",
+      "carregar": false
+    },
+    {
+      "id": "hiper-limao",
+      "nome": "Hiper Limão",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "endereco": "Avenida Otaviano Alves de Lima, Limão",
+      "carregar": false
+    },
+    {
+      "id": "hiper-pamplona",
+      "nome": "Hiper Pamplona",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "endereco": "Rua Pamplona, Jardim Paulista",
+      "carregar": false
+    },
+    {
+      "id": "hiper-pessego",
+      "nome": "Hiper Pêssego",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "endereco": "Estrada do Pêssego, José Bonifácio",
+      "carregar": false
+    },
+    {
+      "id": "hiper-pinheiros",
+      "nome": "Hiper Pinheiros",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "endereco": "Avenida das Nações Unidas, Vila Gomes",
+      "carregar": false
+    },
+    {
+      "id": "hiper-raposo-tavares",
+      "nome": "Hiper Raposo Tavares",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "endereco": "Rodovia Raposo Tavares, Jardim Cambará",
+      "carregar": false
+    },
+    {
+      "id": "hiper-shopping-eldorado",
+      "nome": "Hiper Shopping Eldorado",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "endereco": "Avenida Rebouças, Pinheiros",
+      "carregar": false
+    },
+    {
+      "id": "hiper-shopping-interlagos",
+      "nome": "Hiper Shopping Interlagos",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "endereco": "Avenida Interlagos, Jardim Consórcio",
+      "carregar": false
+    },
+    {
+      "id": "hiper-taboao-da-serra",
+      "nome": "Hiper Taboão da Serra",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "endereco": "Rodovia Régis Bittencourt, Jardim São Miguel",
+      "carregar": false
+    },
+    {
+      "id": "hiper-tiete",
+      "nome": "Hiper Tietê",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "endereco": "Avenida Morvan Dias de Figueiredo, Vila Guilherme",
+      "carregar": false
+    },
+    {
+      "id": "hiper-washington-luis",
+      "nome": "Hiper Washington Luis",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "endereco": "Avenida Washington Luiz, Santo Amaro",
+      "carregar": false
+    },
+    {
+      "id": "hiper-sao-vicente",
+      "nome": "Hiper São Vicente",
+      "cidade": "São Vicente",
+      "uf": "SP",
+      "endereco": "Avenida Prefeito José Monteiro, Jardim Independência",
+      "carregar": false
+    },
+    {
+      "id": "hiper-esplanada",
+      "nome": "Hiper Esplanada",
+      "cidade": "Sorocaba",
+      "uf": "SP",
+      "endereco": "Avenida Giseli Costantino, Parque Bela Vista",
+      "carregar": false
+    },
+    {
+      "id": "hiper-sorocaba-norte",
+      "nome": "Hiper Sorocaba Norte",
+      "cidade": "Sorocaba",
+      "uf": "SP",
+      "endereco": "Avenida Brasil, Terra Vermelha",
+      "carregar": false
+    },
+    {
+      "id": "drogaria-suzano",
+      "nome": "Drogaria Suzano",
+      "cidade": "Suzano",
+      "uf": "SP",
+      "endereco": "Avenida Vereador João Batista Fitipaldi, Vila Maluf",
+      "carregar": false
+    },
+    {
+      "id": "bairro-taubate",
+      "nome": "Bairro Taubaté",
+      "cidade": "Taubaté",
+      "uf": "SP",
+      "endereco": "Avenida Marechal Deodoro, Centro",
+      "carregar": false
+    },
+    {
+      "id": "hiper-taubate-charles",
+      "nome": "Hiper Taubaté Charles",
+      "cidade": "Taubaté",
+      "uf": "SP",
+      "endereco": "Avenida Charles Schnneider, Barranco",
+      "carregar": false
+    },
+    {
+      "id": "bairro-vinhedo",
+      "nome": "Bairro Vinhedo",
+      "cidade": "Vinhedo",
+      "uf": "SP",
+      "endereco": "Estrada da Boiada, Jardim Casa Verde",
+      "carregar": false
+    }
   ],
   "ceps": []
 }

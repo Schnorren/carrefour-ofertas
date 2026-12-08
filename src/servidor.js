@@ -2,9 +2,9 @@
 // Servidor local da tela: npm start → http://localhost:3210
 //
 // Serve a tela com os dados atuais e deixa escolher as lojas pela própria
-// tela (botão "Lojas"): lista as lojas de retirada das UFs de config.json,
-// e "Carregar" roda src/varrer.js com as lojas novas, mantendo as que já
-// estavam carregadas. Uma varredura por vez. Só escuta em 127.0.0.1.
+// tela (botão "Lojas"): lista as lojas de retirada do Brasil todo (e aceita
+// CEPs de entrega), e "Carregar" roda src/varrer.js com as novas, mantendo
+// as que já estavam carregadas. Uma varredura por vez. Só escuta em 127.0.0.1.
 
 import http from 'node:http';
 import { spawn } from 'node:child_process';
@@ -12,22 +12,21 @@ import { existsSync } from 'node:fs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { Carrefour } from './carrefour.js';
-import { converterAntigo, idDaLoja, juntar } from './formato.js';
+import { Carrefour, formatarCep } from './carrefour.js';
+import { converterAntigo, juntar } from './formato.js';
 import { gerarPagina } from './gerar-pagina.js';
 import { abrirNoNavegador } from './navegador.js';
+import { gravarConfig, lerConfig, sincronizar } from './config.js';
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DADOS = join(RAIZ, 'dados');
 const ARQUIVO = join(DADOS, 'produtos.json');
-const CONFIG = join(RAIZ, 'config.json');
 const PROGRESSO = join(DADOS, 'progresso.json');
 const PORTA = Number(process.env.PORTA || 3210);
 const MIN_POR_LOJA = 7; // estimativa mostrada na tela
 
 const lerJson = async (f, padrao) => (existsSync(f) ? JSON.parse(await readFile(f, 'utf8')) : padrao);
 const lerDados = async () => (existsSync(ARQUIVO) ? converterAntigo(await lerJson(ARQUIVO)) : null);
-const lerConfig = () => lerJson(CONFIG, {});
 
 // ---------- lojas do site (guardadas por 6 h) ----------
 let cacheLojas = null;
@@ -35,6 +34,7 @@ async function lojasDoSite() {
   if (cacheLojas && Date.now() - cacheLojas.em < 6 * 3600_000) return cacheLojas.lojas;
   const lojas = await new Carrefour({ pausaMs: 500 }).lojasDeRetirada();
   cacheLojas = { em: Date.now(), lojas };
+  await gravarConfig(sincronizar(await lerConfig(), lojas)); // config.json com todas as lojas
   return lojas;
 }
 
@@ -60,41 +60,54 @@ function iniciarVarredura(argumentos, descricao) {
 }
 
 // ---------- rotas ----------
-async function apiLojas(url) {
-  const config = await lerConfig();
-  const ufs = (url.searchParams.get('uf') || (config.ufs ?? ['RS', 'SC']).join(','))
-    .split(',').map((x) => x.trim().toUpperCase()).filter(Boolean);
+// Todas as lojas de retirada + os locais já carregados (lojas e CEPs).
+async function apiLojas() {
   const todas = await lojasDoSite();
   const dados = await lerDados();
+  const config = await lerConfig();
+  const marcadas = new Set(config.lojas.filter((l) => l.carregar).map((l) => l.id));
   const carregadas = new Map((dados?.locais ?? []).map((l) => [l.id, l]));
+  const quando = (id) => carregadas.get(id)?.atualizadoEm ?? dados?.geradoEm ?? null;
   const lojas = todas
-    .filter((l) => ufs.includes(l.state))
-    .map((l) => {
-      const id = idDaLoja(l, todas);
-      const c = carregadas.get(id);
-      return {
-        id, nome: l.name, cidade: l.city, uf: l.state, endereco: `${l.street}, ${l.neighborhood}`,
-        chave: todas.filter((o) => o.name === l.name).length > 1 ? `${l.name} (${l.city})` : l.name,
-        carregada: !!c, atualizadoEm: c?.atualizadoEm ?? dados?.geradoEm ?? null,
-      };
-    })
+    .map((l) => ({
+      id: l.id, tipo: 'loja', nome: l.nome, chave: l.nome, cidade: l.city, uf: l.state,
+      endereco: `${l.street}, ${l.neighborhood}`,
+      carregada: carregadas.has(l.id), atualizadoEm: carregadas.has(l.id) ? quando(l.id) : null,
+      marcada: marcadas.has(l.id),
+    }))
     .sort((a, b) => `${a.uf}${a.cidade}${a.nome}`.localeCompare(`${b.uf}${b.cidade}${b.nome}`, 'pt-BR'));
-  // Locais carregados que não são lojas dessas UFs (CEPs, outras UFs) também aparecem.
-  const outros = (dados?.locais ?? []).filter((l) => !lojas.some((x) => x.id === l.id))
-    .map((l) => ({ id: l.id, nome: l.nome, cidade: l.cidade ?? '', uf: l.uf ?? '', endereco: l.endereco ?? '', carregada: true, atualizadoEm: l.atualizadoEm ?? dados.geradoEm, soManter: true }));
-  return { ufs, lojas: [...lojas, ...outros], minPorLoja: MIN_POR_LOJA, temProgresso: existsSync(PROGRESSO) && !varredura.rodando };
+  // CEPs carregados e lojas que o site não lista mais (só dá para manter ou tirar).
+  const outros = (dados?.locais ?? []).filter((l) => !lojas.some((x) => x.id === l.id)).map((l) => {
+    const cep = l.tipo === 'cep' || l.id.startsWith('cep-') ? (l.cep || l.id.slice(4)) : null;
+    return {
+      id: l.id, tipo: cep ? 'cep' : 'loja', nome: l.nome, chave: cep ?? l.nome, cidade: l.cidade ?? '', uf: l.uf ?? '',
+      endereco: l.endereco ?? '', carregada: true, atualizadoEm: quando(l.id), soManter: !cep,
+    };
+  });
+  // CEPs marcados em config.json que ainda não foram carregados.
+  const cepsMarcados = config.ceps.map((c) => String(c).replace(/\D/g, '')).filter((c) => c.length === 8 && !carregadas.has(`cep-${c}`))
+    .map((c) => ({ id: `cep-${c}`, tipo: 'cep', nome: `CEP ${formatarCep(c)}`, chave: c, cidade: '', uf: '', endereco: 'preço de entrega', carregada: false, marcada: true }));
+  return { lojas: [...lojas, ...outros, ...cepsMarcados], minPorLoja: MIN_POR_LOJA, temProgresso: existsSync(PROGRESSO) && !varredura.rodando };
 }
 
 async function apiCarregar(corpo) {
   if (varredura.rodando) return [409, { erro: 'Já há uma varredura rodando.' }];
   const { ler = [], manter = [], comparar = true } = corpo;
-  const { lojas } = await apiLojas(new URL('http://x/'));
+  const { lojas } = await apiLojas();
   const porId = new Map(lojas.map((l) => [l.id, l]));
-  const aLer = ler.map((id) => porId.get(id)).filter((l) => l && !l.soManter);
+  // Um id "cep-XXXXXXXX" que ainda não está carregado é um CEP novo.
+  const local = (id) => {
+    if (porId.has(id)) return porId.get(id);
+    const m = /^cep-(\d{8})$/.exec(id);
+    return m ? { id, tipo: 'cep', chave: m[1], nome: `CEP ${formatarCep(m[1])}` } : null;
+  };
+  const aLer = ler.map(local).filter((l) => l && !l.soManter);
+  const mantidos = manter.map(local).filter(Boolean);
   // Guarda a escolha em config.json (vale para o npm run varrer também).
-  const config = await lerConfig();
-  const nomes = [...manter.map((id) => porId.get(id)).filter((l) => l && !l.soManter), ...aLer].map((l) => l.chave);
-  await writeFile(CONFIG, JSON.stringify({ ...config, lojas: nomes, ceps: config.ceps ?? [] }, null, 2) + '\n');
+  const escolhidos = [...mantidos, ...aLer].filter((l) => !l.soManter);
+  const config = sincronizar(await lerConfig(), await lojasDoSite(), escolhidos.filter((l) => l.tipo === 'loja').map((l) => l.id));
+  config.ceps = escolhidos.filter((l) => l.tipo === 'cep').map((l) => l.chave);
+  await gravarConfig(config);
   if (!aLer.length) {
     // Só tirar (ou manter) lojas: refaz o arquivo sem varrer.
     const saida = juntar(await lerDados(), manter);
@@ -102,7 +115,11 @@ async function apiCarregar(corpo) {
     await writeFile(join(DADOS, 'ofertas.html'), await gerarPagina(saida));
     return [200, { feito: true }];
   }
-  const args = ['--lojas', aLer.map((l) => l.chave).join(',')];
+  const args = [];
+  const lojasLer = aLer.filter((l) => l.tipo === 'loja').map((l) => l.chave);
+  const cepsLer = aLer.filter((l) => l.tipo === 'cep').map((l) => l.chave);
+  if (lojasLer.length) args.push('--lojas', lojasLer.join(','));
+  if (cepsLer.length) args.push('--cep', cepsLer.join(','));
   if (manter.length) args.push('--manter', manter.join(','));
   if (!comparar) args.push('--sem-comparar');
   iniciarVarredura(args, `lendo ${aLer.map((l) => l.nome).join(', ')}`);
@@ -131,7 +148,7 @@ const servidor = http.createServer(async (req, res) => {
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
       return res.end(await pagina());
     }
-    if (req.method === 'GET' && url.pathname === '/api/lojas') return json(200, await apiLojas(url));
+    if (req.method === 'GET' && url.pathname === '/api/lojas') return json(200, await apiLojas());
     if (req.method === 'GET' && url.pathname === '/api/varredura') return json(200, varredura);
     if (req.method === 'POST' && url.pathname === '/api/carregar') return json(...(await apiCarregar(await lerCorpo(req))));
     if (req.method === 'POST' && url.pathname === '/api/continuar') {

@@ -2,10 +2,11 @@
 // Varre o catálogo inteiro do Mercado Carrefour em uma ou mais lojas (ou CEPs)
 // e gera dados/produtos.json e dados/ofertas.html (a tela, já com os dados).
 //
-//   npm run varrer                                  → as lojas de config.json
+//   npm start                                       → escolher as lojas pela tela (o mais fácil)
+//   npm run varrer                                  → as lojas de config.json (a última escolha)
 //   npm run varrer -- --lojas "Hiper Partenon,Hiper Cristal"
-//   npm run varrer -- --cep 90670001,01310100       → CEPs de entrega
-//   npm run varrer -- --listar-lojas "porto alegre" → mostra as lojas de retirada
+//   npm run varrer -- --cep 01310100,90670001       → CEPs de entrega
+//   npm run varrer -- --listar-lojas "campinas"     → lojas de retirada (nome, cidade, UF ou bairro)
 //   npm run varrer -- --continuar                   → retoma uma varredura interrompida
 //   npm run varrer -- --pausa 2000                  → mais devagar (ms entre requisições)
 //   npm run varrer -- --sem-comparar                → não busca o preço sem CEP
@@ -23,12 +24,12 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Carrefour, VerificacaoHumana, formatarCep } from './carrefour.js';
 import { calcularOfertas, normalizar, precoDoProduto } from './normalizar.js';
-import { converterAntigo, idDaLoja, juntar } from './formato.js';
+import { converterAntigo, juntar } from './formato.js';
 import { gerarPagina } from './gerar-pagina.js';
+import { gravarConfig, lerConfig, lojasMarcadas, sincronizar } from './config.js';
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DADOS = join(RAIZ, 'dados');
-const CONFIG = join(RAIZ, 'config.json');
 const PROGRESSO = join(DADOS, 'progresso.json');
 const POR_PAGINA = 100;
 const TETO_PAGINAS = 50; // o site não passa da página 50 numa listagem
@@ -46,10 +47,10 @@ async function argumentos() {
   let lojas = lista(valor('lojas'));
   let ceps = lista(valor('cep'));
   if (!lojas.length && !ceps.length) {
-    const config = existsSync(CONFIG) ? JSON.parse(await readFile(CONFIG, 'utf8')) : {};
-    lojas = config.lojas ?? [];
-    ceps = config.ceps ?? [];
-    if (!lojas.length && !ceps.length) ceps = ['90670001'];
+    // As lojas com "carregar": true em config.json, e os CEPs de lá.
+    const config = await lerConfig();
+    lojas = lojasMarcadas(config);
+    ceps = config.ceps;
   }
   return {
     lojas,
@@ -63,30 +64,32 @@ async function argumentos() {
   };
 }
 
-const descreverLoja = (l) => `${l.name} — ${l.street}, ${l.neighborhood}, ${l.city}/${l.state}`;
+const descreverLoja = (l) => `${l.nome} — ${l.street}, ${l.neighborhood}, ${l.city}/${l.state}`;
 
 /** Nomes de loja e CEPs → lista de locais a varrer. */
 async function resolverLocais(args, cf) {
   const locais = [];
   if (args.lojas.length) {
     const todas = await cf.lojasDeRetirada();
+    await gravarConfig(sincronizar(await lerConfig(), todas)); // lista de lojas em dia
     for (const nome of args.lojas) {
       const alvo = simples(nome);
-      // "Hiper Cristal", ou "Hiper Guarulhos (Guarulhos)" quando o nome se repete.
-      let achadas = todas.filter((l) => simples(l.name) === alvo);
-      if (achadas.length !== 1) achadas = todas.filter((l) => simples(`${l.name} ${l.city}`) === alvo);
-      if (!achadas.length) achadas = todas.filter((l) => simples(`${l.name} ${l.city}`).includes(alvo));
+      // O nome único da loja ("Hiper Osasco - Vila Yara"), o id, ou um pedaço
+      // que só bata com uma loja.
+      let achadas = todas.filter((l) => simples(l.nome) === alvo || l.id === nome);
+      if (!achadas.length) achadas = todas.filter((l) => simples(l.name) === alvo);
+      if (!achadas.length) achadas = todas.filter((l) => simples(`${l.nome} ${l.city} ${l.state}`).includes(alvo));
       if (achadas.length !== 1) {
         const dica = achadas.length ? achadas.map((l) => `\n    ${descreverLoja(l)}`).join('') : '';
         throw new Error(
           achadas.length
-            ? `"${nome}" bate com mais de uma loja; use o nome completo:${dica}`
+            ? `"${nome}" bate com mais de uma loja; use o nome como aparece abaixo:${dica}`
             : `Loja "${nome}" não encontrada. Veja os nomes com: npm run varrer -- --listar-lojas "sua cidade"`,
         );
       }
       const l = achadas[0];
       locais.push({
-        id: idDaLoja(l, todas), nome: l.name, tipo: 'loja', cidade: l.city, uf: l.state, cep: l.postal_code, loja: l,
+        id: l.id, nome: l.nome, tipo: 'loja', cidade: l.city, uf: l.state, cep: l.postal_code, loja: l,
       });
     }
   }
@@ -148,11 +151,13 @@ async function main() {
 
   if (args.listarLojas != null) {
     const alvo = simples(args.listarLojas);
-    const lojas = (await base.lojasDeRetirada()).filter((l) => simples(`${l.name} ${l.city} ${l.state}`).includes(alvo));
-    for (const l of lojas.sort((a, b) => `${a.city}${a.name}`.localeCompare(`${b.city}${b.name}`, 'pt-BR'))) {
+    const todas = await base.lojasDeRetirada();
+    await gravarConfig(sincronizar(await lerConfig(), todas));
+    const lojas = todas.filter((l) => simples(`${l.nome} ${l.city} ${l.state} ${l.neighborhood}`).includes(alvo));
+    for (const l of lojas.sort((a, b) => `${a.state}${a.city}${a.nome}`.localeCompare(`${b.state}${b.city}${b.nome}`, 'pt-BR'))) {
       console.log(descreverLoja(l));
     }
-    console.log(`\n${lojas.length} lojas. Use o nome em --lojas ou em config.json.`);
+    console.log(`\n${lojas.length} lojas. Use o nome em --lojas, ou marque "carregar": true em config.json (lista atualizada).`);
     return;
   }
 
@@ -168,7 +173,23 @@ async function main() {
   }
 
   if (!estado) {
-    const locais = await resolverLocais(args, base);
+    if (!args.lojas.length && !args.ceps.length) {
+      console.error(
+        'Nenhuma loja escolhida. O mais fácil é escolher pela tela: npm start\n' +
+          'Ou marque "carregar": true nas lojas de config.json, ou pelo terminal:\n' +
+          '  npm run varrer -- --listar-lojas "sua cidade"\n' +
+          '  npm run varrer -- --lojas "Nome da loja"\n' +
+          '  npm run varrer -- --cep 01310100          (preço de entrega num CEP)',
+      );
+      process.exit(1);
+    }
+    let locais;
+    try {
+      locais = await resolverLocais(args, base);
+    } catch (erro) {
+      console.error(`✖ ${erro.message}`);
+      process.exit(1);
+    }
     estado = {
       iniciadoEm: new Date().toISOString(), locais, manter: args.manter,
       porLocal: {}, semCep: { feitas: [], precos: {} }, lacunas: [],
@@ -305,4 +326,7 @@ async function main() {
   console.log(`  Abra: ${join(DADOS, 'ofertas.html')}  (ou: npm run abrir)`);
 }
 
-main();
+main().catch((erro) => {
+  console.error(`✖ ${erro.message}`);
+  process.exit(1);
+});

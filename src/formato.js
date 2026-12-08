@@ -64,14 +64,27 @@ export function converterAntigo(dados) {
 
 const simples = (s) => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 
+const titulo = (s) => String(s ?? '').toLowerCase().replace(/(^|\s)\S/g, (c) => c.toUpperCase());
+
 /**
- * Id estável de uma loja de retirada: o nome em minúsculas com hífens; se
- * o mesmo nome existe em outra cidade (há "Hiper Guarulhos" repetido),
- * a cidade entra no id.
+ * Dá a cada loja de retirada um `nome` único e um `id` estável. O site
+ * repete nomes, às vezes na mesma cidade (dois "Hiper Osasco"): aí o bairro
+ * entra no nome ("Hiper Osasco - Vila Yara"); se ainda repetir, o CEP.
  */
-export function idDaLoja(loja, todas = []) {
-  const repetido = todas.filter((l) => simples(l.name) === simples(loja.name)).length > 1;
-  return simples(repetido ? `${loja.name} ${loja.city}` : loja.name).replace(/ /g, '-');
+export function nomearLojas(lojas) {
+  const contar = (f) => {
+    const m = new Map();
+    for (const l of lojas) m.set(f(l), (m.get(f(l)) ?? 0) + 1);
+    return m;
+  };
+  const porNome = contar((l) => simples(l.name));
+  const porBairro = contar((l) => simples(`${l.name} ${l.neighborhood}`));
+  return lojas.map((l) => {
+    let nome = l.name.trim();
+    if (porNome.get(simples(l.name)) > 1) nome = `${nome} - ${titulo(l.neighborhood)}`;
+    if (porBairro.get(simples(`${l.name} ${l.neighborhood}`)) > 1) nome = `${l.name.trim()} - ${l.postal_code}`;
+    return { ...l, nome, id: simples(nome).replace(/ /g, '-') };
+  });
 }
 
 /** Registros "achatados" (catálogo + campos da loja) de um local já salvo. */

@@ -251,64 +251,125 @@
     }
   }
 
+  // Seleção guardada fora do DOM: trocar o estado ou a busca não perde nada.
+  let sel = new Set();
+  const CHAVE_UF = 'carrefour-ofertas:uf';
+
   function lista(v) {
-    const grupos = new Map();
-    for (const l of info.lojas) {
-      const k = l.soManter ? 'Outros locais carregados' : l.uf;
-      if (!grupos.has(k)) grupos.set(k, new Map());
-      const cid = grupos.get(k);
-      if (!cid.has(l.cidade)) cid.set(l.cidade, []);
-      cid.get(l.cidade).push(l);
-    }
+    // Começa com as carregadas e as marcadas em config.json ("carregar": true).
+    sel = new Set(info.lojas.filter((l) => l.carregada || l.marcada).map((l) => l.id));
+    const ufs = [...new Set(info.lojas.filter((l) => l.uf).map((l) => l.uf))].sort();
+    const contagem = (uf) => info.lojas.filter((l) => l.uf === uf && !l.soManter).length;
+    const ufCarregada = info.lojas.find((l) => (l.carregada || l.marcada) && l.uf)?.uf;
+    const ufInicial = localStorage.getItem(CHAVE_UF) ?? ufCarregada ?? '';
     const falhou = v.fim && v.codigo !== 0;
     corpo.innerHTML = `
       ${falhou ? `<p class="erro">A última varredura parou (${esc(quando(v.fim))}).</p><pre>${esc(v.log.slice(-8).join('\n'))}</pre>
         ${info.temProgresso ? '<p><button class="btn primario" type="button" id="dlgContinuar">Continuar de onde parou</button></p>' : ''}` : ''}
-      <p class="ajuda" style="margin-top:0">Lojas de retirada do site em ${esc(info.ufs.join(' e '))}. Marque as que quer na tela: as novas são lidas
-        (~${info.minPorLoja} min cada), as já carregadas ficam como estão e as desmarcadas saem.</p>
-      <div class="linha" style="margin-bottom:6px"><button class="btn" type="button" data-todas="1" style="flex:0">Marcar todas</button><button class="btn" type="button" data-todas="0" style="flex:0">Desmarcar todas</button><span></span></div>
-      ${[...grupos].map(([uf, cidades]) => `<h3>${esc(uf)}</h3>${[...cidades].map(([cidade, lojas]) => `
-        ${cidade ? `<h4>${esc(cidade)}</h4>` : ''}
-        ${lojas.map((l) => `<label><input type="checkbox" name="dl" value="${esc(l.id)}" ${l.carregada ? 'checked' : ''}>
-          <span style="flex:1">${esc(l.nome)}<small>${esc(l.endereco)}</small></span>
-          <span class="badge" data-badge="${esc(l.id)}"></span></label>`).join('')}`).join('')}`).join('')}
+      <p class="ajuda" style="margin-top:0">Marque as lojas que quer comparar. As novas são lidas do site (~${info.minPorLoja} min cada),
+        as já carregadas ficam como estão e as desmarcadas saem da tela.</p>
+      <h3>Escolhidas</h3>
+      <div class="atalhos" id="dlgEscolhidas"></div>
+      <h3>Lojas de retirada</h3>
+      <div class="linha">
+        <select id="dlgUf" style="flex:0 0 190px"><option value="">Todos os estados (${info.lojas.filter((l) => !l.soManter && l.tipo === 'loja').length})</option>
+          ${ufs.map((uf) => `<option value="${uf}" ${uf === ufInicial ? 'selected' : ''}>${uf} — ${contagem(uf)} loja${contagem(uf) > 1 ? 's' : ''}</option>`).join('')}</select>
+        <input type="text" id="dlgBusca" placeholder="Buscar cidade, bairro ou loja">
+      </div>
+      <div id="dlgLista"></div>
+      <h3>CEP de entrega</h3>
+      <div class="ajuda" style="margin-top:0">Sem loja de retirada perto? Use o preço de entrega de um CEP.</div>
+      <div class="linha"><input type="text" id="dlgCep" inputmode="numeric" placeholder="00000-000" maxlength="9"><button class="btn" type="button" id="dlgAddCep" style="flex:0;white-space:nowrap">Adicionar CEP</button></div>
       <h3>Opções</h3>
-      <label><input type="checkbox" id="dlgAtualizar"> Ler de novo as lojas já carregadas (preços de hoje)</label>
+      <label><input type="checkbox" id="dlgAtualizar"> Ler de novo as já carregadas (preços de hoje)</label>
       <label><input type="checkbox" id="dlgComparar" checked> Comparar com o preço sem CEP (~${info.minPorLoja} min a mais)</label>
       <div class="dlg-rodape"><span class="resumo" id="dlgResumo"></span><button class="btn primario" type="button" id="dlgCarregar">Carregar</button></div>`;
-    corpo.onchange = resumo;
+    if (!ufs.includes(q('#dlgUf').value)) q('#dlgUf').value = '';
+    corpo.onchange = (e) => {
+      if (e.target.name === 'dl') e.target.checked ? sel.add(e.target.value) : sel.delete(e.target.value);
+      if (e.target.id === 'dlgUf') { localStorage.setItem(CHAVE_UF, e.target.value); desenharLista(); }
+      resumo();
+    };
+    q('#dlgBusca').oninput = desenharLista;
+    q('#dlgCep').onkeydown = (e) => { if (e.key === 'Enter') adicionarCep(); };
     corpo.onclick = (e) => {
-      const t = e.target.closest('[data-todas]');
-      if (t) { corpo.querySelectorAll('input[name=dl]').forEach((i) => (i.checked = t.dataset.todas === '1')); resumo(); }
+      const tira = e.target.closest('[data-tira-sel]');
+      if (tira) { sel.delete(tira.dataset.tiraSel); desenharLista(); resumo(); }
+      if (e.target.id === 'dlgAddCep') adicionarCep();
       if (e.target.id === 'dlgCarregar') carregar();
       if (e.target.id === 'dlgContinuar') continuar();
     };
+    desenharLista();
+    resumo();
+  }
+
+  function adicionarCep() {
+    const d = q('#dlgCep').value.replace(/\D/g, '');
+    if (d.length !== 8) { q('#dlgCep').setCustomValidity('CEP com 8 números'); q('#dlgCep').reportValidity(); return; }
+    q('#dlgCep').setCustomValidity('');
+    const id = `cep-${d}`;
+    if (!info.lojas.some((l) => l.id === id)) {
+      info.lojas.push({ id, tipo: 'cep', nome: `CEP ${d.slice(0, 5)}-${d.slice(5)}`, cidade: '', uf: '', endereco: 'preço de entrega', carregada: false });
+    }
+    sel.add(id);
+    q('#dlgCep').value = '';
+    desenharLista(); resumo();
+  }
+
+  const semAcento = (t) => (t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  function desenharLista() {
+    const uf = q('#dlgUf').value;
+    const termos = semAcento(q('#dlgBusca').value).split(/\s+/).filter(Boolean);
+    const visiveis = info.lojas.filter((l) => l.tipo === 'loja' && !l.soManter && (!uf || l.uf === uf) &&
+      termos.every((t) => semAcento(`${l.nome} ${l.cidade} ${l.uf} ${l.endereco}`).includes(t)));
+    const grupos = new Map();
+    for (const l of visiveis) {
+      const k = `${l.uf}|${l.cidade}`;
+      if (!grupos.has(k)) grupos.set(k, []);
+      grupos.get(k).push(l);
+    }
+    q('#dlgLista').innerHTML = visiveis.length ? [...grupos].map(([k, lojas]) => `<h4>${esc(k.replace('|', ' · '))}</h4>
+      ${lojas.map((l) => `<label><input type="checkbox" name="dl" value="${esc(l.id)}" ${sel.has(l.id) ? 'checked' : ''}>
+        <span style="flex:1">${esc(l.nome)}<small>${esc(l.endereco)}</small></span>
+        <span class="badge" data-badge="${esc(l.id)}"></span></label>`).join('')}`).join('')
+      : '<p class="ajuda">Nenhuma loja com esse filtro.</p>';
     resumo();
   }
 
   function escolha() {
-    const marcadas = new Set([...corpo.querySelectorAll('input[name=dl]:checked')].map((i) => i.value));
     const atualizar = q('#dlgAtualizar').checked;
     const ler = [], manter = [], tirar = [];
     for (const l of info.lojas) {
-      if (marcadas.has(l.id)) (l.carregada && (!atualizar || l.soManter) ? manter : ler).push(l.id);
+      if (sel.has(l.id)) (l.carregada && (!atualizar || l.soManter) ? manter : ler).push(l.id);
       else if (l.carregada) tirar.push(l.id);
     }
     return { ler, manter, tirar, comparar: q('#dlgComparar').checked };
   }
 
+  function etiqueta(l, { ler, tirar }) {
+    return ler.includes(l.id) ? ['le', l.carregada ? 'ler de novo' : 'vai ler']
+      : tirar.includes(l.id) ? ['tira', 'sai da tela']
+      : l.carregada ? ['', `carregada ${quando(l.atualizadoEm)}`] : [null, ''];
+  }
+
   function resumo() {
-    const { ler, manter, tirar, comparar } = escolha();
-    for (const l of info.lojas) {
-      const b = corpo.querySelector(`[data-badge="${CSS.escape(l.id)}"]`);
-      const [cls, txt] = ler.includes(l.id) ? ['le', l.carregada ? 'ler de novo' : 'vai ler']
-        : tirar.includes(l.id) ? ['tira', 'sai da tela']
-        : l.carregada ? ['', `carregada ${quando(l.atualizadoEm)}`] : [null, ''];
+    const e = escolha();
+    const { ler, manter, tirar, comparar } = e;
+    for (const b of corpo.querySelectorAll('[data-badge]')) {
+      const [cls, txt] = etiqueta(info.lojas.find((l) => l.id === b.dataset.badge), e);
       b.className = `badge ${cls ?? ''}`; b.textContent = txt; b.hidden = cls === null;
     }
+    // Escolhidas (de qualquer estado) e as que vão sair, sempre à vista.
+    const vis = info.lojas.filter((l) => sel.has(l.id) || tirar.includes(l.id));
+    q('#dlgEscolhidas').innerHTML = vis.length ? vis.map((l) => {
+      const [cls, txt] = etiqueta(l, e);
+      return `<span class="chip" title="${esc([l.cidade, l.uf].filter(Boolean).join('/'))}">${esc(l.nome)}${l.uf ? ` <small>${esc(l.uf)}</small>` : ''}
+        <span class="badge ${cls ?? ''}" style="margin-left:6px">${esc(txt)}</span>
+        ${sel.has(l.id) ? `<button type="button" class="x" data-tira-sel="${esc(l.id)}" title="Tirar" style="border:0;background:none;cursor:pointer">✕</button>` : ''}</span>`;
+    }).join('') : '<span class="ajuda">Nenhuma ainda: marque lojas abaixo ou adicione um CEP.</span>';
     const min = ler.length ? ler.length * info.minPorLoja + (comparar ? info.minPorLoja : 0) : 0;
     const partes = [];
-    if (ler.length) partes.push(`<b>Lê ${ler.length} loja${ler.length > 1 ? 's' : ''}</b> (~${min} min)`);
+    if (ler.length) partes.push(`<b>Lê ${ler.length} loja${ler.length > 1 ? 's' : ''}</b> (~${min < 60 ? `${min} min` : `${Math.floor(min / 60)} h ${min % 60} min`})`);
     if (manter.length) partes.push(`mantém ${manter.length}`);
     if (tirar.length) partes.push(`tira ${tirar.length}`);
     q('#dlgResumo').innerHTML = partes.join(' · ') || 'Nada a mudar.';
@@ -399,7 +460,7 @@ return { calcularOfertas };
 // loja; aqui vira um registro completo por loja em `p._r[id]`.
 const LOCAIS = DADOS.locais;
 const VARIAS = LOCAIS.length > 1;
-const NOME = Object.fromEntries(LOCAIS.map((l) => [l.id, l.nome.replace(/^(hiper|super|market|express|bairro)\s+/i, '')]));
+const NOME = Object.fromEntries(LOCAIS.map((l) => [l.id, l.nome.replace(/^(hiper|super|market|express|bairro|carrefour)\s+/i, '')]));
 const CATALOGO = ['id', 'nome', 'marca', 'departamento', 'categoria', 'subcategoria', 'link', 'imagem', 'unidade', 'precoSemCep'];
 const P = DADOS.produtos;
 for (const p of P) {

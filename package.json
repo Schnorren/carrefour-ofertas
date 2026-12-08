@@ -3,11 +3,15 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Varre o Mercado Carrefour, guarda todos os produtos e mostra descontos e promoções com filtros e ordenação de verdade.",
+  "description": "Compara os preços do Mercado Carrefour entre lojas de todo o Brasil: descontos, promoções e diferenças de preço com filtros e ordenação de verdade.",
   "scripts": {
     "start": "node src/servidor.js",
     "varrer": "node src/varrer.js",
     "abrir": "node src/abrir.js",
-    "regerar": "node src/regerar.js"
+    "regerar": "node src/regerar.js",
+    "lojas": "node src/varrer.js --listar-lojas"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }

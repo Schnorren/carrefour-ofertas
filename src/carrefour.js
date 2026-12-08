@@ -6,6 +6,7 @@
 // site pedir verificação de humano — não tenta contornar.
 
 import { decodificarResposta } from './turbo-stream.js';
+import { nomearLojas } from './formato.js';
 
 const BASE = 'https://mercado.carrefour.com.br';
 const UA =
@@ -128,13 +129,13 @@ export class Carrefour {
     };
   }
 
-  /** Lojas de retirada ("retire na loja"), como o site lista no seletor. */
+  /** Lojas de retirada ("retire na loja") do Brasil todo, como o site lista no seletor. */
   async lojasDeRetirada() {
     await this.requisitar('/');
     const dados = await this.postar('stores-from-pickups', {});
     const lojas = dados?.result?.stores ?? dados?.data?.result?.stores;
     if (!Array.isArray(lojas)) throw new Error('O site não devolveu a lista de lojas de retirada');
-    return lojas;
+    return nomearLojas(lojas); // cada uma ganha `nome` único e `id`
   }
 
   /** Escolhe uma loja de retirada (item de lojasDeRetirada), como o seletor do site faz. */
