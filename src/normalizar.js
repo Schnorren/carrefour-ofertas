@@ -1,7 +1,7 @@
 // Transforma o produto do site num registro simples, e interpreta os selos
 // de promoção ("Leve 4 Pague 2", "2ª unidade 50%"...) num desconto efetivo.
-
-const BASE = 'https://mercado.carrefour.com.br';
+//
+// Este arquivo vai embutido na tela (sem os `export`): não pode importar nada.
 const arred = (n, casas = 2) => Math.round(n * 10 ** casas) / 10 ** casas;
 
 /**
@@ -67,7 +67,67 @@ function arvoreDeCategorias(produto) {
   return maisLongo.split('/').filter(Boolean);
 }
 
-export function normalizar(produto, origem) {
+/**
+ * Código de barras (GTIN/EAN) válido, sem zeros à esquerda; null se não for um.
+ * Códigos internos de loja (prefixo 2, ex.: produto pesado) não servem para
+ * achar o mesmo produto em outra rede.
+ */
+export function gtin(codigo) {
+  const d = String(codigo ?? '').replace(/\D/g, '');
+  if (![8, 12, 13, 14].includes(d.length)) return null;
+  const digitos = [...d].map(Number);
+  const verificador = digitos.pop();
+  const soma = digitos.reverse().reduce((s, n, i) => s + n * (i % 2 ? 1 : 3), 0);
+  if ((10 - (soma % 10)) % 10 !== verificador) return null;
+  const limpo = d.replace(/^0+/, '');
+  if (limpo.length < 8 || (limpo.length === 13 && limpo.startsWith('2'))) return null;
+  return limpo;
+}
+
+/**
+ * Quantidade e tamanho escritos no nome: "Pack com 5 Unidades 125g" →
+ * { qtd: 5, tam: 125 }; "Lata 2x285g" → { qtd: 2, tam: 285 }; "Shoyu 1l" →
+ * { qtd: 1, tam: 1000 }. Tamanho em g ou ml; null se o nome não diz.
+ */
+export function embalagem(nome) {
+  const t = String(nome ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/(\d),(\d)/g, '$1.$2');
+  const m =
+    t.match(/\b(?:pack|kit|fardo|leve)\s*(?:com|c\/)?\s*(\d+)/) ||
+    t.match(/\b(\d+)\s*(?:unidades|unids?\b|un\.|caixas|latas|garrafas|pacotes|potes|vidros|frascos)/) ||
+    t.match(/\b(\d+)\s*x\s*\d/);
+  const qtd = m ? Number(m[1]) : 1;
+  const x = t.match(/(\d+(?:\.\d+)?)\s*(kg|g|gr|grs|gramas|ml|l|lt|lts|litros?)\b/);
+  const tam = x ? Number(x[1]) * (/^(kg|l|lt|lts|litro|litros)$/.test(x[2]) ? 1000 : 1) : null;
+  return { qtd: qtd > 0 ? qtd : 1, tam };
+}
+
+/**
+ * Dois produtos com o mesmo código de barras só são o mesmo se o nome não
+ * disser outro tamanho e, quando diz outra quantidade, se o preço também não
+ * for muito diferente: o Sam's vende fardos e packs que às vezes levam o
+ * código do item avulso ("Pack com 5 Unidades 125g" a R$ 52 contra a lata
+ * de 125g a R$ 8). "10x11g" e "110g" são o mesmo tamanho. Preço mais de
+ * 3 vezes diferente entre as redes também é embalagem diferente.
+ */
+export function mesmaEmbalagem(nomeA, precoA, nomeB, precoB) {
+  const a = embalagem(nomeA), b = embalagem(nomeB);
+  const perto = (x, y) => Math.abs(x - y) <= 0.05 * Math.max(x, y);
+  if (a.tam && b.tam) {
+    const tamanhosA = [a.tam, a.tam * a.qtd], tamanhosB = [b.tam, b.tam * b.qtd];
+    if (!tamanhosA.some((x) => tamanhosB.some((y) => perto(x, y)))) return false;
+  }
+  if (!precoA || !precoB || !isFinite(precoA) || !isFinite(precoB)) return true;
+  // Mesma quantidade no nome: até 3 vezes de diferença ainda é preço (o
+  // Sam's às vezes nem escreve que é caixa). Outra quantidade: até 1,6.
+  const razao = Math.max(precoA, precoB) / Math.min(precoA, precoB);
+  return razao < (a.qtd === b.qtd ? 3 : 1.6);
+}
+
+/** Junta listas de códigos de barras, só os válidos, sem repetir. */
+export const juntarEans = (...listas) => [...new Set(listas.flat().map(gtin).filter(Boolean))];
+
+/** `rede`: { id, base } (de REDES, em carrefour.js). */
+export function normalizar(produto, origem, rede = { id: 'carrefour', base: 'https://mercado.carrefour.com.br' }) {
   const item = produto.items?.[0];
   if (!item) return null;
   const vendedor = item.bestSeller ?? item.sellers?.[0];
@@ -88,15 +148,20 @@ export function normalizar(produto, origem) {
 
   const categorias = arvoreDeCategorias(produto);
 
+  // O Sam's põe o EAN no fim do endereço do produto; o Carrefour põe um
+  // código interno (que não passa na conta do dígito verificador).
+  const eans = juntarEans(produto.link?.match(/-(\d{12,14})\/p$/)?.[1], produto.productReference);
+
   const registro = {
-    id: produto.productId,
+    id: rede.id === 'carrefour' ? String(produto.productId) : `${rede.id}-${produto.productId}`,
+    rede: rede.id,
     sku: item.itemId,
     nome: produto.productName,
     marca: produto.brand ?? '',
     departamento: categorias[0] ?? '',
     categoria: categorias[1] ?? '',
     subcategoria: categorias[2] ?? '',
-    link: BASE + produto.link,
+    link: rede.base + produto.link,
     imagem: item.images?.[0]?.imageSmallURL ?? item.images?.[0]?.imageUrl ?? null,
     unidade: item.measurementUnit ?? 'un',
     vendedor: vendedor?.sellerName ?? '',
@@ -107,6 +172,7 @@ export function normalizar(produto, origem) {
     selos,
     precoAtacado,
     patrocinado: !!produto.sponsored,
+    eans,
     origem,
   };
   return calcularOfertas(registro);

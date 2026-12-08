@@ -1,10 +1,11 @@
 #!/usr/bin/env node
-// Varre o catálogo inteiro do Mercado Carrefour em uma ou mais lojas (ou CEPs)
-// e gera dados/produtos.json e dados/ofertas.html (a tela, já com os dados).
+// Varre o catálogo inteiro do Mercado Carrefour e do Sam's Club em uma ou mais
+// lojas (ou CEPs) e gera dados/produtos.json e dados/ofertas.html (a tela, já
+// com os dados).
 //
 //   npm start                                       → escolher as lojas pela tela (o mais fácil)
 //   npm run varrer                                  → as lojas de config.json (a última escolha)
-//   npm run varrer -- --lojas "Hiper Partenon,Hiper Cristal"
+//   npm run varrer -- --lojas "Hiper Partenon,Hiper Cristal,Sam's Porto Alegre"
 //   npm run varrer -- --cep 01310100,90670001       → CEPs de entrega
 //   npm run varrer -- --listar-lojas "campinas"     → lojas de retirada (nome, cidade, UF ou bairro)
 //   npm run varrer -- --continuar                   → retoma uma varredura interrompida
@@ -16,14 +17,19 @@
 // Cada loja é lida numa sessão própria, escolhida como no "retire na loja"
 // do site; cada uma tem seus preços. No fim, uma passada SEM CEP: alguns
 // produtos custam bem menos numa loja sem que o site marque desconto
-// (ex.: R$ 1,95 no Hiper Partenon, R$ 4,99 sem CEP).
+// (ex.: R$ 1,95 no Hiper Partenon, R$ 4,99 sem CEP). Uma passada por rede.
+//
+// Com Carrefour e Sam's no mesmo arquivo, busca no fim o código de barras
+// dos produtos (guardado em dados/eans.json): é por ele que a tela acha o
+// mesmo produto nas duas redes.
 
 import { mkdir, readFile, unlink, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { Carrefour, VerificacaoHumana, formatarCep } from './carrefour.js';
-import { calcularOfertas, normalizar, precoDoProduto } from './normalizar.js';
+import { Carrefour, REDES, VerificacaoHumana, formatarCep, idDoProduto } from './carrefour.js';
+import { calcularOfertas, juntarEans, mesmaEmbalagem, normalizar, precoDoProduto } from './normalizar.js';
+import { todasAsLojas } from './lojas.js';
 import { converterAntigo, juntar } from './formato.js';
 import { gerarPagina } from './gerar-pagina.js';
 import { gravarConfig, lerConfig, lojasMarcadas, sincronizar } from './config.js';
@@ -31,6 +37,7 @@ import { gravarConfig, lerConfig, lojasMarcadas, sincronizar } from './config.js
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DADOS = join(RAIZ, 'dados');
 const PROGRESSO = join(DADOS, 'progresso.json');
+const CACHE_EANS = join(DADOS, 'eans.json');
 const POR_PAGINA = 100;
 const TETO_PAGINAS = 50; // o site não passa da página 50 numa listagem
 
@@ -67,10 +74,10 @@ async function argumentos() {
 const descreverLoja = (l) => `${l.nome} — ${l.street}, ${l.neighborhood}, ${l.city}/${l.state}`;
 
 /** Nomes de loja e CEPs → lista de locais a varrer. */
-async function resolverLocais(args, cf) {
+async function resolverLocais(args) {
   const locais = [];
   if (args.lojas.length) {
-    const todas = await cf.lojasDeRetirada();
+    const todas = await todasAsLojas();
     await gravarConfig(sincronizar(await lerConfig(), todas)); // lista de lojas em dia
     for (const nome of args.lojas) {
       const alvo = simples(nome);
@@ -89,18 +96,57 @@ async function resolverLocais(args, cf) {
       }
       const l = achadas[0];
       locais.push({
-        id: l.id, nome: l.nome, tipo: 'loja', cidade: l.city, uf: l.state, cep: l.postal_code, loja: l,
+        id: l.id, rede: l.rede ?? 'carrefour', nome: l.nome, tipo: 'loja', cidade: l.city, uf: l.state, cep: l.postal_code, loja: l,
       });
     }
   }
   for (const c of args.ceps) {
     const cep = formatarCep(c);
-    locais.push({ id: `cep-${cep.replace(/\D/g, '')}`, nome: `CEP ${cep}`, tipo: 'cep', cep });
+    locais.push({ id: `cep-${cep.replace(/\D/g, '')}`, rede: 'carrefour', nome: `CEP ${cep}`, tipo: 'cep', cep });
   }
   return locais;
 }
 
 const profundidade = (c) => c.split('/').length - 2; // /categoria/x = 1
+
+/**
+ * Códigos de barras dos produtos de `saida`, quando ela tem mais de uma rede.
+ * Os já buscados ficam em dados/eans.json (não mudam); faltando, busca 50 por
+ * requisição. Junta com os que vieram no endereço do produto.
+ */
+async function completarEans(saida, { pausaMs, clientes }) {
+  const redes = [...new Set(saida.locais.map((l) => l.rede ?? 'carrefour'))];
+  if (redes.length < 2) return;
+  const cache = existsSync(CACHE_EANS) ? JSON.parse(await readFile(CACHE_EANS, 'utf8')) : {};
+  for (const rede of redes) {
+    const faltam = saida.produtos.filter((p) => (p.rede ?? 'carrefour') === rede && !cache[p.id]);
+    if (!faltam.length) continue;
+    console.log(`\n=== Códigos de barras: ${REDES[rede].nome}, ${faltam.length} produtos (só da primeira vez) ===`);
+    const cf = new Carrefour({ rede, pausaMs });
+    clientes.push(cf);
+    const nativo = (id) => (rede === 'carrefour' ? id : id.slice(rede.length + 1));
+    for (let i = 0; i < faltam.length; i += 500) {
+      const lote = faltam.slice(i, i + 500);
+      const achados = await cf.codigosDeBarras(lote.map((p) => nativo(p.id)));
+      for (const p of lote) cache[p.id] = achados[nativo(p.id)] ?? [];
+      await writeFile(CACHE_EANS, JSON.stringify(cache));
+      console.log(`  ✔ ${Math.min(i + 500, faltam.length)} de ${faltam.length}`);
+    }
+  }
+  for (const p of saida.produtos) if (cache[p.id]) p.eans = juntarEans(p.eans ?? [], cache[p.id]);
+}
+
+/** Quantos produtos do Carrefour também estão em outra rede (mesmo código e embalagem), como a tela junta. */
+function emMaisDeUmaRede(produtos) {
+  const outrasPorEan = new Map();
+  for (const p of produtos) {
+    if ((p.rede ?? 'carrefour') === 'carrefour') continue;
+    for (const e of p.eans ?? []) (outrasPorEan.get(e) ?? outrasPorEan.set(e, []).get(e)).push(p);
+  }
+  const preco = (x) => Math.min(...Object.values(x.lojas).map((l) => l.preco || Infinity));
+  return produtos.filter((p) => (p.rede ?? 'carrefour') === 'carrefour' &&
+    (p.eans ?? []).some((e) => (outrasPorEan.get(e) ?? []).some((o) => mesmaEmbalagem(p.nome, preco(p), o.nome, preco(o))))).length;
+}
 
 /**
  * Percorre as listagens a partir de `departamentos`, descendo para as
@@ -145,13 +191,12 @@ async function percorrer({ cf, departamentos, filhos, feitas, guardar, salvar, t
 async function main() {
   const args = await argumentos();
   await mkdir(DADOS, { recursive: true });
-  const base = new Carrefour({ pausaMs: args.pausaMs });
-  const clientes = [base];
+  const clientes = [];
   const inicio = Date.now();
 
   if (args.listarLojas != null) {
     const alvo = simples(args.listarLojas);
-    const todas = await base.lojasDeRetirada();
+    const todas = await todasAsLojas();
     await gravarConfig(sincronizar(await lerConfig(), todas));
     const lojas = todas.filter((l) => simples(`${l.nome} ${l.city} ${l.state} ${l.neighborhood}`).includes(alvo));
     for (const l of lojas.sort((a, b) => `${a.state}${a.city}${a.nome}`.localeCompare(`${b.state}${b.city}${b.nome}`, 'pt-BR'))) {
@@ -185,42 +230,60 @@ async function main() {
     }
     let locais;
     try {
-      locais = await resolverLocais(args, base);
+      locais = await resolverLocais(args);
     } catch (erro) {
       console.error(`✖ ${erro.message}`);
       process.exit(1);
     }
     estado = {
       iniciadoEm: new Date().toISOString(), locais, manter: args.manter,
-      porLocal: {}, semCep: { feitas: [], precos: {} }, lacunas: [],
+      porLocal: {}, semCepPorRede: {}, lacunas: [],
     };
   }
-  for (const l of estado.locais) estado.porLocal[l.id] ??= { feitas: [], produtos: {}, completo: false };
+  // Progresso de versões anteriores: tudo do Carrefour.
+  if (estado.semCep && !estado.semCepPorRede) estado.semCepPorRede = { carrefour: estado.semCep };
+  delete estado.semCep;
+  for (const l of estado.locais) {
+    l.rede ??= 'carrefour';
+    estado.porLocal[l.id] ??= { feitas: [], produtos: {}, completo: false };
+    estado.semCepPorRede[l.rede] ??= { feitas: [], precos: {} };
+  }
   console.log(`Lendo: ${estado.locais.map((l) => l.nome).join(' · ')}`);
   if (estado.manter?.length) console.log(`Mantendo do arquivo atual: ${estado.manter.join(', ')}`);
 
-  console.log('Lendo a árvore de categorias...');
-  let caminhos = await base.categorias();
-  if (args.soDepartamento) caminhos = caminhos.filter((c) => c.startsWith(`/categoria/${args.soDepartamento}`));
-  const filhos = new Map();
-  for (const c of caminhos) {
-    if (profundidade(c) < 2) continue;
-    const pai = c.slice(0, c.lastIndexOf('/'));
-    if (!filhos.has(pai)) filhos.set(pai, []);
-    filhos.get(pai).push(c);
+  // Árvore de categorias de cada rede, lida quando a primeira loja dela começa.
+  const arvores = {};
+  async function arvore(rede) {
+    if (arvores[rede]) return arvores[rede];
+    console.log(`Lendo a árvore de categorias (${REDES[rede].nome})...`);
+    const cf = new Carrefour({ rede, pausaMs: args.pausaMs });
+    clientes.push(cf);
+    let caminhos = await cf.categorias();
+    if (args.soDepartamento) caminhos = caminhos.filter((c) => c.startsWith(`/categoria/${args.soDepartamento}`));
+    const filhos = new Map();
+    for (const c of caminhos) {
+      if (profundidade(c) < 2) continue;
+      const pai = c.slice(0, c.lastIndexOf('/'));
+      if (!filhos.has(pai)) filhos.set(pai, []);
+      filhos.get(pai).push(c);
+    }
+    const departamentos = caminhos.filter((c) => profundidade(c) === 1);
+    console.log(`  ✔ ${departamentos.length} departamentos, ${caminhos.length} categorias no total`);
+    return (arvores[rede] = { departamentos, filhos });
   }
-  const departamentos = caminhos.filter((c) => profundidade(c) === 1);
-  console.log(`  ✔ ${departamentos.length} departamentos, ${caminhos.length} categorias no total`);
 
   // `feitas` fica como Set durante a varredura e vira lista ao salvar.
   const feitas = {};
   for (const l of estado.locais) feitas[l.id] = new Set(estado.porLocal[l.id].feitas);
-  const feitasSemCep = new Set(estado.semCep.feitas);
+  const feitasSemCep = Object.fromEntries(Object.entries(estado.semCepPorRede).map(([r, x]) => [r, new Set(x.feitas)]));
   const salvarProgresso = () => {
     const porLocal = Object.fromEntries(
       Object.entries(estado.porLocal).map(([id, x]) => [id, { ...x, feitas: [...(feitas[id] ?? [])] }]),
     );
-    return writeFile(PROGRESSO, JSON.stringify({ ...estado, porLocal, semCep: { ...estado.semCep, feitas: [...feitasSemCep] } }));
+    const semCepPorRede = Object.fromEntries(
+      Object.entries(estado.semCepPorRede).map(([r, x]) => [r, { ...x, feitas: [...(feitasSemCep[r] ?? [])] }]),
+    );
+    return writeFile(PROGRESSO, JSON.stringify({ ...estado, porLocal, semCepPorRede }));
   };
 
   try {
@@ -228,7 +291,9 @@ async function main() {
       const dados = estado.porLocal[local.id];
       if (dados.completo) continue;
       console.log(`\n=== ${local.nome} ===`);
-      const cf = new Carrefour({ pausaMs: args.pausaMs });
+      const rede = REDES[local.rede];
+      const { departamentos, filhos } = await arvore(rede.id);
+      const cf = new Carrefour({ rede: rede.id, pausaMs: args.pausaMs });
       clientes.push(cf);
       const r = local.tipo === 'loja' ? await cf.definirLoja(local.loja) : await cf.definirCep(local.cep);
       Object.assign(local, { regiao: r.regiao, endereco: r.endereco || local.endereco || '' });
@@ -244,7 +309,7 @@ async function main() {
       const guardar = (lista, origem) => {
         let novos = 0;
         for (const p of lista) {
-          const n = normalizar(p, origem);
+          const n = normalizar(p, origem, rede);
           if (!n) continue;
           if (!dados.produtos[n.id]) novos++;
           dados.produtos[n.id] ??= n;
@@ -260,29 +325,36 @@ async function main() {
       await salvarProgresso();
     }
 
-    if (args.comparar) {
-      const todos = estado.locais.flatMap((l) => Object.values(estado.porLocal[l.id].produtos));
+    // Preço sem CEP (sem loja), uma passada por rede.
+    for (const rede of args.comparar ? Object.keys(estado.semCepPorRede) : []) {
+      const semCepRede = estado.semCepPorRede[rede];
+      const locaisRede = estado.locais.filter((l) => l.rede === rede);
+      if (!locaisRede.length) continue;
+      const { departamentos, filhos } = await arvore(rede);
+      const todos = locaisRede.flatMap((l) => Object.values(estado.porLocal[l.id].produtos));
       const existe = new Set(todos.map((p) => p.id));
       // Só os departamentos que tiveram produto em alguma loja.
       const usados = new Set(todos.map((p) => (p.origem ?? '').split('/').slice(0, 3).join('/')));
       const deptosSemCep = departamentos.filter((d) => usados.has(d));
-      console.log(`\n=== Sem CEP (comparação, ${deptosSemCep.length} departamentos) ===`);
-      const semCep = new Carrefour({ pausaMs: args.pausaMs });
+      console.log(`\n=== ${REDES[rede].nome} sem CEP (comparação, ${deptosSemCep.length} departamentos) ===`);
+      const semCep = new Carrefour({ rede, pausaMs: args.pausaMs });
       clientes.push(semCep);
       await semCep.requisitar('/'); // sessão nova, sem região
       const guardarSemCep = (lista) => {
         let novos = 0;
         for (const p of lista) {
           const preco = precoDoProduto(p);
-          if (!preco || !existe.has(p.productId) || estado.semCep.precos[p.productId]) continue;
-          estado.semCep.precos[p.productId] = preco;
+          const id = idDoProduto(rede, p.productId);
+          if (!preco || !existe.has(id) || semCepRede.precos[id]) continue;
+          semCepRede.precos[id] = preco;
           novos++;
         }
         return novos;
       };
+      feitasSemCep[rede] ??= new Set();
       await percorrer({
-        cf: semCep, departamentos: deptosSemCep, filhos, feitas: feitasSemCep, guardar: guardarSemCep,
-        salvar: salvarProgresso, total: () => `${Object.keys(estado.semCep.precos).length} com preço sem CEP`,
+        cf: semCep, departamentos: deptosSemCep, filhos, feitas: feitasSemCep[rede], guardar: guardarSemCep,
+        salvar: salvarProgresso, total: () => `${Object.keys(semCepRede.precos).length} com preço sem CEP`,
       });
     }
   } catch (erro) {
@@ -301,7 +373,14 @@ async function main() {
   const anteriores = estado.manter?.length && existsSync(ARQUIVO)
     ? converterAntigo(JSON.parse(await readFile(ARQUIVO, 'utf8')))
     : null;
-  const saida = juntar(anteriores, estado.manter ?? [], locais, produtosPorLocal, args.comparar ? estado.semCep.precos : {});
+  const precosSemCep = args.comparar ? Object.assign({}, ...Object.values(estado.semCepPorRede).map((x) => x.precos)) : {};
+  const saida = juntar(anteriores, estado.manter ?? [], locais, produtosPorLocal, precosSemCep);
+  try {
+    await completarEans(saida, { pausaMs: args.pausaMs, clientes });
+  } catch (erro) {
+    // Sem os códigos, cada rede aparece separada; a próxima varredura completa.
+    console.error(`\n! Não deu para buscar os códigos de barras (${erro.message}).\n  Os produtos das duas redes ficam separados na tela; a próxima varredura continua de onde parou.`);
+  }
   await writeFile(ARQUIVO, JSON.stringify(saida));
   await writeFile(join(DADOS, 'ofertas.html'), await gerarPagina(saida));
   await unlink(PROGRESSO).catch(() => {});
@@ -322,6 +401,9 @@ async function main() {
       return precos.length > 1 && precos[0] < precos[1];
     }).length;
     console.log(`  ${unico} produtos têm uma loja mais barata que todas as outras`);
+  }
+  if (new Set(saida.locais.map((l) => l.rede ?? 'carrefour')).size > 1) {
+    console.log(`  ${emMaisDeUmaRede(saida.produtos)} produtos do Carrefour também estão no Sam's Club (mesmo código de barras)`);
   }
   console.log(`  Abra: ${join(DADOS, 'ofertas.html')}  (ou: npm run abrir)`);
 }

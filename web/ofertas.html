@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ofertas do Mercado Carrefour</title>
+<title>Ofertas Carrefour e Sam's Club</title>
 <style>
   :root {
     --fundo: #f5f6f8; --painel: #fff; --borda: #e2e5ea; --texto: #1d2230; --suave: #5d6576;
@@ -113,7 +113,7 @@
 </head>
 <body>
 <header>
-  <h1>Ofertas do Mercado Carrefour</h1>
+  <h1>Ofertas Carrefour e Sam's Club</h1>
   <button class="btn primario" id="btnLojas" type="button">Lojas…</button>
   <span class="meta" id="meta"></span>
   <input type="search" id="busca" placeholder="Buscar produto ou marca (ex.: cerveja lata, omo, picanha)" autocomplete="off">
@@ -125,6 +125,10 @@
       <h2>Lojas</h2>
       <div id="lojas"></div>
       <div class="ajuda">Nenhuma marcada = todas. Cada produto aparece uma vez, com o menor preço entre as lojas marcadas.</div>
+      <div id="duasRedesBox">
+        <label><input type="checkbox" id="duasRedes"> Só produtos do Carrefour e do Sam's <span class="ajuda" style="margin:0" id="qtdDuasRedes"></span></label>
+        <div class="ajuda" style="padding-left:24px">O mesmo produto (mesmo código de barras) nas duas redes, para comparar lado a lado.</div>
+      </div>
     </div>
 
     <h2>Atalhos</h2>
@@ -185,7 +189,7 @@
 
     <h2>Outros</h2>
     <label><input type="checkbox" id="soDisponiveis" checked> Só com estoque</label>
-    <label><input type="checkbox" id="soCarrefour"> Só vendido pelo Carrefour</label>
+    <label><input type="checkbox" id="soCarrefour"> Só vendido pela própria loja (sem marketplace)</label>
     <label><input type="checkbox" id="esconderRemedios" checked> Esconder remédios <span class="ajuda" style="margin:0" id="qtdRemedios"></span></label>
     <div class="ajuda" style="padding-left:24px">Drogaria › Medicamentos. Aparecem se você escolher o departamento Drogaria.</div>
 
@@ -254,6 +258,9 @@
   // Seleção guardada fora do DOM: trocar o estado ou a busca não perde nada.
   let sel = new Set();
   const CHAVE_UF = 'carrefour-ofertas:uf';
+  const CHAVE_REDE = 'carrefour-ofertas:rede';
+  const NOME_REDE = { carrefour: 'Carrefour', sams: "Sam's Club" };
+  const minDe = (l) => info.minPorLoja[l.rede] ?? info.minPorLoja.carrefour;
 
   function lista(v) {
     // Começa com as carregadas e as marcadas em config.json ("carregar": true).
@@ -266,28 +273,33 @@
     corpo.innerHTML = `
       ${falhou ? `<p class="erro">A última varredura parou (${esc(quando(v.fim))}).</p><pre>${esc(v.log.slice(-8).join('\n'))}</pre>
         ${info.temProgresso ? '<p><button class="btn primario" type="button" id="dlgContinuar">Continuar de onde parou</button></p>' : ''}` : ''}
-      <p class="ajuda" style="margin-top:0">Marque as lojas que quer comparar. As novas são lidas do site (~${info.minPorLoja} min cada),
-        as já carregadas ficam como estão e as desmarcadas saem da tela.</p>
+      <p class="ajuda" style="margin-top:0">Marque as lojas que quer comparar, do Carrefour e do Sam's Club. As novas são lidas do site
+        (~${info.minPorLoja.carrefour} min cada loja Carrefour, ~${info.minPorLoja.sams} min cada clube Sam's), as já carregadas ficam como estão
+        e as desmarcadas saem da tela. Com as duas redes, o mesmo produto aparece lado a lado (pelo código de barras).
+        Preços do Sam's são para sócios.</p>
       <h3>Escolhidas</h3>
       <div class="atalhos" id="dlgEscolhidas"></div>
-      <h3>Lojas de retirada</h3>
+      <h3>Lojas</h3>
       <div class="linha">
+        <select id="dlgRede" style="flex:0 0 150px">${[['', 'As duas redes'], ['carrefour', 'Carrefour'], ['sams', "Sam's Club"]].map(([v, t]) =>
+          `<option value="${v}" ${v === (localStorage.getItem(CHAVE_REDE) ?? '') ? 'selected' : ''}>${t}${v ? ` (${info.lojas.filter((l) => l.tipo === 'loja' && !l.soManter && l.rede === v).length})` : ''}</option>`).join('')}</select>
         <select id="dlgUf" style="flex:0 0 190px"><option value="">Todos os estados (${info.lojas.filter((l) => !l.soManter && l.tipo === 'loja').length})</option>
           ${ufs.map((uf) => `<option value="${uf}" ${uf === ufInicial ? 'selected' : ''}>${uf} — ${contagem(uf)} loja${contagem(uf) > 1 ? 's' : ''}</option>`).join('')}</select>
         <input type="text" id="dlgBusca" placeholder="Buscar cidade, bairro ou loja">
       </div>
       <div id="dlgLista"></div>
       <h3>CEP de entrega</h3>
-      <div class="ajuda" style="margin-top:0">Sem loja de retirada perto? Use o preço de entrega de um CEP.</div>
+      <div class="ajuda" style="margin-top:0">Sem loja de retirada do Carrefour perto? Use o preço de entrega de um CEP.</div>
       <div class="linha"><input type="text" id="dlgCep" inputmode="numeric" placeholder="00000-000" maxlength="9"><button class="btn" type="button" id="dlgAddCep" style="flex:0;white-space:nowrap">Adicionar CEP</button></div>
       <h3>Opções</h3>
       <label><input type="checkbox" id="dlgAtualizar"> Ler de novo as já carregadas (preços de hoje)</label>
-      <label><input type="checkbox" id="dlgComparar" checked> Comparar com o preço sem CEP (~${info.minPorLoja} min a mais)</label>
+      <label><input type="checkbox" id="dlgComparar" checked> Comparar com o preço sem CEP, sem loja escolhida (alguns minutos a mais por rede)</label>
       <div class="dlg-rodape"><span class="resumo" id="dlgResumo"></span><button class="btn primario" type="button" id="dlgCarregar">Carregar</button></div>`;
     if (!ufs.includes(q('#dlgUf').value)) q('#dlgUf').value = '';
     corpo.onchange = (e) => {
       if (e.target.name === 'dl') e.target.checked ? sel.add(e.target.value) : sel.delete(e.target.value);
       if (e.target.id === 'dlgUf') { localStorage.setItem(CHAVE_UF, e.target.value); desenharLista(); }
+      if (e.target.id === 'dlgRede') { localStorage.setItem(CHAVE_REDE, e.target.value); desenharLista(); }
       resumo();
     };
     q('#dlgBusca').oninput = desenharLista;
@@ -318,9 +330,14 @@
 
   const semAcento = (t) => (t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   function desenharLista() {
-    const uf = q('#dlgUf').value;
+    const uf = q('#dlgUf').value, rede = q('#dlgRede').value;
+    // Contagem por estado da rede escolhida.
+    for (const o of q('#dlgUf').options) {
+      const n = info.lojas.filter((l) => l.tipo === 'loja' && !l.soManter && (!rede || l.rede === rede) && (!o.value || l.uf === o.value)).length;
+      o.textContent = o.value ? `${o.value} — ${n} loja${n === 1 ? '' : 's'}` : `Todos os estados (${n})`;
+    }
     const termos = semAcento(q('#dlgBusca').value).split(/\s+/).filter(Boolean);
-    const visiveis = info.lojas.filter((l) => l.tipo === 'loja' && !l.soManter && (!uf || l.uf === uf) &&
+    const visiveis = info.lojas.filter((l) => l.tipo === 'loja' && !l.soManter && (!uf || l.uf === uf) && (!rede || l.rede === rede) &&
       termos.every((t) => semAcento(`${l.nome} ${l.cidade} ${l.uf} ${l.endereco}`).includes(t)));
     const grupos = new Map();
     for (const l of visiveis) {
@@ -367,7 +384,15 @@
         <span class="badge ${cls ?? ''}" style="margin-left:6px">${esc(txt)}</span>
         ${sel.has(l.id) ? `<button type="button" class="x" data-tira-sel="${esc(l.id)}" title="Tirar" style="border:0;background:none;cursor:pointer">✕</button>` : ''}</span>`;
     }).join('') : '<span class="ajuda">Nenhuma ainda: marque lojas abaixo ou adicione um CEP.</span>';
-    const min = ler.length ? ler.length * info.minPorLoja + (comparar ? info.minPorLoja : 0) : 0;
+    // Leitura das lojas + uma passada sem CEP por rede + (só da 1ª vez que
+    // junta as redes) os códigos de barras.
+    const porId = new Map(info.lojas.map((l) => [l.id, l]));
+    const lidas = ler.map((id) => porId.get(id)).filter(Boolean);
+    const redesLidas = [...new Set(lidas.map((l) => l.rede))];
+    const redesFinal = new Set([...ler, ...manter].map((id) => porId.get(id)?.rede).filter(Boolean));
+    const min = !lidas.length ? 0 : lidas.reduce((s, l) => s + minDe(l), 0)
+      + (comparar ? redesLidas.reduce((s, r) => s + (info.minPorLoja[r] ?? 7), 0) : 0)
+      + (redesFinal.size > 1 && !info.eansGuardados ? 7 : 0);
     const partes = [];
     if (ler.length) partes.push(`<b>Lê ${ler.length} loja${ler.length > 1 ? 's' : ''}</b> (~${min < 60 ? `${min} min` : `${Math.floor(min / 60)} h ${min % 60} min`})`);
     if (manter.length) partes.push(`mantém ${manter.length}`);
@@ -453,7 +478,7 @@ if (!DADOS || !DADOS.locais?.length) {
 // Cálculo das promoções: o mesmo código de src/normalizar.js, embutido.
 const OFERTAS = (() => {
 /*__CALCULO__*/
-return { calcularOfertas };
+return { calcularOfertas, mesmaEmbalagem };
 })();
 
 // Lojas (ou CEPs) varridas. Cada produto tem `lojas[id]` com o que muda por
@@ -461,14 +486,46 @@ return { calcularOfertas };
 const LOCAIS = DADOS.locais;
 const VARIAS = LOCAIS.length > 1;
 const NOME = Object.fromEntries(LOCAIS.map((l) => [l.id, l.nome.replace(/^(hiper|super|market|express|bairro|carrefour)\s+/i, '')]));
-const CATALOGO = ['id', 'nome', 'marca', 'departamento', 'categoria', 'subcategoria', 'link', 'imagem', 'unidade', 'precoSemCep'];
-const P = DADOS.produtos;
+const REDE = Object.fromEntries(LOCAIS.map((l) => [l.id, l.rede || 'carrefour']));
+const VARIAS_REDES = new Set(Object.values(REDE)).size > 1;
+const CATALOGO = ['id', 'nome', 'marca', 'departamento', 'categoria', 'subcategoria', 'imagem', 'unidade'];
+
+// O mesmo produto em duas redes vem duas vezes no arquivo (uma por rede):
+// aqui vira um só, pelo código de barras, com as lojas das duas. O nome, a
+// foto e as categorias ficam os do Carrefour; o link e o preço sem CEP, os
+// de cada rede.
+const P = [];
+{
+  const porEan = new Map();
+  const rede = (p) => p.rede || 'carrefour';
+  const ordem = [...DADOS.produtos].sort((a, b) => (rede(a) === 'carrefour' ? 0 : 1) - (rede(b) === 'carrefour' ? 0 : 1));
+  for (const p of ordem) {
+    const r = rede(p);
+    // Mesmo código e mesma embalagem (o Sam's às vezes põe o código do item avulso no pack).
+    const preco = (x) => Math.min(...Object.values(x.lojas).map((l) => l.preco || Infinity));
+    const igual = VARIAS_REDES ? (p.eans || []).map((e) => porEan.get(e))
+      .find((o) => o && !o.links[r] && OFERTAS.mesmaEmbalagem(o.nome, preco(o), p.nome, preco(p))) : null;
+    if (igual) {
+      Object.assign(igual.lojas, p.lojas);
+      igual.links[r] = p.link;
+      igual.semCep[r] = p.precoSemCep ?? null;
+      continue;
+    }
+    p.links = { [r]: p.link };
+    p.semCep = { [r]: p.precoSemCep ?? null };
+    P.push(p);
+    for (const e of p.eans || []) if (!porEan.has(e)) porEan.set(e, p);
+  }
+}
 for (const p of P) {
   p._busca = semAcento(`${p.nome} ${p.marca}`);
   p._r = {};
+  p._redes = new Set(Object.keys(p.links));
   for (const [id, l] of Object.entries(p.lojas)) {
-    const r = OFERTAS.calcularOfertas({ ...l, precoSemCep: p.precoSemCep });
+    const rede = REDE[id] || 'carrefour';
+    const r = OFERTAS.calcularOfertas({ ...l, precoSemCep: p.semCep[rede] ?? null });
     for (const k of CATALOGO) r[k] = p[k];
+    r.link = p.links[rede] ?? p.link;
     r._p = p; r._loja = id;
     r._tipos = new Set(r.promos.map((x) => x.tipo));
     if (r.descontoPct > 0) r._tipos.add('desconto');
@@ -477,10 +534,12 @@ for (const p of P) {
   }
 }
 const REGISTROS = P.flatMap((p) => Object.values(p._r));
-const comparados = P.filter((p) => p.precoSemCep != null).length;
+const comparados = P.filter((p) => Object.values(p.semCep).some((x) => x != null)).length;
 $('#qtdRegional').textContent = `(${P.filter((p) => Object.values(p._r).some((r) => r.descontoRegionalPct > 0)).length.toLocaleString('pt-BR')})`;
 $('#secaoLojas').hidden = !VARIAS;
 $('#tipoLojas').hidden = !VARIAS;
+$('#duasRedesBox').hidden = !VARIAS_REDES;
+$('#qtdDuasRedes').textContent = `(${P.filter((p) => p._redes.size > 1).length.toLocaleString('pt-BR')})`;
 $('#lojas').innerHTML = LOCAIS.map((l) => `<label title="${esc(l.endereco || l.cep || '')}"><input type="checkbox" name="loja" value="${esc(l.id)}"> ${esc(l.nome)} <span class="ajuda" style="margin:0">(${P.filter((p) => p.lojas[l.id]).length.toLocaleString('pt-BR')})</span></label>`).join('');
 let ATIVAS = LOCAIS.map((l) => l.id);
 if (!comparados) $('#ajudaRegional').textContent = 'Sem dados: rode npm run varrer de novo (sem --sem-comparar) para buscar o preço sem CEP.';
@@ -512,7 +571,7 @@ for (const id of ['#ordem1', '#ordem2']) {
 const PADRAO = {
   q: '', lojas: [], tipos: [], modoTipo: 'ou', regra: '', descPrecoMin: 0, regMin: 0, lojasMin: 0, descMin: 0,
   departamento: '', categoria: '', subcategoria: '', marca: '',
-  precoMin: '', precoMax: '', soDisponiveis: true, soCarrefour: false, esconderRemedios: true,
+  precoMin: '', precoMax: '', soDisponiveis: true, soCarrefour: false, esconderRemedios: true, duasRedes: false,
   ordem1: 'descEfetivo', ordem2: '', vista: 'grade',
 };
 let E = { ...PADRAO };
@@ -578,7 +637,7 @@ function filtrar() {
     : r._tipos.has(t);
   const passa = (r) => {
     if (E.soDisponiveis && !r.disponivel) return false;
-    if (E.soCarrefour && r.vendedor && !/carrefour/i.test(r.vendedor)) return false;
+    if (E.soCarrefour && r.vendedor && !/carrefour|sam\W?s/i.test(r.vendedor)) return false;
     if (min != null && (r.preco ?? 0) < min) return false;
     if (max != null && (r.preco ?? Infinity) > max) return false;
     if (E.descMin > 0 && r.descontoEfetivoPct < E.descMin) return false;
@@ -592,6 +651,7 @@ function filtrar() {
   const saida = [];
   produto: for (const p of P) {
     if (E.esconderRemedios && ehRemedio(p) && E.departamento !== 'Drogaria') continue;
+    if (E.duasRedes && VARIAS_REDES && p._redes.size < 2) continue;
     if (E.departamento && p.departamento !== E.departamento) continue;
     if (E.categoria && p.categoria !== E.categoria) continue;
     if (E.subcategoria && p.subcategoria !== E.subcategoria) continue;
@@ -655,7 +715,7 @@ function porLojaHtml(r) {
   if (!VARIAS) return '';
   return `<div class="porloja">${ATIVAS.map((id) => {
     const o = r._p._r[id];
-    if (!o) return `<div><span>${esc(NOME[id])}</span><span>não vende</span></div>`;
+    if (!o) return `<div><span>${esc(NOME[id])}</span><span title="Não achado nesta loja (esgotado, fora do catálogo, ou com outro código de barras)">—</span></div>`;
     return `<div class="${id === r._loja ? 'esta' : ''}"><span>${esc(NOME[id])}</span><span class="${o.disponivel ? '' : 'sem'}" title="${o.disponivel ? '' : 'sem estoque'}">${brl(o.preco)}</span></div>`;
   }).join('')}</div>`;
 }
@@ -714,6 +774,7 @@ function renderAtivos() {
   if (E.departamento) c.push(['departamento', [E.departamento, E.categoria, E.subcategoria].filter(Boolean).join(' › ')]);
   if (E.marca) c.push(['marca', `Marca: ${E.marca}`]);
   if (E.precoMin !== '' || E.precoMax !== '') c.push(['preco', `R$ ${E.precoMin || '0'} – ${E.precoMax || '∞'}`]);
+  if (E.duasRedes && VARIAS_REDES) c.push(['duasRedes', "Carrefour e Sam's"]);
   const combinar = E.tipos.length >= 2
     ? `<span class="combinar">Combinar os tipos de oferta:<span class="seg">${[['ou', 'OU'], ['e', 'E']].map(([v, t]) =>
         `<button data-modo="${v}" class="${E.modoTipo === v ? 'ativo' : ''}">${t}</button>`).join('')}</span></span>`
@@ -739,6 +800,7 @@ function paraControles() {
   $('#precoMin').value = E.precoMin; $('#precoMax').value = E.precoMax;
   $('#soDisponiveis').checked = E.soDisponiveis; $('#soCarrefour').checked = E.soCarrefour;
   $('#esconderRemedios').checked = E.esconderRemedios;
+  $('#duasRedes').checked = E.duasRedes;
   $('#ordem1').value = E.ordem1; $('#ordem2').value = E.ordem2;
   atualizarOpcoes();
 }
@@ -790,6 +852,7 @@ $('#precoMax').addEventListener('input', (e) => mudar({ precoMax: e.target.value
 $('#soDisponiveis').addEventListener('change', (e) => mudar({ soDisponiveis: e.target.checked }));
 $('#soCarrefour').addEventListener('change', (e) => mudar({ soCarrefour: e.target.checked }));
 $('#esconderRemedios').addEventListener('change', (e) => mudar({ esconderRemedios: e.target.checked }));
+$('#duasRedes').addEventListener('change', (e) => mudar({ duasRedes: e.target.checked }));
 $('#ordem1').addEventListener('change', (e) => mudar({ ordem1: e.target.value }));
 $('#ordem2').addEventListener('change', (e) => mudar({ ordem2: e.target.value }));
 $('#mais').addEventListener('click', () => { limite += 120; render(); });
@@ -802,7 +865,7 @@ $('#ativos').addEventListener('click', (e) => {
   const modo = e.target.closest('[data-modo]')?.dataset.modo;
   if (modo) return mudar({ modoTipo: modo });
   const k = e.target.closest('[data-tira]')?.dataset.tira; if (!k) return;
-  const tira = { q: { q: '' }, lojas: { lojas: [] }, tipos: { tipos: [], descPrecoMin: 0, regMin: 0, lojasMin: 0 }, regra: { regra: '' }, descMin: { descMin: 0 }, departamento: { departamento: '', categoria: '', subcategoria: '' }, marca: { marca: '' }, preco: { precoMin: '', precoMax: '' } }[k];
+  const tira = { q: { q: '' }, lojas: { lojas: [] }, tipos: { tipos: [], descPrecoMin: 0, regMin: 0, lojasMin: 0 }, regra: { regra: '' }, descMin: { descMin: 0 }, departamento: { departamento: '', categoria: '', subcategoria: '' }, marca: { marca: '' }, preco: { precoMin: '', precoMax: '' }, duasRedes: { duasRedes: false } }[k];
   Object.assign(E, tira); paraControles(); mudar({});
 });
 
@@ -816,6 +879,7 @@ const ATALHOS = [
   ['Mais barato que sem CEP', { tipos: ['regional'], ordem1: 'descRegional' }],
   ['Maior economia em R$', { tipos: ['desconto'], ordem1: 'economia' }],
   ...(VARIAS ? [['Mais barato que nas outras lojas', { tipos: ['lojas'], ordem1: 'descLojas' }]] : []),
+  ...(VARIAS_REDES ? [["Carrefour × Sam's", { duasRedes: true, tipos: ['lojas'], ordem1: 'descLojas' }]] : []),
 ];
 $('#atalhos').innerHTML = ATALHOS.map(([n], i) => `<button class="chip" data-i="${i}">${esc(n)}</button>`).join('');
 $('#atalhos').addEventListener('click', (e) => {

@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Compara os preços do Mercado Carrefour entre lojas de todo o Brasil: descontos, promoções e diferenças de preço com filtros e ordenação de verdade.",
+  "description": "Lê o catálogo do Mercado Carrefour e do Sam's Club nas lojas que você escolher e abre uma tela para filtrar e comparar preços, inclusive entre as duas redes.",
   "scripts": {
     "start": "node src/servidor.js",
     "varrer": "node src/varrer.js",

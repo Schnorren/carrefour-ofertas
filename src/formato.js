@@ -1,16 +1,19 @@
 // Formato de dados/produtos.json com várias lojas:
 //
-//   { geradoEm, locais: [{ id, nome, tipo, cep, endereco, regiao }],
-//     total, produtos: [{ id, sku, nome, marca, departamento, categoria,
+//   { geradoEm, locais: [{ id, rede, nome, tipo, cep, endereco, regiao }],
+//     total, produtos: [{ id, rede, eans, sku, nome, marca, departamento, categoria,
 //       subcategoria, link, imagem, unidade, precoSemCep,
 //       lojas: { [idLocal]: { preco, precoDe?, precoPix?, disponivel,
 //                             vendedor, selos?, precoAtacado?, patrocinado? } } }] }
 //
-// O catálogo fica uma vez só; cada loja guarda só o que muda de uma para
-// outra. Campos vazios ficam de fora. As promoções e descontos são
+// O catálogo fica uma vez só por rede; cada loja guarda só o que muda de uma
+// para outra. `rede` é carrefour ou sams (sem rede = carrefour, arquivos
+// antigos); os ids do Sam's levam "sams-" na frente. O mesmo produto em duas
+// redes fica duas vezes, uma por rede: a tela junta os dois pelo código de
+// barras (`eans`). Campos vazios ficam de fora. As promoções e descontos são
 // calculados na tela (calcularOfertas, de normalizar.js, vai embutido nela).
 
-const CATALOGO = ['id', 'sku', 'nome', 'marca', 'departamento', 'categoria', 'subcategoria', 'link', 'imagem', 'unidade'];
+const CATALOGO = ['id', 'rede', 'eans', 'sku', 'nome', 'marca', 'departamento', 'categoria', 'subcategoria', 'link', 'imagem', 'unidade'];
 
 /** Só os campos que variam por loja, sem os vazios. */
 export function campoDaLoja(r) {
@@ -34,6 +37,8 @@ export function montarSaida(locais, porLocal, precosSemCep = {}) {
       let c = catalogo.get(r.id);
       if (!c) {
         c = Object.fromEntries(CATALOGO.map((k) => [k, r[k] ?? '']));
+        c.rede ||= 'carrefour';
+        c.eans = Array.isArray(r.eans) ? r.eans : [];
         c.precoSemCep = precosSemCep[r.id] ?? null;
         c.lojas = {};
         catalogo.set(r.id, c);
@@ -51,6 +56,7 @@ export function converterAntigo(dados) {
   const cep = dados.regiao?.cep ?? '';
   const local = {
     id: `cep-${cep.replace(/\D/g, '')}`,
+    rede: 'carrefour',
     nome: `CEP ${cep}`,
     tipo: 'cep',
     cep,

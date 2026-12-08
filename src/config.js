@@ -1,7 +1,8 @@
-// config.json: todas as lojas de retirada do site, cada uma com "carregar"
-// (true = entra na varredura), mais os CEPs de entrega escolhidos.
+// config.json: todas as lojas de retirada do Carrefour e todos os clubes do
+// Sam's Club, cada um com "carregar" (true = entra na varredura), mais os
+// CEPs de entrega escolhidos (preço de entrega do Carrefour).
 //
-//   { "lojas": [{ "id", "nome", "cidade", "uf", "endereco", "carregar" }],
+//   { "lojas": [{ "id", "rede", "nome", "cidade", "uf", "endereco", "carregar" }],
 //     "ceps": ["01310100"] }
 //
 // A lista é sincronizada com o site (lojas novas entram com carregar=false,
@@ -34,6 +35,10 @@ export const lojasMarcadas = (config) =>
  * `marcar` (opcional): ids que passam a ser exatamente os marcados.
  */
 export function sincronizar(config, doSite, marcar = null) {
+  // Uma rede que não veio na lista (site fora do ar) fica como estava.
+  const redesNoSite = new Set(doSite.map((l) => l.rede ?? 'carrefour'));
+  const deFora = config.lojas.filter((l) => typeof l !== 'string' && !redesNoSite.has(l.rede ?? 'carrefour'))
+    .map((l) => ({ ...l, carregar: marcar ? marcar.includes(l.id) : !!l.carregar }));
   const antes = new Map();
   for (const l of config.lojas) {
     if (typeof l === 'string') antes.set(`nome:${simples(l)}`, true); // formato antigo
@@ -44,11 +49,12 @@ export function sincronizar(config, doSite, marcar = null) {
   }
   const lojas = doSite.map((l) => ({
     id: l.id,
+    rede: l.rede ?? 'carrefour',
     nome: l.nome,
     cidade: l.city,
     uf: l.state,
     endereco: `${l.street.trim()}, ${l.neighborhood.trim()}`,
     carregar: marcar ? marcar.includes(l.id) : (antes.get(l.id) ?? antes.get(`nome:${simples(l.nome)}`) ?? antes.get(`nome:${simples(l.name)}`) ?? false),
   }));
-  return { lojas, ceps: config.ceps ?? [] };
+  return { lojas: [...lojas, ...deFora], ceps: config.ceps ?? [] };
 }

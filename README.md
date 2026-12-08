@@ -1,8 +1,10 @@
-# Ofertas do Mercado Carrefour
+# Ofertas Carrefour e Sam's Club
 
-Lê o catálogo inteiro do [mercado.carrefour.com.br](https://mercado.carrefour.com.br/) nas lojas que
-você escolher, em qualquer lugar do Brasil, e abre uma tela para filtrar, ordenar e comparar os
-preços, coisa que o site não faz direito.
+Lê o catálogo inteiro do [mercado.carrefour.com.br](https://mercado.carrefour.com.br/) e do
+[samsclub.com.br](https://www.samsclub.com.br/) nas lojas que você escolher, em qualquer lugar do
+Brasil, e abre uma tela para filtrar, ordenar e comparar os preços, coisa que os sites não fazem
+direito. Com as duas redes carregadas, o mesmo produto aparece com o preço do Carrefour e do Sam's
+lado a lado.
 
 O site cobra preços diferentes em cada loja e não mostra a diferença como desconto. Um mesmo
 drink em lata custava R$ 1,95 numa loja de Porto Alegre e R$ 6,99 em outras três da mesma
@@ -24,12 +26,15 @@ npm start
 
 O `npm start` abre a tela no navegador, em http://localhost:3210. Na primeira vez ela está vazia:
 
-1. Clique em **Lojas…**. Aparecem as lojas de retirada que o site tem (135 em 14 estados).
-   Filtre pelo seu estado ou busque pela cidade ou bairro.
+1. Clique em **Lojas…**. Aparecem as lojas de retirada do Carrefour (135 em 14 estados) e os
+   clubes do Sam's Club (48 em 14 estados). Filtre pela rede, pelo seu estado ou busque pela cidade
+   ou bairro.
 2. Marque as lojas que quer comparar. Se não houver loja de retirada perto de você, adicione o
    **CEP de entrega** da sua casa: aí vale o preço de entrega desse CEP.
-3. Clique em **Carregar**. Cada loja leva uns 7 minutos, mais uns 7 minutos no fim para comparar
-   com o preço sem CEP. O andamento aparece na janela; dá para fechar a janela e seguir usando a
+3. Clique em **Carregar**. Cada loja do Carrefour leva uns 7 minutos e cada clube do Sam's uns 2,
+   mais alguns minutos por rede no fim para comparar com o preço sem CEP. Na primeira vez que as
+   duas redes ficam juntas, a varredura busca também o código de barras dos produtos (uns 7
+   minutos, só uma vez). O andamento aparece na janela; dá para fechar a janela e seguir usando a
    tela, parar e continuar depois.
 
 Para mudar depois, abra **Lojas…** de novo. Lojas novas são lidas; as já carregadas ficam como
@@ -40,19 +45,29 @@ Preços e promoções mudam o tempo todo: carregue de novo antes de ir às compr
 
 ### Pelo terminal
 
-O `config.json` lista **todas as lojas de retirada do site** (135, em 14 estados). Para escolher
-sem a tela, troque `"carregar": false` por `true` nas lojas que quiser e ponha CEPs de entrega em
-`"ceps"`. A tela grava a escolha ali também.
+O `config.json` lista **todas as lojas de retirada do Carrefour e todos os clubes do Sam's Club**.
+Para escolher sem a tela, troque `"carregar": false` por `true` nas lojas que quiser e ponha CEPs
+de entrega (do Carrefour) em `"ceps"`. A tela grava a escolha ali também.
 
 ```json
 {
   "lojas": [
     {
       "id": "hiper-partenon",
+      "rede": "carrefour",
       "nome": "Hiper Partenon",
       "cidade": "Porto Alegre",
       "uf": "RS",
       "endereco": "Rua Albion, Partenon",
+      "carregar": true
+    },
+    {
+      "id": "sams-porto-alegre",
+      "rede": "sams",
+      "nome": "Sam's Porto Alegre",
+      "cidade": "Porto Alegre",
+      "uf": "RS",
+      "endereco": "Avenida Sertório, 6600, Sarandi",
       "carregar": true
     }
   ],
@@ -60,8 +75,9 @@ sem a tela, troque `"carregar": false` por `true` nas lojas que quiser e ponha C
 }
 ```
 
-A lista é conferida com o site a cada uso (`npm start`, `npm run varrer`, `npm run lojas`): loja
-nova entra com `false` e loja que fechou sai.
+A lista é conferida com os sites a cada uso (`npm start`, `npm run varrer`, `npm run lojas`): loja
+nova entra com `false` e loja que fechou sai. A dos clubes do Sam's é buscada uma vez por semana
+(leva uns 40 s) e fica em `dados/lojas-sams.json`.
 
 ```bash
 npm run lojas                                     # atualiza a lista em config.json e mostra todas
@@ -69,6 +85,7 @@ npm run varrer                                    # lê as lojas marcadas e os C
 npm run abrir                                     # abre a tela direto do disco (sem o botão Lojas…)
 npm run varrer -- --listar-lojas "campinas"       # lojas de uma cidade, estado ou bairro
 npm run varrer -- --lojas "Hiper Osasco - Vila Yara,Hiper Barueri"
+npm run varrer -- --lojas "Hiper Cristal,Sam's Barra Shopping Sul"   # Carrefour e Sam's juntos
 npm run varrer -- --cep 01310100,90670001         # preço de entrega em CEPs
 npm run varrer -- --lojas "Hiper Canoas" --manter hiper-cristal   # lê uma e mantém outra já carregada
 npm run varrer -- --pausa 2500          # mais devagar (ms entre requisições; padrão 1200)
@@ -85,7 +102,9 @@ Quando o site tem duas lojas com o mesmo nome (há dois "Hiper Osasco"), o bairr
 ## O que a tela faz
 
 - **Lojas**: marque quais lojas entram (nenhuma = todas). Cada produto aparece uma vez, com o menor
-  preço entre as marcadas, e o card mostra o preço em cada loja. O tipo de oferta **mais barato que
+  preço entre as marcadas, e o card mostra o preço em cada loja, do Carrefour e do Sam's.
+  **Só produtos do Carrefour e do Sam's** deixa só os que estão nas duas redes, e o atalho
+  "Carrefour × Sam's" mostra primeiro os que estão bem mais baratos numa delas. O tipo de oferta **mais barato que
   nas outras lojas** pega o produto cuja loja está abaixo da mais barata entre as outras (ex.: um chá
   a R$ 0,98 numa loja e R$ 4,39 nas outras três).
 - **Tipo de oferta**, combináveis com "qualquer um" (OU) ou "todos" (E):
@@ -102,7 +121,7 @@ Quando o site tem duas lojas com o mesmo nome (há dois "Hiper Osasco"), o bairr
   mínimo próprio (ex.: só ≥ 30%), atalho e ordenação. No desconto total, a base passa a ser o maior
   entre o "de" da loja e o preço sem CEP.
 - **Tipo de produto**: departamento › categoria › subcategoria, e marca.
-- **Preço** mínimo e máximo, só com estoque, só vendido pelo Carrefour.
+- **Preço** mínimo e máximo, só com estoque, só vendido pela própria loja (sem marketplace).
 - **Ordenação em dois níveis** (ex.: tipo de produto, depois maior desconto). Na tabela, clicar no
   cabeçalho ordena.
 - **Filtros salvos** com nome (ficam no navegador) e **atalhos** prontos.
@@ -111,8 +130,20 @@ Quando o site tem duas lojas com o mesmo nome (há dois "Hiper Osasco"), o bairr
 
 ## Como funciona
 
+- O Sam's Club é do Grupo Carrefour e o site dele é o mesmo por baixo: as mesmas listagens e o
+  mesmo formulário de loja. O que muda é o endereço, as categorias e a lista de clubes: o site só
+  mostra os clubes perto de um CEP, então a lista sai de uma busca por CEPs de várias regiões.
+  Os preços do Sam's são os de sócio (só sócio compra lá).
+- Para achar o mesmo produto nas duas redes, a varredura busca o código de barras (EAN) de cada
+  produto na busca pública do catálogo da plataforma das lojas (VTEX,
+  `*.vtexcommercestable.com.br/api/catalog_system/pub/products/search`), 50 por vez; o Sam's
+  também põe o código no endereço do produto. Os códigos ficam em `dados/eans.json` e só os de
+  produtos novos são buscados de novo. Produtos com o mesmo código viram um só na tela, com o
+  link e o preço sem CEP de cada rede. Embalagens diferentes (o Sam's vende muito em fardo) têm
+  outro código e ficam separadas.
+
 - A loja é escolhida como no seletor "retire na loja" do site: a lista (todas as lojas do Brasil)
-  vem de `/action/stores-from-pickups` e a escolha vai para `/action/set-regionalization` (o mesmo
+  vem de `/action/stores-from-pickups` (no Sam's, `/action/sams-stores-from-pickups`, por CEP) e a escolha vai para `/action/set-regionalization` (o mesmo
   formulário do CEP de entrega). O site devolve a região, e todas as páginas seguintes vêm com o preço e o
   estoque daquela loja. Cada loja é lida numa sessão própria; duas que caiam na mesma região são
   lidas uma vez só.
@@ -122,8 +153,8 @@ Quando o site tem duas lojas com o mesmo nome (há dois "Hiper Osasco"), o bairr
 - Os produtos vêm das páginas públicas de categoria, no formato `.data` que o próprio site carrega
   ao navegar (React Router, codificado em "turbo-stream" — ver `src/turbo-stream.js`).
 - A lista de categorias vem do `sitemap.xml` público.
-- Depois das lojas, uma sessão sem CEP relê as listagens dos departamentos que tiveram
-  produtos e guarda só o preço (`precoSemCep`) de quem existe nas lojas. Produtos que só aparecem
+- Depois das lojas, uma sessão sem CEP (uma por rede) relê as listagens dos departamentos que
+  tiveram produtos e guarda só o preço (`precoSemCep`) de quem existe nas lojas. Produtos que só aparecem
   na região ficam sem comparação. A diferença vale para os dois lados: há produtos mais caros na
   loja, e esses não contam como desconto.
 - O servidor do `npm start` só atende no próprio computador (127.0.0.1).
@@ -139,19 +170,24 @@ Quando o site tem duas lojas com o mesmo nome (há dois "Hiper Osasco"), o bairr
 |---|---|
 | `src/servidor.js` | `npm start`: serve a tela e roda a varredura das lojas escolhidas nela |
 | `src/varrer.js` | o comando de varredura |
-| `src/carrefour.js` | cliente do site (CEP, listagens, árvore de categorias, pausas) |
+| `src/carrefour.js` | cliente dos sites do Carrefour e do Sam's (loja, CEP, listagens, categorias, códigos de barras, pausas) |
+| `src/lojas.js` | lista de lojas das duas redes (a do Sam's guardada por 7 dias) |
 | `src/normalizar.js` | produto do site → registro simples; lê os selos de promoção (o cálculo vai embutido na tela) |
 | `src/formato.js` | monta `produtos.json`: catálogo uma vez, preço por loja; converte o formato antigo |
-| `config.json` | todas as lojas do site, com `"carregar"` marcando as escolhidas, e os CEPs |
+| `config.json` | todas as lojas das duas redes, com `"carregar"` marcando as escolhidas, e os CEPs |
 | `src/config.js` | lê, grava e sincroniza o `config.json` com a lista do site |
 | `src/navegador.js` | abre a tela no navegador (Windows, WSL, Mac, Linux) |
 | `src/turbo-stream.js` | decodificador do formato de dados do site |
 | `web/ofertas.html` | a tela (modelo; os dados entram no lugar de `/*__DADOS__*/null`) |
 | `dados/produtos.json` | o catálogo baixado |
+| `dados/eans.json`, `dados/lojas-sams.json` | códigos de barras e clubes do Sam's já buscados |
 | `dados/ofertas.html` | a tela pronta, com os dados dentro |
 
 ## Aviso
 
-Projeto independente, sem ligação com o Carrefour. Lê só as páginas públicas que qualquer
-visitante vê, uma requisição por vez e com pausa; preços conferem com o site no momento da
-leitura, mas valem os do site (ou do caixa) na hora da compra.
+Projeto independente, sem ligação com o Carrefour ou o Sam's Club. Lê só as páginas públicas que
+qualquer visitante vê, uma requisição por vez e com pausa; preços conferem com o site no momento
+da leitura, mas valem os do site (ou do caixa) na hora da compra.
+
+Os termos de uso do site do Carrefour proíbem programas que leiam o site de forma automatizada.
+Use para consulta pessoal, devagar, por sua conta e risco.

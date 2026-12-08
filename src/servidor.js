@@ -2,8 +2,9 @@
 // Servidor local da tela: npm start → http://localhost:3210
 //
 // Serve a tela com os dados atuais e deixa escolher as lojas pela própria
-// tela (botão "Lojas"): lista as lojas de retirada do Brasil todo (e aceita
-// CEPs de entrega), e "Carregar" roda src/varrer.js com as novas, mantendo
+// tela (botão "Lojas"): lista as lojas de retirada do Carrefour e os clubes do
+// Sam's Club do Brasil todo (e aceita CEPs de entrega do Carrefour), e
+// "Carregar" roda src/varrer.js com as novas, mantendo
 // as que já estavam carregadas. Uma varredura por vez. Só escuta em 127.0.0.1.
 
 import http from 'node:http';
@@ -12,7 +13,8 @@ import { existsSync } from 'node:fs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { Carrefour, formatarCep } from './carrefour.js';
+import { formatarCep } from './carrefour.js';
+import { todasAsLojas } from './lojas.js';
 import { converterAntigo, juntar } from './formato.js';
 import { gerarPagina } from './gerar-pagina.js';
 import { abrirNoNavegador } from './navegador.js';
@@ -23,19 +25,24 @@ const DADOS = join(RAIZ, 'dados');
 const ARQUIVO = join(DADOS, 'produtos.json');
 const PROGRESSO = join(DADOS, 'progresso.json');
 const PORTA = Number(process.env.PORTA || 3210);
-const MIN_POR_LOJA = 7; // estimativa mostrada na tela
+// Estimativas mostradas na tela, em minutos por loja (e pela passada sem CEP).
+const MIN_POR_LOJA = { carrefour: 7, sams: 2 };
 
 const lerJson = async (f, padrao) => (existsSync(f) ? JSON.parse(await readFile(f, 'utf8')) : padrao);
 const lerDados = async () => (existsSync(ARQUIVO) ? converterAntigo(await lerJson(ARQUIVO)) : null);
 
 // ---------- lojas do site (guardadas por 6 h) ----------
 let cacheLojas = null;
+let buscandoLojas = null; // uma busca por vez, mesmo com dois pedidos juntos
 async function lojasDoSite() {
   if (cacheLojas && Date.now() - cacheLojas.em < 6 * 3600_000) return cacheLojas.lojas;
-  const lojas = await new Carrefour({ pausaMs: 500 }).lojasDeRetirada();
-  cacheLojas = { em: Date.now(), lojas };
-  await gravarConfig(sincronizar(await lerConfig(), lojas)); // config.json com todas as lojas
-  return lojas;
+  buscandoLojas ??= (async () => {
+    const lojas = await todasAsLojas({ pausaMs: 500 });
+    cacheLojas = { em: Date.now(), lojas };
+    await gravarConfig(sincronizar(await lerConfig(), lojas)); // config.json com todas as lojas
+    return lojas;
+  })().finally(() => { buscandoLojas = null; });
+  return buscandoLojas;
 }
 
 // ---------- varredura (processo filho) ----------
@@ -60,7 +67,7 @@ function iniciarVarredura(argumentos, descricao) {
 }
 
 // ---------- rotas ----------
-// Todas as lojas de retirada + os locais já carregados (lojas e CEPs).
+// Todas as lojas (Carrefour e Sam's) + os locais já carregados (lojas e CEPs).
 async function apiLojas() {
   const todas = await lojasDoSite();
   const dados = await lerDados();
@@ -70,7 +77,7 @@ async function apiLojas() {
   const quando = (id) => carregadas.get(id)?.atualizadoEm ?? dados?.geradoEm ?? null;
   const lojas = todas
     .map((l) => ({
-      id: l.id, tipo: 'loja', nome: l.nome, chave: l.nome, cidade: l.city, uf: l.state,
+      id: l.id, rede: l.rede ?? 'carrefour', tipo: 'loja', nome: l.nome, chave: l.nome, cidade: l.city, uf: l.state,
       endereco: `${l.street}, ${l.neighborhood}`,
       carregada: carregadas.has(l.id), atualizadoEm: carregadas.has(l.id) ? quando(l.id) : null,
       marcada: marcadas.has(l.id),
@@ -80,14 +87,16 @@ async function apiLojas() {
   const outros = (dados?.locais ?? []).filter((l) => !lojas.some((x) => x.id === l.id)).map((l) => {
     const cep = l.tipo === 'cep' || l.id.startsWith('cep-') ? (l.cep || l.id.slice(4)) : null;
     return {
-      id: l.id, tipo: cep ? 'cep' : 'loja', nome: l.nome, chave: cep ?? l.nome, cidade: l.cidade ?? '', uf: l.uf ?? '',
+      id: l.id, rede: l.rede ?? 'carrefour', tipo: cep ? 'cep' : 'loja', nome: l.nome, chave: cep ?? l.nome, cidade: l.cidade ?? '', uf: l.uf ?? '',
       endereco: l.endereco ?? '', carregada: true, atualizadoEm: quando(l.id), soManter: !cep,
     };
   });
   // CEPs marcados em config.json que ainda não foram carregados.
   const cepsMarcados = config.ceps.map((c) => String(c).replace(/\D/g, '')).filter((c) => c.length === 8 && !carregadas.has(`cep-${c}`))
-    .map((c) => ({ id: `cep-${c}`, tipo: 'cep', nome: `CEP ${formatarCep(c)}`, chave: c, cidade: '', uf: '', endereco: 'preço de entrega', carregada: false, marcada: true }));
-  return { lojas: [...lojas, ...outros, ...cepsMarcados], minPorLoja: MIN_POR_LOJA, temProgresso: existsSync(PROGRESSO) && !varredura.rodando };
+    .map((c) => ({ id: `cep-${c}`, rede: 'carrefour', tipo: 'cep', nome: `CEP ${formatarCep(c)}`, chave: c, cidade: '', uf: '', endereco: 'preço de entrega', carregada: false, marcada: true }));
+  return { lojas: [...lojas, ...outros, ...cepsMarcados], minPorLoja: MIN_POR_LOJA,
+    // Juntar redes pela 1ª vez busca o código de barras de todos os produtos.
+    eansGuardados: existsSync(join(DADOS, 'eans.json')), temProgresso: existsSync(PROGRESSO) && !varredura.rodando };
 }
 
 async function apiCarregar(corpo) {
@@ -99,7 +108,7 @@ async function apiCarregar(corpo) {
   const local = (id) => {
     if (porId.has(id)) return porId.get(id);
     const m = /^cep-(\d{8})$/.exec(id);
-    return m ? { id, tipo: 'cep', chave: m[1], nome: `CEP ${formatarCep(m[1])}` } : null;
+    return m ? { id, rede: 'carrefour', tipo: 'cep', chave: m[1], nome: `CEP ${formatarCep(m[1])}` } : null;
   };
   const aLer = ler.map(local).filter((l) => l && !l.soManter);
   const mantidos = manter.map(local).filter(Boolean);
@@ -173,4 +182,6 @@ servidor.listen(PORTA, '127.0.0.1', () => {
   const endereco = `http://localhost:${PORTA}`;
   console.log(`Tela em ${endereco}  (Ctrl+C para parar)`);
   if (!process.argv.includes('--sem-abrir')) abrirNoNavegador(endereco);
+  // Já busca a lista de lojas, para a janela "Lojas…" abrir rápido.
+  lojasDoSite().catch((erro) => console.error(`! Lista de lojas: ${erro.message}`));
 });

@@ -1,7 +1,26 @@
 {
   "lojas": [
     {
+      "id": "sams-farol",
+      "rede": "sams",
+      "nome": "Sam's Farol",
+      "cidade": "Maceió",
+      "uf": "AL",
+      "endereco": "Avenida Fernandes Lima, 3700, Farol",
+      "carregar": false
+    },
+    {
+      "id": "sams-maceio",
+      "rede": "sams",
+      "nome": "Sam's Maceió",
+      "cidade": "Maceió",
+      "uf": "AL",
+      "endereco": "Avenida Comendador Gustavo Paiva, 2650b, Mangabeiras",
+      "carregar": false
+    },
+    {
       "id": "hiper-manaus-adrianopolis",
+      "rede": "carrefour",
       "nome": "Hiper Manaus Adrianópolis",
       "cidade": "Manaus",
       "uf": "AM",
@@ -10,6 +29,7 @@
     },
     {
       "id": "hiper-manaus-manpar",
+      "rede": "carrefour",
       "nome": "Hiper Manaus Manpar",
       "cidade": "Manaus",
       "uf": "AM",
@@ -18,6 +38,7 @@
     },
     {
       "id": "hiper-manaus-ponta-negra",
+      "rede": "carrefour",
       "nome": "Hiper Manaus Ponta Negra",
       "cidade": "Manaus",
       "uf": "AM",
@@ -26,6 +47,7 @@
     },
     {
       "id": "hiper-manaus-shopping",
+      "rede": "carrefour",
       "nome": "Hiper Manaus Shopping",
       "cidade": "Manaus",
       "uf": "AM",
@@ -33,7 +55,53 @@
       "carregar": false
     },
     {
+      "id": "sams-lauro-de-freitas",
+      "rede": "sams",
+      "nome": "Sam's Lauro de Freitas",
+      "cidade": "Lauro de Freitas",
+      "uf": "BA",
+      "endereco": "Avenida Santos Dumont, 7650, Portão",
+      "carregar": false
+    },
+    {
+      "id": "sams-bonoco",
+      "rede": "sams",
+      "nome": "Sam's Bonocô",
+      "cidade": "Salvador",
+      "uf": "BA",
+      "endereco": "Avenida Mário Leal Ferreira, 780, Cosme de Farias",
+      "carregar": false
+    },
+    {
+      "id": "sams-salvador",
+      "rede": "sams",
+      "nome": "Sam's Salvador",
+      "cidade": "Salvador",
+      "uf": "BA",
+      "endereco": "Avenida António Carlos Magalhães, 3410, Pituba",
+      "carregar": false
+    },
+    {
+      "id": "sams-fortaleza",
+      "rede": "sams",
+      "nome": "Sam's Fortaleza",
+      "cidade": "Fortaleza",
+      "uf": "CE",
+      "endereco": "Avenida Engenheiro Santana Júnior, S/N, Papicu",
+      "carregar": false
+    },
+    {
+      "id": "sams-washington-soares",
+      "rede": "sams",
+      "nome": "Sam's Washington Soares",
+      "cidade": "Fortaleza",
+      "uf": "CE",
+      "endereco": "Avenida Washington Soares, 3000, Engenheiro Luciano Cavalcante",
+      "carregar": false
+    },
+    {
       "id": "bairro-asa-norte-ii",
+      "rede": "carrefour",
       "nome": "Bairro Asa Norte Ii",
       "cidade": "Brasília",
       "uf": "DF",
@@ -42,6 +110,7 @@
     },
     {
       "id": "bairro-asa-norte-iv",
+      "rede": "carrefour",
       "nome": "Bairro Asa Norte Iv",
       "cidade": "Brasília",
       "uf": "DF",
@@ -50,6 +119,7 @@
     },
     {
       "id": "bairro-asa-sul-i",
+      "rede": "carrefour",
       "nome": "Bairro Asa Sul I",
       "cidade": "Brasília",
       "uf": "DF",
@@ -58,6 +128,7 @@
     },
     {
       "id": "bairro-asa-sul-ii",
+      "rede": "carrefour",
       "nome": "Bairro Asa Sul II",
       "cidade": "Brasília",
       "uf": "DF",
@@ -66,6 +137,7 @@
     },
     {
       "id": "bairro-bom-motivo",
+      "rede": "carrefour",
       "nome": "Bairro Bom Motivo",
       "cidade": "Brasília",
       "uf": "DF",
@@ -74,6 +146,7 @@
     },
     {
       "id": "bairro-lago-sul",
+      "rede": "carrefour",
       "nome": "Bairro Lago Sul",
       "cidade": "Brasília",
       "uf": "DF",
@@ -82,6 +155,7 @@
     },
     {
       "id": "hiper-aguas-claras",
+      "rede": "carrefour",
       "nome": "Hiper Águas Claras",
       "cidade": "Brasília",
       "uf": "DF",
@@ -90,6 +164,7 @@
     },
     {
       "id": "hiper-asa-norte",
+      "rede": "carrefour",
       "nome": "Hiper Asa Norte",
       "cidade": "Brasília",
       "uf": "DF",
@@ -98,6 +173,7 @@
     },
     {
       "id": "hiper-brasilia-sul",
+      "rede": "carrefour",
       "nome": "Hiper Brasília Sul",
       "cidade": "Brasília",
       "uf": "DF",
@@ -106,6 +182,7 @@
     },
     {
       "id": "hiper-vila-velha",
+      "rede": "carrefour",
       "nome": "Hiper Vila Velha",
       "cidade": "Vila Velha",
       "uf": "ES",
@@ -114,6 +191,7 @@
     },
     {
       "id": "hiper-anapolis",
+      "rede": "carrefour",
       "nome": "Hiper Anápolis",
       "cidade": "Goiânia",
       "uf": "GO",
@@ -122,6 +200,7 @@
     },
     {
       "id": "hiper-avenida-t9",
+      "rede": "carrefour",
       "nome": "Hiper Avenida T9",
       "cidade": "Goiânia",
       "uf": "GO",
@@ -130,6 +209,7 @@
     },
     {
       "id": "hiper-goiania-sul",
+      "rede": "carrefour",
       "nome": "Hiper Goiânia Sul",
       "cidade": "Goiânia",
       "uf": "GO",
@@ -137,7 +217,17 @@
       "carregar": false
     },
     {
+      "id": "sams-goiania",
+      "rede": "sams",
+      "nome": "Sam's Goiânia",
+      "cidade": "Goiânia",
+      "uf": "GO",
+      "endereco": "Avenida Deputado Jamel Cecílio, 3901, Jardim Goiás",
+      "carregar": false
+    },
+    {
       "id": "hiper-bh-america",
+      "rede": "carrefour",
       "nome": "Hiper BH América",
       "cidade": "Belo Horizonte",
       "uf": "MG",
@@ -146,6 +236,7 @@
     },
     {
       "id": "hiper-bh-shopping",
+      "rede": "carrefour",
       "nome": "Hiper BH Shopping",
       "cidade": "Belo Horizonte",
       "uf": "MG",
@@ -154,6 +245,7 @@
     },
     {
       "id": "hiper-contagem",
+      "rede": "carrefour",
       "nome": "Hiper Contagem",
       "cidade": "Belo Horizonte",
       "uf": "MG",
@@ -162,6 +254,7 @@
     },
     {
       "id": "hiper-pampulha",
+      "rede": "carrefour",
       "nome": "Hiper Pampulha",
       "cidade": "Belo Horizonte",
       "uf": "MG",
@@ -169,7 +262,26 @@
       "carregar": false
     },
     {
+      "id": "sams-pampulha",
+      "rede": "sams",
+      "nome": "Sam's Pampulha",
+      "cidade": "Belo Horizonte",
+      "uf": "MG",
+      "endereco": "Avenida Presidente Carlos Luz, 4055, Ouro Preto",
+      "carregar": false
+    },
+    {
+      "id": "sams-contagem",
+      "rede": "sams",
+      "nome": "Sam's Contagem",
+      "cidade": "Contagem",
+      "uf": "MG",
+      "endereco": "Avenida General David Sarnoff, 5100, Cidade Industrial",
+      "carregar": false
+    },
+    {
       "id": "hiper-juiz-de-fora",
+      "rede": "carrefour",
       "nome": "Hiper Juiz de Fora",
       "cidade": "Juiz de Fora",
       "uf": "MG",
@@ -178,6 +290,7 @@
     },
     {
       "id": "hiper-uberlandia",
+      "rede": "carrefour",
       "nome": "Hiper Uberlândia",
       "cidade": "Uberlândia",
       "uf": "MG",
@@ -186,6 +299,7 @@
     },
     {
       "id": "hiper-campo-grande-santa-fe",
+      "rede": "carrefour",
       "nome": "Hiper Campo Grande - Santa Fé",
       "cidade": "Campo Grande",
       "uf": "MS",
@@ -193,7 +307,17 @@
       "carregar": false
     },
     {
+      "id": "sams-campo-grande",
+      "rede": "sams",
+      "nome": "Sam's Campo Grande",
+      "cidade": "Campo Grande",
+      "uf": "MS",
+      "endereco": "Avenida Mato Grosso, 1959, Santa Fe",
+      "carregar": false
+    },
+    {
       "id": "hiper-campina-grande",
+      "rede": "carrefour",
       "nome": "Hiper Campina Grande",
       "cidade": "Campina Grande",
       "uf": "PB",
@@ -202,6 +326,7 @@
     },
     {
       "id": "hiper-joao-pessoa",
+      "rede": "carrefour",
       "nome": "Hiper João Pessoa",
       "cidade": "João Pessoa",
       "uf": "PB",
@@ -210,6 +335,7 @@
     },
     {
       "id": "hiper-joao-pessoa-bancarios",
+      "rede": "carrefour",
       "nome": "Hiper João Pessoa Bancários",
       "cidade": "João Pessoa",
       "uf": "PB",
@@ -217,7 +343,17 @@
       "carregar": false
     },
     {
+      "id": "sams-bessa",
+      "rede": "sams",
+      "nome": "Sam's Bessa",
+      "cidade": "João Pessoa",
+      "uf": "PB",
+      "endereco": "Rua Edgar Sales de Miranda Henrique, 400, Aeroclube",
+      "carregar": false
+    },
+    {
       "id": "hiper-shopping-guararapes",
+      "rede": "carrefour",
       "nome": "Hiper Shopping Guararapes",
       "cidade": "Jaboatão dos Guararapes",
       "uf": "PE",
@@ -226,6 +362,7 @@
     },
     {
       "id": "hiper-shopping-petrolina",
+      "rede": "carrefour",
       "nome": "Hiper Shopping Petrolina",
       "cidade": "Petrolina",
       "uf": "PE",
@@ -234,6 +371,7 @@
     },
     {
       "id": "hiper-avenida-recife",
+      "rede": "carrefour",
       "nome": "Hiper Avenida Recife",
       "cidade": "Recife",
       "uf": "PE",
@@ -242,6 +380,7 @@
     },
     {
       "id": "hiper-recife-domingos-ferreira",
+      "rede": "carrefour",
       "nome": "Hiper Recife Domingos Ferreira",
       "cidade": "Recife",
       "uf": "PE",
@@ -250,6 +389,7 @@
     },
     {
       "id": "hiper-recife-torre",
+      "rede": "carrefour",
       "nome": "Hiper Recife Torre",
       "cidade": "Recife",
       "uf": "PE",
@@ -258,6 +398,7 @@
     },
     {
       "id": "hiper-shopping-tacaruna",
+      "rede": "carrefour",
       "nome": "Hiper Shopping Tacaruna",
       "cidade": "Recife",
       "uf": "PE",
@@ -265,7 +406,17 @@
       "carregar": false
     },
     {
+      "id": "sams-recife",
+      "rede": "sams",
+      "nome": "Sam's Recife",
+      "cidade": "Recife",
+      "uf": "PE",
+      "endereco": "Avenida Marechal Mascarenhas de Moraes, 3402, Imbiribeira",
+      "carregar": false
+    },
+    {
       "id": "super-shopping-recife",
+      "rede": "carrefour",
       "nome": "Super Shopping Recife",
       "cidade": "Recife",
       "uf": "PE",
@@ -273,7 +424,17 @@
       "carregar": false
     },
     {
+      "id": "sams-barigui",
+      "rede": "sams",
+      "nome": "Sam's Barigui",
+      "cidade": "Barigui",
+      "uf": "PR",
+      "endereco": "Rodovia BR-277 Curitiba-Ponta Grossa, 65, Ponta Grossa",
+      "carregar": false
+    },
+    {
       "id": "hiper-cabral",
+      "rede": "carrefour",
       "nome": "Hiper Cabral",
       "cidade": "Curitiba",
       "uf": "PR",
@@ -282,6 +443,7 @@
     },
     {
       "id": "hiper-champagnat",
+      "rede": "carrefour",
       "nome": "Hiper Champagnat",
       "cidade": "Curitiba",
       "uf": "PR",
@@ -290,6 +452,7 @@
     },
     {
       "id": "hiper-parolim",
+      "rede": "carrefour",
       "nome": "Hiper Parolim",
       "cidade": "Curitiba",
       "uf": "PR",
@@ -298,6 +461,7 @@
     },
     {
       "id": "hiper-pinhais",
+      "rede": "carrefour",
       "nome": "Hiper Pinhais",
       "cidade": "Curitiba",
       "uf": "PR",
@@ -306,6 +470,7 @@
     },
     {
       "id": "hiper-portao",
+      "rede": "carrefour",
       "nome": "Hiper Portão",
       "cidade": "Curitiba",
       "uf": "PR",
@@ -313,7 +478,26 @@
       "carregar": false
     },
     {
+      "id": "sams-atuba",
+      "rede": "sams",
+      "nome": "Sam's Atuba",
+      "cidade": "Curitiba",
+      "uf": "PR",
+      "endereco": "Estrada da Ribeira BR476 - KM144, S/N, Atuba",
+      "carregar": false
+    },
+    {
+      "id": "sams-torres",
+      "rede": "sams",
+      "nome": "Sam's Torres",
+      "cidade": "Curitiba",
+      "uf": "PR",
+      "endereco": "Avenida Com. Franco, 3449, Jardim das Américas",
+      "carregar": false
+    },
+    {
       "id": "hiper-londrina",
+      "rede": "carrefour",
       "nome": "Hiper Londrina",
       "cidade": "Londrina",
       "uf": "PR",
@@ -322,6 +506,7 @@
     },
     {
       "id": "hiper-campos-de-goytacazes",
+      "rede": "carrefour",
       "nome": "Hiper Campos de Goytacazes",
       "cidade": "Campos dos Goytacazes",
       "uf": "RJ",
@@ -330,6 +515,7 @@
     },
     {
       "id": "hiper-duque-de-caxias",
+      "rede": "carrefour",
       "nome": "Hiper Duque de Caxias",
       "cidade": "Duque de Caxias",
       "uf": "RJ",
@@ -338,6 +524,7 @@
     },
     {
       "id": "hiper-duque-de-caxias-brigadeiro",
+      "rede": "carrefour",
       "nome": "Hiper Duque de Caxias Brigadeiro",
       "cidade": "Duque de Caxias",
       "uf": "RJ",
@@ -346,6 +533,7 @@
     },
     {
       "id": "hiper-macae",
+      "rede": "carrefour",
       "nome": "Hiper Macaé",
       "cidade": "Macaé",
       "uf": "RJ",
@@ -353,7 +541,17 @@
       "carregar": false
     },
     {
+      "id": "sams-niteroi",
+      "rede": "sams",
+      "nome": "Sam's Niterói",
+      "cidade": "Niterói",
+      "uf": "RJ",
+      "endereco": "Rodovia BR 101, S/N, Barreto",
+      "carregar": false
+    },
+    {
       "id": "hiper-alcantara",
+      "rede": "carrefour",
       "nome": "Hiper Alcântara",
       "cidade": "Rio de Janeiro",
       "uf": "RJ",
@@ -362,6 +560,7 @@
     },
     {
       "id": "hiper-campo-grande-campo-grande",
+      "rede": "carrefour",
       "nome": "Hiper Campo Grande - Campo Grande",
       "cidade": "Rio de Janeiro",
       "uf": "RJ",
@@ -370,6 +569,7 @@
     },
     {
       "id": "hiper-norte-shopping",
+      "rede": "carrefour",
       "nome": "Hiper Norte Shopping",
       "cidade": "Rio de Janeiro",
       "uf": "RJ",
@@ -378,6 +578,7 @@
     },
     {
       "id": "hiper-rio-barra",
+      "rede": "carrefour",
       "nome": "Hiper Rio Barra",
       "cidade": "Rio de Janeiro",
       "uf": "RJ",
@@ -386,6 +587,7 @@
     },
     {
       "id": "hiper-sulacap",
+      "rede": "carrefour",
       "nome": "Hiper Sulacap",
       "cidade": "Rio de Janeiro",
       "uf": "RJ",
@@ -393,7 +595,26 @@
       "carregar": false
     },
     {
+      "id": "sams-barra",
+      "rede": "sams",
+      "nome": "Sam's Barra",
+      "cidade": "Rio de Janeiro",
+      "uf": "RJ",
+      "endereco": "Avenida Ayrton Senna, 2300, Barra da Tijuca",
+      "carregar": false
+    },
+    {
+      "id": "sams-linha-amarela",
+      "rede": "sams",
+      "nome": "Sam's Linha Amarela",
+      "cidade": "Rio de Janeiro",
+      "uf": "RJ",
+      "endereco": "Rua Santiago Guerra, 345, Cachambi",
+      "carregar": false
+    },
+    {
       "id": "hiper-mossoro",
+      "rede": "carrefour",
       "nome": "Hiper Mossoró",
       "cidade": "Mossoró",
       "uf": "RN",
@@ -402,6 +623,7 @@
     },
     {
       "id": "hiper-natal",
+      "rede": "carrefour",
       "nome": "Hiper Natal",
       "cidade": "Natal",
       "uf": "RN",
@@ -410,6 +632,7 @@
     },
     {
       "id": "hiper-natal-zona-norte",
+      "rede": "carrefour",
       "nome": "Hiper Natal Zona Norte",
       "cidade": "Natal",
       "uf": "RN",
@@ -417,7 +640,17 @@
       "carregar": false
     },
     {
+      "id": "sams-natal",
+      "rede": "sams",
+      "nome": "Sam's Natal",
+      "cidade": "Natal",
+      "uf": "RN",
+      "endereco": "Avenida Dão Silveira, 4500, Candelária",
+      "carregar": false
+    },
+    {
       "id": "carrefour-barra-do-ribeiro",
+      "rede": "carrefour",
       "nome": "Carrefour Barra do Ribeiro",
       "cidade": "Barra do Ribeiro",
       "uf": "RS",
@@ -426,6 +659,7 @@
     },
     {
       "id": "hiper-canoas",
+      "rede": "carrefour",
       "nome": "Hiper Canoas",
       "cidade": "Canoas",
       "uf": "RS",
@@ -434,6 +668,7 @@
     },
     {
       "id": "hiper-caxias",
+      "rede": "carrefour",
       "nome": "Hiper Caxias",
       "cidade": "Caxias do Sul",
       "uf": "RS",
@@ -441,7 +676,17 @@
       "carregar": false
     },
     {
+      "id": "sams-caxias-m-herval",
+      "rede": "sams",
+      "nome": "Sam's Caxias (M. Herval)",
+      "cidade": "Caxias do Sul",
+      "uf": "RS",
+      "endereco": "Rua Marquês do Herval, 859, Centro",
+      "carregar": false
+    },
+    {
       "id": "carrefour-gramado",
+      "rede": "carrefour",
       "nome": "Carrefour Gramado",
       "cidade": "Gramado",
       "uf": "RS",
@@ -450,6 +695,7 @@
     },
     {
       "id": "hiper-gravatai",
+      "rede": "carrefour",
       "nome": "Hiper Gravataí",
       "cidade": "Gravataí",
       "uf": "RS",
@@ -458,6 +704,7 @@
     },
     {
       "id": "carrefour-guaiba",
+      "rede": "carrefour",
       "nome": "Carrefour Guaíba",
       "cidade": "Guaíba",
       "uf": "RS",
@@ -466,6 +713,7 @@
     },
     {
       "id": "carrefour-general-osorio",
+      "rede": "carrefour",
       "nome": "Carrefour General Osório",
       "cidade": "Pelotas",
       "uf": "RS",
@@ -474,6 +722,7 @@
     },
     {
       "id": "hiper-pelotas",
+      "rede": "carrefour",
       "nome": "Hiper Pelotas",
       "cidade": "Pelotas",
       "uf": "RS",
@@ -482,6 +731,7 @@
     },
     {
       "id": "hiper-cristal",
+      "rede": "carrefour",
       "nome": "Hiper Cristal",
       "cidade": "Porto Alegre",
       "uf": "RS",
@@ -490,6 +740,7 @@
     },
     {
       "id": "hiper-partenon",
+      "rede": "carrefour",
       "nome": "Hiper Partenon",
       "cidade": "Porto Alegre",
       "uf": "RS",
@@ -498,6 +749,7 @@
     },
     {
       "id": "hiper-passo-d-areia",
+      "rede": "carrefour",
       "nome": "Hiper Passo d Areia",
       "cidade": "Porto Alegre",
       "uf": "RS",
@@ -505,7 +757,26 @@
       "carregar": false
     },
     {
+      "id": "sams-barra-shopping-sul",
+      "rede": "sams",
+      "nome": "Sam's Barra Shopping Sul",
+      "cidade": "Porto Alegre",
+      "uf": "RS",
+      "endereco": "Avenida Diário de Notícias, 500, Cristal",
+      "carregar": false
+    },
+    {
+      "id": "sams-porto-alegre",
+      "rede": "sams",
+      "nome": "Sam's Porto Alegre",
+      "cidade": "Porto Alegre",
+      "uf": "RS",
+      "endereco": "Avenida Sertório, 6600, Sarandi",
+      "carregar": false
+    },
+    {
       "id": "hiper-santa-maria",
+      "rede": "carrefour",
       "nome": "Hiper Santa Maria",
       "cidade": "Santa Maria",
       "uf": "RS",
@@ -514,6 +785,7 @@
     },
     {
       "id": "hiper-viamao",
+      "rede": "carrefour",
       "nome": "Hiper Viamão",
       "cidade": "Viamão",
       "uf": "RS",
@@ -522,6 +794,7 @@
     },
     {
       "id": "hiper-balneario-camboriu",
+      "rede": "carrefour",
       "nome": "Hiper Balneário Camboriu",
       "cidade": "Balneário Camboriú",
       "uf": "SC",
@@ -529,7 +802,17 @@
       "carregar": false
     },
     {
+      "id": "sams-blumenau-b-velha",
+      "rede": "sams",
+      "nome": "Sam's Blumenau-B.Velha",
+      "cidade": "Blumenau",
+      "uf": "SC",
+      "endereco": "Rua 7 de Setembro, 2883, Velha",
+      "carregar": false
+    },
+    {
       "id": "hiper-florianopolis-shopping",
+      "rede": "carrefour",
       "nome": "Hiper Florianópolis Shopping",
       "cidade": "Florianópolis",
       "uf": "SC",
@@ -537,7 +820,44 @@
       "carregar": false
     },
     {
+      "id": "sams-florianopolis",
+      "rede": "sams",
+      "nome": "Sam's Florianópolis",
+      "cidade": "Florianópolis",
+      "uf": "SC",
+      "endereco": "Rua Paralela Novo Horizonte, 882, Capoeiras",
+      "carregar": false
+    },
+    {
+      "id": "sams-joinville",
+      "rede": "sams",
+      "nome": "Sam's Joinville",
+      "cidade": "Joinville",
+      "uf": "SC",
+      "endereco": "Avenida José Vieira, 720, América",
+      "carregar": false
+    },
+    {
+      "id": "sams-aracaju",
+      "rede": "sams",
+      "nome": "Sam's Aracajú",
+      "cidade": "Aracajú",
+      "uf": "SE",
+      "endereco": "Avenida Deputado Sílvio Teixeira, 870, Jardins",
+      "carregar": false
+    },
+    {
+      "id": "sams-americana",
+      "rede": "sams",
+      "nome": "Sam's Americana",
+      "cidade": "Americana",
+      "uf": "SP",
+      "endereco": "Avenida Brasil, 1313, Parque Residencial Nardini",
+      "carregar": false
+    },
+    {
       "id": "hiper-barueri-tambore",
+      "rede": "carrefour",
       "nome": "Hiper Barueri Tamboré",
       "cidade": "Barueri",
       "uf": "SP",
@@ -546,6 +866,7 @@
     },
     {
       "id": "hiper-tambore",
+      "rede": "carrefour",
       "nome": "Hiper Tamboré",
       "cidade": "Barueri",
       "uf": "SP",
@@ -553,7 +874,26 @@
       "carregar": false
     },
     {
+      "id": "sams-tambore",
+      "rede": "sams",
+      "nome": "Sam's Tamboré",
+      "cidade": "Barueri",
+      "uf": "SP",
+      "endereco": "Avenida Tucunaré, 80, Tamboré",
+      "carregar": false
+    },
+    {
+      "id": "sams-bauru",
+      "rede": "sams",
+      "nome": "Sam's Bauru",
+      "cidade": "Bauru",
+      "uf": "SP",
+      "endereco": "Rua Chaim Mauad, 2100, Vila Regina",
+      "carregar": false
+    },
+    {
       "id": "bairro-cacapava",
+      "rede": "carrefour",
       "nome": "Bairro Caçapava",
       "cidade": "Caçapava",
       "uf": "SP",
@@ -562,6 +902,7 @@
     },
     {
       "id": "bairro-campinas",
+      "rede": "carrefour",
       "nome": "Bairro Campinas",
       "cidade": "Campinas",
       "uf": "SP",
@@ -570,6 +911,7 @@
     },
     {
       "id": "hiper-campinas",
+      "rede": "carrefour",
       "nome": "Hiper Campinas",
       "cidade": "Campinas",
       "uf": "SP",
@@ -578,6 +920,7 @@
     },
     {
       "id": "hiper-iguatemi",
+      "rede": "carrefour",
       "nome": "Hiper Iguatemi",
       "cidade": "Campinas",
       "uf": "SP",
@@ -586,6 +929,7 @@
     },
     {
       "id": "hiper-valinhos",
+      "rede": "carrefour",
       "nome": "Hiper Valinhos",
       "cidade": "Campinas",
       "uf": "SP",
@@ -593,7 +937,26 @@
       "carregar": false
     },
     {
+      "id": "sams-campinas",
+      "rede": "sams",
+      "nome": "Sam's Campinas",
+      "cidade": "Campinas",
+      "uf": "SP",
+      "endereco": "Rodovia Dom Pedro I, S/N, Parque Imperador",
+      "carregar": false
+    },
+    {
+      "id": "sams-cotia",
+      "rede": "sams",
+      "nome": "Sam's Cotia",
+      "cidade": "Cotia",
+      "uf": "SP",
+      "endereco": "Rodovia Raposo Tavares, 23033, Granja Viana",
+      "carregar": false
+    },
+    {
       "id": "hiper-guaruja",
+      "rede": "carrefour",
       "nome": "Hiper Guarujá",
       "cidade": "Guarujá",
       "uf": "SP",
@@ -602,6 +965,7 @@
     },
     {
       "id": "hiper-guarulhos-macedo",
+      "rede": "carrefour",
       "nome": "Hiper Guarulhos - Macedo",
       "cidade": "Guarulhos",
       "uf": "SP",
@@ -610,6 +974,7 @@
     },
     {
       "id": "hiper-guarulhos-vila-rio-de-janeiro",
+      "rede": "carrefour",
       "nome": "Hiper Guarulhos - Vila Rio De Janeiro",
       "cidade": "Guarulhos",
       "uf": "SP",
@@ -617,7 +982,17 @@
       "carregar": false
     },
     {
+      "id": "sams-guarulhos",
+      "rede": "sams",
+      "nome": "Sam's Guarulhos",
+      "cidade": "Guarulhos",
+      "uf": "SP",
+      "endereco": "Rua Padre Celestino, 400, Centro",
+      "carregar": false
+    },
+    {
       "id": "bairro-indaiatuba",
+      "rede": "carrefour",
       "nome": "Bairro Indaiatuba",
       "cidade": "Indaiatuba",
       "uf": "SP",
@@ -625,7 +1000,17 @@
       "carregar": false
     },
     {
+      "id": "sams-indaiatuba",
+      "rede": "sams",
+      "nome": "Sam's Indaiatuba",
+      "cidade": "Indaiatuba",
+      "uf": "SP",
+      "endereco": "Rua Ely Lopes de Souza, 705, Jardim Nova Indaia",
+      "carregar": false
+    },
+    {
       "id": "bairro-itu",
+      "rede": "carrefour",
       "nome": "Bairro Itu",
       "cidade": "Itu",
       "uf": "SP",
@@ -634,6 +1019,7 @@
     },
     {
       "id": "hiper-jundiai",
+      "rede": "carrefour",
       "nome": "Hiper Jundiaí",
       "cidade": "Jundiaí",
       "uf": "SP",
@@ -642,6 +1028,7 @@
     },
     {
       "id": "hiper-osasco-centro",
+      "rede": "carrefour",
       "nome": "Hiper Osasco - Centro",
       "cidade": "Osasco",
       "uf": "SP",
@@ -650,6 +1037,7 @@
     },
     {
       "id": "hiper-osasco-vila-yara",
+      "rede": "carrefour",
       "nome": "Hiper Osasco - Vila Yara",
       "cidade": "Osasco",
       "uf": "SP",
@@ -657,7 +1045,17 @@
       "carregar": false
     },
     {
+      "id": "sams-osasco",
+      "rede": "sams",
+      "nome": "Sam's Osasco",
+      "cidade": "Osasco",
+      "uf": "SP",
+      "endereco": "Avenida Dos Autonomistas, 1828, Industrial Autonomistas",
+      "carregar": false
+    },
+    {
       "id": "hiper-nova-piracicaba",
+      "rede": "carrefour",
       "nome": "Hiper Nova Piracicaba",
       "cidade": "Piracicaba",
       "uf": "SP",
@@ -666,6 +1064,7 @@
     },
     {
       "id": "bairro-praia-grande",
+      "rede": "carrefour",
       "nome": "Bairro Praia Grande",
       "cidade": "Praia Grande",
       "uf": "SP",
@@ -674,6 +1073,7 @@
     },
     {
       "id": "hiper-prudente",
+      "rede": "carrefour",
       "nome": "Hiper Prudente",
       "cidade": "Presidente Prudente",
       "uf": "SP",
@@ -681,7 +1081,17 @@
       "carregar": false
     },
     {
+      "id": "sams-presidente-prudente",
+      "rede": "sams",
+      "nome": "Sam's Presidente Prudente",
+      "cidade": "Presidente Prudente",
+      "uf": "SP",
+      "endereco": "Avenida Salim Farah Maluf, 17, Uep3-S.2",
+      "carregar": false
+    },
+    {
       "id": "bairro-ribeirao-preto",
+      "rede": "carrefour",
       "nome": "Bairro Ribeirão Preto",
       "cidade": "Ribeirão Preto",
       "uf": "SP",
@@ -690,6 +1100,7 @@
     },
     {
       "id": "hiper-ribeirao-preto-via-norte",
+      "rede": "carrefour",
       "nome": "Hiper Ribeirão Preto Via Norte",
       "cidade": "Ribeirão Preto",
       "uf": "SP",
@@ -698,6 +1109,7 @@
     },
     {
       "id": "hiper-ribeirao-shopping",
+      "rede": "carrefour",
       "nome": "Hiper Ribeirão Shopping",
       "cidade": "Ribeirão Preto",
       "uf": "SP",
@@ -705,7 +1117,17 @@
       "carregar": false
     },
     {
+      "id": "sams-ribeirao-preto",
+      "rede": "sams",
+      "nome": "Sam's Ribeirão Preto",
+      "cidade": "Ribeirão Preto",
+      "uf": "SP",
+      "endereco": "Avenida Presidente Kennedy, 1500, Ribeirânia",
+      "carregar": false
+    },
+    {
       "id": "bairro-salto",
+      "rede": "carrefour",
       "nome": "Bairro Salto",
       "cidade": "Salto",
       "uf": "SP",
@@ -714,6 +1136,7 @@
     },
     {
       "id": "bairro-alphaville",
+      "rede": "carrefour",
       "nome": "Bairro Alphaville",
       "cidade": "Santana de Parnaíba",
       "uf": "SP",
@@ -722,6 +1145,7 @@
     },
     {
       "id": "hiper-santo-andre",
+      "rede": "carrefour",
       "nome": "Hiper Santo André",
       "cidade": "Santo André",
       "uf": "SP",
@@ -730,6 +1154,7 @@
     },
     {
       "id": "hiper-santo-andre-oratorio",
+      "rede": "carrefour",
       "nome": "Hiper Santo André Oratório",
       "cidade": "Santo André",
       "uf": "SP",
@@ -738,6 +1163,7 @@
     },
     {
       "id": "hiper-santo-andre-shopping",
+      "rede": "carrefour",
       "nome": "Hiper Santo Andre Shopping",
       "cidade": "Santo André",
       "uf": "SP",
@@ -745,7 +1171,17 @@
       "carregar": false
     },
     {
+      "id": "sams-santo-andre",
+      "rede": "sams",
+      "nome": "Sam's Santo André",
+      "cidade": "Santo André",
+      "uf": "SP",
+      "endereco": "Avenida Antônio Cardoso, 536, Parque Central",
+      "carregar": false
+    },
+    {
       "id": "hiper-praiamar-shopping",
+      "rede": "carrefour",
       "nome": "Hiper Praiamar Shopping",
       "cidade": "Santos",
       "uf": "SP",
@@ -754,6 +1190,7 @@
     },
     {
       "id": "hiper-santos",
+      "rede": "carrefour",
       "nome": "Hiper Santos",
       "cidade": "Santos",
       "uf": "SP",
@@ -762,6 +1199,7 @@
     },
     {
       "id": "bairro-sao-bernardo",
+      "rede": "carrefour",
       "nome": "Bairro São Bernardo",
       "cidade": "São Bernardo do Campo",
       "uf": "SP",
@@ -770,6 +1208,7 @@
     },
     {
       "id": "hiper-demarchi",
+      "rede": "carrefour",
       "nome": "Hiper Demarchi",
       "cidade": "São Bernardo do Campo",
       "uf": "SP",
@@ -778,6 +1217,7 @@
     },
     {
       "id": "hiper-sao-bernardo-do-campo-pauliceia",
+      "rede": "carrefour",
       "nome": "Hiper São Bernardo do Campo Pauliceia",
       "cidade": "São Bernardo do Campo",
       "uf": "SP",
@@ -786,6 +1226,7 @@
     },
     {
       "id": "hiper-senador-vergueiro",
+      "rede": "carrefour",
       "nome": "Hiper Senador Vergueiro",
       "cidade": "São Bernardo do Campo",
       "uf": "SP",
@@ -793,7 +1234,17 @@
       "carregar": false
     },
     {
+      "id": "sams-sao-bernardo",
+      "rede": "sams",
+      "nome": "Sam's São Bernardo",
+      "cidade": "São Bernardo do Campo",
+      "uf": "SP",
+      "endereco": "Avenida Senador Vergueiro, 2270, Rudge Ramos",
+      "carregar": false
+    },
+    {
       "id": "hiper-sao-caetano-do-sul",
+      "rede": "carrefour",
       "nome": "Hiper São Caetano do Sul",
       "cidade": "São Caetano do Sul",
       "uf": "SP",
@@ -801,7 +1252,17 @@
       "carregar": false
     },
     {
+      "id": "sams-sao-caetano",
+      "rede": "sams",
+      "nome": "Sam's São Caetano",
+      "cidade": "São Caetano do Sul",
+      "uf": "SP",
+      "endereco": "Avenida Conde Francisco Matarazzo, 838, Fundação",
+      "carregar": false
+    },
+    {
       "id": "bairro-sao-carlos-santa-felicia",
+      "rede": "carrefour",
       "nome": "Bairro São Carlos - Santa Felícia",
       "cidade": "São Carlos",
       "uf": "SP",
@@ -810,6 +1271,7 @@
     },
     {
       "id": "bairro-sao-carlos-vila-costa-do-sol",
+      "rede": "carrefour",
       "nome": "Bairro São Carlos - Vila Costa Do Sol",
       "cidade": "São Carlos",
       "uf": "SP",
@@ -818,6 +1280,7 @@
     },
     {
       "id": "hiper-sao-jose-do-rio-preto",
+      "rede": "carrefour",
       "nome": "Hiper São José do Rio Preto",
       "cidade": "São José do Rio Preto",
       "uf": "SP",
@@ -826,6 +1289,7 @@
     },
     {
       "id": "hiper-sao-jose-do-rio-preto-shopping",
+      "rede": "carrefour",
       "nome": "Hiper São Jose do Rio Preto Shopping",
       "cidade": "São José do Rio Preto",
       "uf": "SP",
@@ -834,6 +1298,7 @@
     },
     {
       "id": "hiper-sao-jose-dos-campos",
+      "rede": "carrefour",
       "nome": "Hiper São José dos Campos",
       "cidade": "São José dos Campos",
       "uf": "SP",
@@ -841,7 +1306,17 @@
       "carregar": false
     },
     {
+      "id": "sams-sao-jose-dos-campos",
+      "rede": "sams",
+      "nome": "Sam's São José dos Campos",
+      "cidade": "São José dos Campos",
+      "uf": "SP",
+      "endereco": "Avenida Cassiano Ricardo, 1993, Jardim Alvorada",
+      "carregar": false
+    },
+    {
       "id": "bairro-interlagos",
+      "rede": "carrefour",
       "nome": "Bairro Interlagos",
       "cidade": "São Paulo",
       "uf": "SP",
@@ -850,6 +1325,7 @@
     },
     {
       "id": "bairro-morumbi",
+      "rede": "carrefour",
       "nome": "Bairro Morumbi",
       "cidade": "São Paulo",
       "uf": "SP",
@@ -858,6 +1334,7 @@
     },
     {
       "id": "carrefour-market-aclimacao",
+      "rede": "carrefour",
       "nome": "Carrefour Market Aclimação",
       "cidade": "São Paulo",
       "uf": "SP",
@@ -866,6 +1343,7 @@
     },
     {
       "id": "express-horto-do-ype",
+      "rede": "carrefour",
       "nome": "Express Horto do Ypê",
       "cidade": "São Paulo",
       "uf": "SP",
@@ -874,6 +1352,7 @@
     },
     {
       "id": "hiper-analia-franco",
+      "rede": "carrefour",
       "nome": "Hiper Anália Franco",
       "cidade": "São Paulo",
       "uf": "SP",
@@ -882,6 +1361,7 @@
     },
     {
       "id": "hiper-anchieta",
+      "rede": "carrefour",
       "nome": "Hiper Anchieta",
       "cidade": "São Paulo",
       "uf": "SP",
@@ -890,6 +1370,7 @@
     },
     {
       "id": "hiper-aricanduva",
+      "rede": "carrefour",
       "nome": "Hiper Aricanduva",
       "cidade": "São Paulo",
       "uf": "SP",
@@ -898,6 +1379,7 @@
     },
     {
       "id": "hiper-brooklin",
+      "rede": "carrefour",
       "nome": "Hiper Brooklin",
       "cidade": "São Paulo",
       "uf": "SP",
@@ -906,6 +1388,7 @@
     },
     {
       "id": "hiper-butanta",
+      "rede": "carrefour",
       "nome": "Hiper Butantã",
       "cidade": "São Paulo",
       "uf": "SP",
@@ -914,6 +1397,7 @@
     },
     {
       "id": "hiper-cambuci",
+      "rede": "carrefour",
       "nome": "Hiper Cambuci",
       "cidade": "São Paulo",
       "uf": "SP",
@@ -922,6 +1406,7 @@
     },
     {
       "id": "hiper-casa-verde",
+      "rede": "carrefour",
       "nome": "Hiper Casa Verde",
       "cidade": "São Paulo",
       "uf": "SP",
@@ -930,6 +1415,7 @@
     },
     {
       "id": "hiper-giovani-gronchi",
+      "rede": "carrefour",
       "nome": "Hiper Giovani Gronchi",
       "cidade": "São Paulo",
       "uf": "SP",
@@ -938,6 +1424,7 @@
     },
     {
       "id": "hiper-imigrantes",
+      "rede": "carrefour",
       "nome": "Hiper Imigrantes",
       "cidade": "São Paulo",
       "uf": "SP",
@@ -946,6 +1433,7 @@
     },
     {
       "id": "hiper-limao",
+      "rede": "carrefour",
       "nome": "Hiper Limão",
       "cidade": "São Paulo",
       "uf": "SP",
@@ -954,6 +1442,7 @@
     },
     {
       "id": "hiper-pamplona",
+      "rede": "carrefour",
       "nome": "Hiper Pamplona",
       "cidade": "São Paulo",
       "uf": "SP",
@@ -962,6 +1451,7 @@
     },
     {
       "id": "hiper-pessego",
+      "rede": "carrefour",
       "nome": "Hiper Pêssego",
       "cidade": "São Paulo",
       "uf": "SP",
@@ -970,6 +1460,7 @@
     },
     {
       "id": "hiper-pinheiros",
+      "rede": "carrefour",
       "nome": "Hiper Pinheiros",
       "cidade": "São Paulo",
       "uf": "SP",
@@ -978,6 +1469,7 @@
     },
     {
       "id": "hiper-raposo-tavares",
+      "rede": "carrefour",
       "nome": "Hiper Raposo Tavares",
       "cidade": "São Paulo",
       "uf": "SP",
@@ -986,6 +1478,7 @@
     },
     {
       "id": "hiper-shopping-eldorado",
+      "rede": "carrefour",
       "nome": "Hiper Shopping Eldorado",
       "cidade": "São Paulo",
       "uf": "SP",
@@ -994,6 +1487,7 @@
     },
     {
       "id": "hiper-shopping-interlagos",
+      "rede": "carrefour",
       "nome": "Hiper Shopping Interlagos",
       "cidade": "São Paulo",
       "uf": "SP",
@@ -1002,6 +1496,7 @@
     },
     {
       "id": "hiper-taboao-da-serra",
+      "rede": "carrefour",
       "nome": "Hiper Taboão da Serra",
       "cidade": "São Paulo",
       "uf": "SP",
@@ -1010,6 +1505,7 @@
     },
     {
       "id": "hiper-tiete",
+      "rede": "carrefour",
       "nome": "Hiper Tietê",
       "cidade": "São Paulo",
       "uf": "SP",
@@ -1018,6 +1514,7 @@
     },
     {
       "id": "hiper-washington-luis",
+      "rede": "carrefour",
       "nome": "Hiper Washington Luis",
       "cidade": "São Paulo",
       "uf": "SP",
@@ -1025,7 +1522,62 @@
       "carregar": false
     },
     {
+      "id": "sams-bom-retiro",
+      "rede": "sams",
+      "nome": "Sam's Bom Retiro",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "endereco": "Avenida Rudge, 500, Bom Retiro",
+      "carregar": false
+    },
+    {
+      "id": "sams-jabaquara",
+      "rede": "sams",
+      "nome": "Sam's Jabaquara",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "endereco": "Avenida Engenheiro George Corbisier, 273, Jabaquara",
+      "carregar": false
+    },
+    {
+      "id": "sams-morumbi",
+      "rede": "sams",
+      "nome": "Sam's Morumbi",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "endereco": "Avenida Professor Francisco Morato, 2585, Vila Progredior",
+      "carregar": false
+    },
+    {
+      "id": "sams-radial-leste",
+      "rede": "sams",
+      "nome": "Sam's Radial Leste",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "endereco": "Rua Padre Adelino, 685, Belém",
+      "carregar": false
+    },
+    {
+      "id": "sams-santo-amaro",
+      "rede": "sams",
+      "nome": "Sam's Santo Amaro",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "endereco": "Rua Benedito Fernandes, 270, Santo Amaro",
+      "carregar": false
+    },
+    {
+      "id": "sams-vila-leopoldina",
+      "rede": "sams",
+      "nome": "Sam's Vila Leopoldina",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "endereco": "Avenida Doutor Gastão Vidigal, 2345, Vila Leopoldina",
+      "carregar": false
+    },
+    {
       "id": "hiper-sao-vicente",
+      "rede": "carrefour",
       "nome": "Hiper São Vicente",
       "cidade": "São Vicente",
       "uf": "SP",
@@ -1034,6 +1586,7 @@
     },
     {
       "id": "hiper-esplanada",
+      "rede": "carrefour",
       "nome": "Hiper Esplanada",
       "cidade": "Sorocaba",
       "uf": "SP",
@@ -1042,6 +1595,7 @@
     },
     {
       "id": "hiper-sorocaba-norte",
+      "rede": "carrefour",
       "nome": "Hiper Sorocaba Norte",
       "cidade": "Sorocaba",
       "uf": "SP",
@@ -1049,7 +1603,17 @@
       "carregar": false
     },
     {
+      "id": "sams-sorocaba",
+      "rede": "sams",
+      "nome": "Sam's Sorocaba",
+      "cidade": "Sorocaba",
+      "uf": "SP",
+      "endereco": "Avenida Antônio Carlos Comitre, 80, Parque Campolim",
+      "carregar": false
+    },
+    {
       "id": "drogaria-suzano",
+      "rede": "carrefour",
       "nome": "Drogaria Suzano",
       "cidade": "Suzano",
       "uf": "SP",
@@ -1058,6 +1622,7 @@
     },
     {
       "id": "bairro-taubate",
+      "rede": "carrefour",
       "nome": "Bairro Taubaté",
       "cidade": "Taubaté",
       "uf": "SP",
@@ -1066,6 +1631,7 @@
     },
     {
       "id": "hiper-taubate-charles",
+      "rede": "carrefour",
       "nome": "Hiper Taubaté Charles",
       "cidade": "Taubaté",
       "uf": "SP",
@@ -1074,6 +1640,7 @@
     },
     {
       "id": "bairro-vinhedo",
+      "rede": "carrefour",
       "nome": "Bairro Vinhedo",
       "cidade": "Vinhedo",
       "uf": "SP",
