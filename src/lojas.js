@@ -1,12 +1,13 @@
-// Lojas das duas redes: as de retirada do Carrefour (uma consulta, na hora)
-// e os clubes do Sam's Club (uma busca por região, ~40 s; guardada 7 dias em
+// Lojas das três redes: as de retirada do Carrefour e as do Atacadão (uma
+// consulta cada, na hora) e os clubes do Sam's Club (uma busca por região, ~40 s; guardada 7 dias em
 // dados/lojas-sams.json). Se o Sam's falhar, usa a última lista guardada; sem
-// nenhuma, segue só com o Carrefour.
+// nenhuma, segue sem o Sam's. Se o Atacadão falhar, segue sem ele.
 import { existsSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Carrefour } from './carrefour.js';
+import { Atacadao } from './atacadao.js';
 
 const DADOS = join(dirname(fileURLToPath(import.meta.url)), '..', 'dados');
 const CACHE_SAMS = join(DADOS, 'lojas-sams.json');
@@ -27,8 +28,17 @@ export async function clubesSams({ pausaMs = 500, log = console.log, forcar = fa
   }
 }
 
-/** Todas as lojas: Carrefour, depois Sam's Club. Cada uma tem `id`, `nome`, `rede`. */
+async function lojasAtacadao({ pausaMs, log }) {
+  try {
+    return await new Atacadao({ pausaMs, log }).lojasDeRetirada();
+  } catch (erro) {
+    log(`  ! Não deu para buscar as lojas do Atacadão (${erro.message})`);
+    return []; // as já marcadas continuam em config.json
+  }
+}
+
+/** Todas as lojas: Carrefour, Sam's Club e Atacadão. Cada uma tem `id`, `nome`, `rede`. */
 export async function todasAsLojas({ pausaMs = 500, log = console.log } = {}) {
   const carrefour = (await new Carrefour({ pausaMs }).lojasDeRetirada()).map((l) => ({ ...l, rede: 'carrefour' }));
-  return [...carrefour, ...(await clubesSams({ pausaMs, log }))];
+  return [...carrefour, ...(await clubesSams({ pausaMs, log })), ...(await lojasAtacadao({ pausaMs, log }))];
 }

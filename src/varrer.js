@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-// Varre o catálogo inteiro do Mercado Carrefour e do Sam's Club em uma ou mais
-// lojas (ou CEPs) e gera dados/produtos.json e dados/ofertas.html (a tela, já
+// Varre o catálogo inteiro do Mercado Carrefour, do Sam's Club e do Atacadão em
+// uma ou mais lojas (ou CEPs) e gera dados/produtos.json e dados/ofertas.html (a tela, já
 // com os dados).
 //
 //   npm start                                       → escolher as lojas pela tela (o mais fácil)
 //   npm run varrer                                  → as lojas de config.json (a última escolha)
-//   npm run varrer -- --lojas "Hiper Partenon,Hiper Cristal,Sam's Porto Alegre"
+//   npm run varrer -- --lojas "Hiper Partenon,Sam's Porto Alegre,Atacadão Sertório"
 //   npm run varrer -- --cep 01310100,90670001       → CEPs de entrega
 //   npm run varrer -- --listar-lojas "campinas"     → lojas de retirada (nome, cidade, UF ou bairro)
 //   npm run varrer -- --continuar                   → retoma uma varredura interrompida
@@ -17,17 +17,19 @@
 // Cada loja é lida numa sessão própria, escolhida como no "retire na loja"
 // do site; cada uma tem seus preços. No fim, uma passada SEM CEP: alguns
 // produtos custam bem menos numa loja sem que o site marque desconto
-// (ex.: R$ 1,95 no Hiper Partenon, R$ 4,99 sem CEP). Uma passada por rede.
+// (ex.: R$ 1,95 no Hiper Partenon, R$ 4,99 sem CEP). Uma passada por rede, menos
+// no Atacadão, que sem loja não mostra o catálogo.
 //
-// Com Carrefour e Sam's no mesmo arquivo, busca no fim o código de barras
+// Com mais de uma rede no mesmo arquivo, busca no fim o código de barras
 // dos produtos (guardado em dados/eans.json): é por ele que a tela acha o
-// mesmo produto nas duas redes.
+// mesmo produto em outra rede.
 
 import { mkdir, readFile, unlink, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { Carrefour, REDES, VerificacaoHumana, formatarCep, idDoProduto } from './carrefour.js';
+import { REDES, VerificacaoHumana, formatarCep, idDoProduto } from './carrefour.js';
+import { clienteDaRede } from './atacadao.js';
 import { calcularOfertas, juntarEans, mesmaEmbalagem, normalizar, precoDoProduto } from './normalizar.js';
 import { todasAsLojas } from './lojas.js';
 import { converterAntigo, juntar } from './formato.js';
@@ -122,7 +124,7 @@ async function completarEans(saida, { pausaMs, clientes }) {
     const faltam = saida.produtos.filter((p) => (p.rede ?? 'carrefour') === rede && !cache[p.id]);
     if (!faltam.length) continue;
     console.log(`\n=== Códigos de barras: ${REDES[rede].nome}, ${faltam.length} produtos (só da primeira vez) ===`);
-    const cf = new Carrefour({ rede, pausaMs });
+    const cf = clienteDaRede({ rede, pausaMs });
     clientes.push(cf);
     const nativo = (id) => (rede === 'carrefour' ? id : id.slice(rede.length + 1));
     for (let i = 0; i < faltam.length; i += 500) {
@@ -136,16 +138,26 @@ async function completarEans(saida, { pausaMs, clientes }) {
   for (const p of saida.produtos) if (cache[p.id]) p.eans = juntarEans(p.eans ?? [], cache[p.id]);
 }
 
-/** Quantos produtos do Carrefour também estão em outra rede (mesmo código e embalagem), como a tela junta. */
+/** Quantos produtos estão em mais de uma rede (mesmo código e embalagem), mais ou menos como a tela junta. */
 function emMaisDeUmaRede(produtos) {
-  const outrasPorEan = new Map();
-  for (const p of produtos) {
-    if ((p.rede ?? 'carrefour') === 'carrefour') continue;
-    for (const e of p.eans ?? []) (outrasPorEan.get(e) ?? outrasPorEan.set(e, []).get(e)).push(p);
-  }
   const preco = (x) => Math.min(...Object.values(x.lojas).map((l) => l.preco || Infinity));
-  return produtos.filter((p) => (p.rede ?? 'carrefour') === 'carrefour' &&
-    (p.eans ?? []).some((e) => (outrasPorEan.get(e) ?? []).some((o) => mesmaEmbalagem(p.nome, preco(p), o.nome, preco(o))))).length;
+  const porEan = new Map();
+  const achados = [];
+  const redeDoProduto = (p) => p.rede ?? 'carrefour';
+  const ordem = [...produtos].sort((a, b) => (redeDoProduto(a) === 'carrefour' ? 0 : 1) - (redeDoProduto(b) === 'carrefour' ? 0 : 1));
+  for (const p of ordem) {
+    const rede = redeDoProduto(p);
+    const igual = (p.eans ?? []).map((e) => porEan.get(e))
+      .find((o) => o && !o.redes.has(rede) && mesmaEmbalagem(o.p.nome, preco(o.p), p.nome, preco(p)));
+    if (igual) {
+      igual.redes.add(rede);
+      continue;
+    }
+    const grupo = { p, redes: new Set([rede]) };
+    achados.push(grupo);
+    for (const e of p.eans ?? []) if (!porEan.has(e)) porEan.set(e, grupo);
+  }
+  return achados.filter((g) => g.redes.size > 1).length;
 }
 
 /**
@@ -256,7 +268,7 @@ async function main() {
   async function arvore(rede) {
     if (arvores[rede]) return arvores[rede];
     console.log(`Lendo a árvore de categorias (${REDES[rede].nome})...`);
-    const cf = new Carrefour({ rede, pausaMs: args.pausaMs });
+    const cf = clienteDaRede({ rede, pausaMs: args.pausaMs });
     clientes.push(cf);
     let caminhos = await cf.categorias();
     if (args.soDepartamento) caminhos = caminhos.filter((c) => c.startsWith(`/categoria/${args.soDepartamento}`));
@@ -293,7 +305,7 @@ async function main() {
       console.log(`\n=== ${local.nome} ===`);
       const rede = REDES[local.rede];
       const { departamentos, filhos } = await arvore(rede.id);
-      const cf = new Carrefour({ rede: rede.id, pausaMs: args.pausaMs });
+      const cf = clienteDaRede({ rede: rede.id, pausaMs: args.pausaMs });
       clientes.push(cf);
       const r = local.tipo === 'loja' ? await cf.definirLoja(local.loja) : await cf.definirCep(local.cep);
       Object.assign(local, { regiao: r.regiao, endereco: r.endereco || local.endereco || '' });
@@ -329,7 +341,7 @@ async function main() {
     for (const rede of args.comparar ? Object.keys(estado.semCepPorRede) : []) {
       const semCepRede = estado.semCepPorRede[rede];
       const locaisRede = estado.locais.filter((l) => l.rede === rede);
-      if (!locaisRede.length) continue;
+      if (!locaisRede.length || REDES[rede].semPrecoSemCep) continue;
       const { departamentos, filhos } = await arvore(rede);
       const todos = locaisRede.flatMap((l) => Object.values(estado.porLocal[l.id].produtos));
       const existe = new Set(todos.map((p) => p.id));
@@ -337,7 +349,7 @@ async function main() {
       const usados = new Set(todos.map((p) => (p.origem ?? '').split('/').slice(0, 3).join('/')));
       const deptosSemCep = departamentos.filter((d) => usados.has(d));
       console.log(`\n=== ${REDES[rede].nome} sem CEP (comparação, ${deptosSemCep.length} departamentos) ===`);
-      const semCep = new Carrefour({ rede, pausaMs: args.pausaMs });
+      const semCep = clienteDaRede({ rede, pausaMs: args.pausaMs });
       clientes.push(semCep);
       await semCep.requisitar('/'); // sessão nova, sem região
       const guardarSemCep = (lista) => {
@@ -379,7 +391,7 @@ async function main() {
     await completarEans(saida, { pausaMs: args.pausaMs, clientes });
   } catch (erro) {
     // Sem os códigos, cada rede aparece separada; a próxima varredura completa.
-    console.error(`\n! Não deu para buscar os códigos de barras (${erro.message}).\n  Os produtos das duas redes ficam separados na tela; a próxima varredura continua de onde parou.`);
+    console.error(`\n! Não deu para buscar os códigos de barras (${erro.message}).\n  Os produtos de cada rede ficam separados na tela; a próxima varredura continua de onde parou.`);
   }
   await writeFile(ARQUIVO, JSON.stringify(saida));
   await writeFile(join(DADOS, 'ofertas.html'), await gerarPagina(saida));
@@ -403,7 +415,7 @@ async function main() {
     console.log(`  ${unico} produtos têm uma loja mais barata que todas as outras`);
   }
   if (new Set(saida.locais.map((l) => l.rede ?? 'carrefour')).size > 1) {
-    console.log(`  ${emMaisDeUmaRede(saida.produtos)} produtos do Carrefour também estão no Sam's Club (mesmo código de barras)`);
+    console.log(`  ${emMaisDeUmaRede(saida.produtos)} produtos estão em mais de uma rede (mesmo código de barras)`);
   }
   console.log(`  Abra: ${join(DADOS, 'ofertas.html')}  (ou: npm run abrir)`);
 }

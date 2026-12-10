@@ -1,10 +1,10 @@
-# Ofertas Carrefour e Sam's Club
+# Ofertas Carrefour, Sam's Club e Atacadão
 
-Lê o catálogo inteiro do [mercado.carrefour.com.br](https://mercado.carrefour.com.br/) e do
-[samsclub.com.br](https://www.samsclub.com.br/) nas lojas que você escolher, em qualquer lugar do
-Brasil, e abre uma tela para filtrar, ordenar e comparar os preços, coisa que os sites não fazem
-direito. Com as duas redes carregadas, o mesmo produto aparece com o preço do Carrefour e do Sam's
-lado a lado.
+Lê o catálogo inteiro do [mercado.carrefour.com.br](https://mercado.carrefour.com.br/), do
+[samsclub.com.br](https://www.samsclub.com.br/) e do [atacadao.com.br](https://www.atacadao.com.br/)
+nas lojas que você escolher, em qualquer lugar do Brasil, e abre uma tela para filtrar, ordenar e
+comparar os preços, coisa que os sites não fazem direito. Com mais de uma rede carregada, o mesmo
+produto aparece com o preço de cada uma lado a lado.
 
 O site cobra preços diferentes em cada loja e não mostra a diferença como desconto. Um mesmo
 drink em lata custava R$ 1,95 numa loja de Porto Alegre e R$ 6,99 em outras três da mesma
@@ -26,15 +26,15 @@ npm start
 
 O `npm start` abre a tela no navegador, em http://localhost:3210. Na primeira vez ela está vazia:
 
-1. Clique em **Lojas…**. Aparecem as lojas de retirada do Carrefour (135 em 14 estados) e os
-   clubes do Sam's Club (48 em 14 estados). Filtre pela rede, pelo seu estado ou busque pela cidade
-   ou bairro.
+1. Clique em **Lojas…**. Aparecem as lojas de retirada do Carrefour (135 em 14 estados), os
+   clubes do Sam's Club (48 em 14 estados) e as lojas do Atacadão (260 no Brasil todo). Filtre pela
+   rede, pelo seu estado ou busque pela cidade ou bairro.
 2. Marque as lojas que quer comparar. Se não houver loja de retirada perto de você, adicione o
    **CEP de entrega** da sua casa: aí vale o preço de entrega desse CEP.
-3. Clique em **Carregar**. Cada loja do Carrefour leva uns 7 minutos e cada clube do Sam's uns 2,
-   mais alguns minutos por rede no fim para comparar com o preço sem CEP. Na primeira vez que as
-   duas redes ficam juntas, a varredura busca também o código de barras dos produtos (uns 7
-   minutos, só uma vez). O andamento aparece na janela; dá para fechar a janela e seguir usando a
+3. Clique em **Carregar**. Cada loja do Carrefour leva uns 7 minutos, cada Atacadão uns 4 e cada
+   clube do Sam's uns 2, mais alguns minutos no fim para comparar com o preço sem CEP (Carrefour e
+   Sam's). Na primeira vez que duas redes ficam juntas, a varredura busca também o código de barras
+   dos produtos (uns 10 minutos, só uma vez). O andamento aparece na janela; dá para fechar a janela e seguir usando a
    tela, parar e continuar depois.
 
 Para mudar depois, abra **Lojas…** de novo. Lojas novas são lidas; as já carregadas ficam como
@@ -45,7 +45,8 @@ Preços e promoções mudam o tempo todo: carregue de novo antes de ir às compr
 
 ### Pelo terminal
 
-O `config.json` lista **todas as lojas de retirada do Carrefour e todos os clubes do Sam's Club**.
+O `config.json` lista **todas as lojas de retirada do Carrefour, todos os clubes do Sam's Club e
+todas as lojas do Atacadão**.
 Para escolher sem a tela, troque `"carregar": false` por `true` nas lojas que quiser e ponha CEPs
 de entrega (do Carrefour) em `"ceps"`. A tela grava a escolha ali também.
 
@@ -85,7 +86,7 @@ npm run varrer                                    # lê as lojas marcadas e os C
 npm run abrir                                     # abre a tela direto do disco (sem o botão Lojas…)
 npm run varrer -- --listar-lojas "campinas"       # lojas de uma cidade, estado ou bairro
 npm run varrer -- --lojas "Hiper Osasco - Vila Yara,Hiper Barueri"
-npm run varrer -- --lojas "Hiper Cristal,Sam's Barra Shopping Sul"   # Carrefour e Sam's juntos
+npm run varrer -- --lojas "Hiper Cristal,Sam's Barra Shopping Sul,Atacadão Sertório"   # redes juntas
 npm run varrer -- --cep 01310100,90670001         # preço de entrega em CEPs
 npm run varrer -- --lojas "Hiper Canoas" --manter hiper-cristal   # lê uma e mantém outra já carregada
 npm run varrer -- --pausa 2500          # mais devagar (ms entre requisições; padrão 1200)
@@ -102,9 +103,9 @@ Quando o site tem duas lojas com o mesmo nome (há dois "Hiper Osasco"), o bairr
 ## O que a tela faz
 
 - **Lojas**: marque quais lojas entram (nenhuma = todas). Cada produto aparece uma vez, com o menor
-  preço entre as marcadas, e o card mostra o preço em cada loja, do Carrefour e do Sam's.
-  **Só produtos do Carrefour e do Sam's** deixa só os que estão nas duas redes, e o atalho
-  "Carrefour × Sam's" mostra primeiro os que estão bem mais baratos numa delas. O tipo de oferta **mais barato que
+  preço entre as marcadas, e o card mostra o preço em cada loja, de todas as redes.
+  **Só produtos em mais de uma rede** deixa só os que dá para comparar entre redes, e o atalho
+  "Comparar redes" mostra primeiro os que estão bem mais baratos numa delas. O tipo de oferta **mais barato que
   nas outras lojas** pega o produto cuja loja está abaixo da mais barata entre as outras (ex.: um chá
   a R$ 0,98 numa loja e R$ 4,39 nas outras três).
 - **Tipo de oferta**, combináveis com "qualquer um" (OU) ou "todos" (E):
@@ -134,7 +135,13 @@ Quando o site tem duas lojas com o mesmo nome (há dois "Hiper Osasco"), o bairr
   mesmo formulário de loja. O que muda é o endereço, as categorias e a lista de clubes: o site só
   mostra os clubes perto de um CEP, então a lista sai de uma busca por CEPs de várias regiões.
   Os preços do Sam's são os de sócio (só sócio compra lá).
-- Para achar o mesmo produto nas duas redes, a varredura busca o código de barras (EAN) de cada
+- O Atacadão usa outra plataforma (`src/atacadao.js`). A lista de lojas é a que o próprio site usa
+  (`bff-frontend-api.cloud.carrefour.com.br/api/v1/store-info`) e as listagens vêm da consulta
+  GraphQL da página (`/api/graphql`, `ProductsQuery`), com a loja junto. Entram só as lojas do tipo
+  "loja": os pontos "atacado" não mostram produtos. O preço "a partir de N unidades" vira o filtro
+  de mesmo nome. Sem loja escolhida o site mostra quase nada, então não há comparação com o preço
+  sem CEP, e não há preço por CEP de entrega.
+- Para achar o mesmo produto em outra rede, a varredura busca o código de barras (EAN) de cada
   produto na busca pública do catálogo da plataforma das lojas (VTEX,
   `*.vtexcommercestable.com.br/api/catalog_system/pub/products/search`), 50 por vez; o Sam's
   também põe o código no endereço do produto. Os códigos ficam em `dados/eans.json` e só os de
@@ -171,10 +178,11 @@ Quando o site tem duas lojas com o mesmo nome (há dois "Hiper Osasco"), o bairr
 | `src/servidor.js` | `npm start`: serve a tela e roda a varredura das lojas escolhidas nela |
 | `src/varrer.js` | o comando de varredura |
 | `src/carrefour.js` | cliente dos sites do Carrefour e do Sam's (loja, CEP, listagens, categorias, códigos de barras, pausas) |
-| `src/lojas.js` | lista de lojas das duas redes (a do Sam's guardada por 7 dias) |
+| `src/atacadao.js` | cliente do site do Atacadão (lojas, categorias, listagens), no mesmo formato |
+| `src/lojas.js` | lista de lojas das três redes (a do Sam's guardada por 7 dias) |
 | `src/normalizar.js` | produto do site → registro simples; lê os selos de promoção (o cálculo vai embutido na tela) |
 | `src/formato.js` | monta `produtos.json`: catálogo uma vez, preço por loja; converte o formato antigo |
-| `config.json` | todas as lojas das duas redes, com `"carregar"` marcando as escolhidas, e os CEPs |
+| `config.json` | todas as lojas das três redes, com `"carregar"` marcando as escolhidas, e os CEPs |
 | `src/config.js` | lê, grava e sincroniza o `config.json` com a lista do site |
 | `src/navegador.js` | abre a tela no navegador (Windows, WSL, Mac, Linux) |
 | `src/turbo-stream.js` | decodificador do formato de dados do site |
@@ -185,9 +193,10 @@ Quando o site tem duas lojas com o mesmo nome (há dois "Hiper Osasco"), o bairr
 
 ## Aviso
 
-Projeto independente, sem ligação com o Carrefour ou o Sam's Club. Lê só as páginas públicas que
+Projeto independente, sem ligação com o Carrefour, o Sam's Club ou o Atacadão. Lê só as páginas públicas que
 qualquer visitante vê, uma requisição por vez e com pausa; preços conferem com o site no momento
 da leitura, mas valem os do site (ou do caixa) na hora da compra.
 
-Os termos de uso do site do Carrefour proíbem programas que leiam o site de forma automatizada.
+Os termos de uso do site do Carrefour proíbem programas que leiam o site de forma automatizada, e
+os do Atacadão vedam o uso não autorizado do conteúdo.
 Use para consulta pessoal, devagar, por sua conta e risco.

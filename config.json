@@ -1,6 +1,33 @@
 {
   "lojas": [
     {
+      "id": "atacadao-141",
+      "rede": "atacadao",
+      "nome": "Atacadão Rio Branco",
+      "cidade": "Rio Branco",
+      "uf": "AC",
+      "endereco": "Rodovia BR 364 - KM 5, Distrito Industrial",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-148",
+      "rede": "atacadao",
+      "nome": "Atacadão Arapiraca",
+      "cidade": "Arapiraca",
+      "uf": "AL",
+      "endereco": "Rodovia AL 220, 359, Itapoã",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-98",
+      "rede": "atacadao",
+      "nome": "Atacadão Maceió Aeroporto",
+      "cidade": "Maceió",
+      "uf": "AL",
+      "endereco": "Avenida Dr. Durval de Góes Monteiro, 12650, Tabuleiro do Martins",
+      "carregar": false
+    },
+    {
       "id": "sams-farol",
       "rede": "sams",
       "nome": "Sam's Farol",
@@ -16,6 +43,42 @@
       "cidade": "Maceió",
       "uf": "AL",
       "endereco": "Avenida Comendador Gustavo Paiva, 2650b, Mangabeiras",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-118",
+      "rede": "atacadao",
+      "nome": "Atacadão Manaus Grande Circular",
+      "cidade": "Manaus Grande Circular",
+      "uf": "AM",
+      "endereco": "Endereço não informado no site, AM",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-281",
+      "rede": "atacadao",
+      "nome": "Atacadão Manaus Moderna",
+      "cidade": "Manaus Moderna",
+      "uf": "AM",
+      "endereco": "Endereço não informado no site, AM",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-149",
+      "rede": "atacadao",
+      "nome": "Atacadão Manaus Cidade Nova",
+      "cidade": "Manaus",
+      "uf": "AM",
+      "endereco": "Avenida Max Teixeira, 3856, Cidade Nova",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-286",
+      "rede": "atacadao",
+      "nome": "Atacadão Manaus Japiim",
+      "cidade": "Manaus",
+      "uf": "AM",
+      "endereco": "Av. General Rodrigo Otávio, 900, Japim",
       "carregar": false
     },
     {
@@ -55,12 +118,201 @@
       "carregar": false
     },
     {
+      "id": "atacadao-159",
+      "rede": "atacadao",
+      "nome": "Atacadão Macapá JK",
+      "cidade": "Macapá",
+      "uf": "AP",
+      "endereco": "Avenida Juscelino Kubitschek, S/N, Universidade",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-255",
+      "rede": "atacadao",
+      "nome": "Atacadão Macapá Zona Norte",
+      "cidade": "Macapá",
+      "uf": "AP",
+      "endereco": "Rodovia BR 156, 2438, Boné Azul",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-926",
+      "rede": "atacadao",
+      "nome": "Atacadão Barreiras",
+      "cidade": "Barreiras",
+      "uf": "BA",
+      "endereco": "Endereço não informado no site, BA",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-915",
+      "rede": "atacadao",
+      "nome": "Atacadão Camaçari",
+      "cidade": "Camaçari",
+      "uf": "BA",
+      "endereco": "Endereço não informado no site, BA",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-911",
+      "rede": "atacadao",
+      "nome": "Atacadão Eunapolis",
+      "cidade": "Eunapolis",
+      "uf": "BA",
+      "endereco": "Endereço não informado no site, BA",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-914",
+      "rede": "atacadao",
+      "nome": "Atacadão Feira Morada das Arvores",
+      "cidade": "Feira de Santana",
+      "uf": "BA",
+      "endereco": "Avenida Eduardo Fróes da Mota, 5500, Morada das Arvores",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-906",
+      "rede": "atacadao",
+      "nome": "Atacadão Ilhéus",
+      "cidade": "Ilhéus",
+      "uf": "BA",
+      "endereco": "Endereço não informado no site, BA",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-741",
+      "rede": "atacadao",
+      "nome": "Atacadão Itaparica",
+      "cidade": "Itaparica",
+      "uf": "BA",
+      "endereco": "BA-001, s/n, Jardim Gameleira",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-887",
+      "rede": "atacadao",
+      "nome": "Atacadão Juazeiro",
+      "cidade": "Juazeiro",
+      "uf": "BA",
+      "endereco": "Endereço não informado no site, BA",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-907",
+      "rede": "atacadao",
+      "nome": "Atacadão Lauro de Freitas",
+      "cidade": "Lauro de Freitas",
+      "uf": "BA",
+      "endereco": "Av. Santos Dumont, 5893, Portão",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-824",
+      "rede": "atacadao",
+      "nome": "Atacadão Lauro De Freitas Caji",
+      "cidade": "Lauro De Freitas",
+      "uf": "BA",
+      "endereco": "Av. Santos Dumont, 3423, Jardim Portao",
+      "carregar": false
+    },
+    {
       "id": "sams-lauro-de-freitas",
       "rede": "sams",
       "nome": "Sam's Lauro de Freitas",
       "cidade": "Lauro de Freitas",
       "uf": "BA",
       "endereco": "Avenida Santos Dumont, 7650, Portão",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-917",
+      "rede": "atacadao",
+      "nome": "Atacadão Cajazeiras",
+      "cidade": "Salvador",
+      "uf": "BA",
+      "endereco": "Estrada do Coqueiro Grande, 614, Petrópolis",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-916",
+      "rede": "atacadao",
+      "nome": "Atacadão Salvador ACM",
+      "cidade": "Salvador",
+      "uf": "BA",
+      "endereco": "Av. Antônio Carlos Magalhães, S/N, Parque Bela Vista",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-919",
+      "rede": "atacadao",
+      "nome": "Atacadão Salvador Barros Reis",
+      "cidade": "Salvador",
+      "uf": "BA",
+      "endereco": "Avenida Barros Reis, 334, Cabula",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-918",
+      "rede": "atacadao",
+      "nome": "Atacadão Salvador Bonoco",
+      "cidade": "Salvador",
+      "uf": "BA",
+      "endereco": "Av. Mário Leal Ferreira, 500, Brotas",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-618",
+      "rede": "atacadao",
+      "nome": "Atacadão Salvador Garibaldi",
+      "cidade": "Salvador",
+      "uf": "BA",
+      "endereco": "Av. Reitor Miguel Calmon, 557, Canela",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-920",
+      "rede": "atacadao",
+      "nome": "Atacadão Salvador Iguatemi",
+      "cidade": "Salvador",
+      "uf": "BA",
+      "endereco": "Av. Tancredo Neves, 3413, Pituba",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-851",
+      "rede": "atacadao",
+      "nome": "Atacadão Salvador Mares",
+      "cidade": "Salvador",
+      "uf": "BA",
+      "endereco": "R. Comendador Bastos, s/n, Mares",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-921",
+      "rede": "atacadao",
+      "nome": "Atacadão Salvador Mata Escura",
+      "cidade": "Salvador",
+      "uf": "BA",
+      "endereco": "Av. Cardeal Avelar Brandão Villela, 279, Mata Escura",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-925",
+      "rede": "atacadao",
+      "nome": "Atacadão Salvador Pirajá",
+      "cidade": "Salvador",
+      "uf": "BA",
+      "endereco": "Rodovia BR 324. KM 7, 9069, Pirajá",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-923",
+      "rede": "atacadao",
+      "nome": "Atacadão Salvador Trobogy",
+      "cidade": "Salvador",
+      "uf": "BA",
+      "endereco": "Rua Artêmio Castro Valente, 1, Canabrava",
       "carregar": false
     },
     {
@@ -82,6 +334,114 @@
       "carregar": false
     },
     {
+      "id": "atacadao-902",
+      "rede": "atacadao",
+      "nome": "Atacadão Santo Antônio de Jesus",
+      "cidade": "Santo Antônio de Jesus",
+      "uf": "BA",
+      "endereco": "Endereço não informado no site, BA",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-894",
+      "rede": "atacadao",
+      "nome": "Atacadão Vitória da Conquista",
+      "cidade": "Vitória da Conquista",
+      "uf": "BA",
+      "endereco": "Rodovia BR 116, 5005, Ayrton Senna",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-144",
+      "rede": "atacadao",
+      "nome": "Atacadão Caucaia",
+      "cidade": "Caucaia",
+      "uf": "CE",
+      "endereco": "CE-085, Via Estruturante, Itambé",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-158",
+      "rede": "atacadao",
+      "nome": "Atacadão Fortaleza Eusébio",
+      "cidade": "Eusébio",
+      "uf": "CE",
+      "endereco": "Av. Barão de Aquiraz CE 040, S/N, Coaçu",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-80",
+      "rede": "atacadao",
+      "nome": "Atacadão Fortaleza Aeroporto",
+      "cidade": "Fortaleza",
+      "uf": "CE",
+      "endereco": "Avenida Senador Carlos Jereissati, 3001, Serrinha",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-305",
+      "rede": "atacadao",
+      "nome": "Atacadão Fortaleza Barra do Ceará",
+      "cidade": "Fortaleza",
+      "uf": "CE",
+      "endereco": "Av. Francisco Sá, 3175, Carlito Pamplona",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-304",
+      "rede": "atacadao",
+      "nome": "Atacadão Fortaleza BR 116",
+      "cidade": "Fortaleza",
+      "uf": "CE",
+      "endereco": "Av. Alberto Craveiro, 507, Aerolândia",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-619",
+      "rede": "atacadao",
+      "nome": "Atacadão Fortaleza Fátima",
+      "cidade": "Fortaleza",
+      "uf": "CE",
+      "endereco": "Av. Luciano Carneiro, 1131, Parreão",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-620",
+      "rede": "atacadao",
+      "nome": "Atacadão Fortaleza Maraponga",
+      "cidade": "Fortaleza",
+      "uf": "CE",
+      "endereco": "Av. Godofredo Maciel, 3190, Maraponga",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-189",
+      "rede": "atacadao",
+      "nome": "Atacadão Fortaleza Osorio",
+      "cidade": "Fortaleza",
+      "uf": "CE",
+      "endereco": "Avenida General Osório de Paiva, 6297, Canindezinho",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-840",
+      "rede": "atacadao",
+      "nome": "Atacadão Fortaleza Papicu",
+      "cidade": "Fortaleza",
+      "uf": "CE",
+      "endereco": "Av. Eng. Santana Junior, 999, Papicu",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-871",
+      "rede": "atacadao",
+      "nome": "Atacadão Fortaleza Vila Peri",
+      "cidade": "Fortaleza",
+      "uf": "CE",
+      "endereco": "Av. Gen. Osório de Paiva, 2250, Vila Peri",
+      "carregar": false
+    },
+    {
       "id": "sams-fortaleza",
       "rede": "sams",
       "nome": "Sam's Fortaleza",
@@ -97,6 +457,60 @@
       "cidade": "Fortaleza",
       "uf": "CE",
       "endereco": "Avenida Washington Soares, 3000, Engenheiro Luciano Cavalcante",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-82",
+      "rede": "atacadao",
+      "nome": "Atacadão Juazeiro do Norte",
+      "cidade": "Juazeiro do Norte",
+      "uf": "CE",
+      "endereco": "Avenida Padre Cícero, 4385, São Jose",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-828",
+      "rede": "atacadao",
+      "nome": "Atacadão Juazeiro do Norte Triângulo",
+      "cidade": "Juazeiro do Norte",
+      "uf": "CE",
+      "endereco": "Av. Padre Cícero, 3613, São José",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-173",
+      "rede": "atacadao",
+      "nome": "Atacadão Sobral",
+      "cidade": "Sobral",
+      "uf": "CE",
+      "endereco": "Avenida Senador Fernandes Távora, 605, Cidade Gerardo Cristino de Menezes",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-61",
+      "rede": "atacadao",
+      "nome": "Atacadão Brasília Asa Norte",
+      "cidade": "Brasília",
+      "uf": "DF",
+      "endereco": "Setor Terminal Norte - Conjunto H, SHCN, Asa Norte",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-295",
+      "rede": "atacadao",
+      "nome": "Atacadão Brasilia Sia",
+      "cidade": "Brasília",
+      "uf": "DF",
+      "endereco": "SIA Trecho 14, Lote 05, Guará",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-343",
+      "rede": "atacadao",
+      "nome": "Atacadão Taguatinga Pistao Sul",
+      "cidade": "Brasília",
+      "uf": "DF",
+      "endereco": "Rua QS 3 RUA 420 LOTE 2, s/n, AREAL (AGUAS CLARAS)",
       "carregar": false
     },
     {
@@ -181,12 +595,111 @@
       "carregar": false
     },
     {
+      "id": "atacadao-297",
+      "rede": "atacadao",
+      "nome": "Atacadão Gama",
+      "cidade": "Gama",
+      "uf": "DF",
+      "endereco": "Área Especial de Indústria 1, S/N, Setor Leste (Gama)",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-350",
+      "rede": "atacadao",
+      "nome": "Atacadão Sobradinho",
+      "cidade": "Sobradinho",
+      "uf": "DF",
+      "endereco": "Área Especial 2 Industrial - Lote 7, Sobradinho",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-14",
+      "rede": "atacadao",
+      "nome": "Atacadão Taguatinga",
+      "cidade": "Taguatinga",
+      "uf": "DF",
+      "endereco": "QNL 01 Setor L Norte, Área Especial 03, St. L Norte",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-670",
+      "rede": "atacadao",
+      "nome": "Atacadão Serra",
+      "cidade": "Serra",
+      "uf": "ES",
+      "endereco": "Rodovia BR 101 - Norte, S/N, Chico City",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-665",
+      "rede": "atacadao",
+      "nome": "Atacadão Vila Velha",
+      "cidade": "Vila Velha",
+      "uf": "ES",
+      "endereco": "Rodovia Darly Santos, 160, Rio Marinho",
+      "carregar": false
+    },
+    {
       "id": "hiper-vila-velha",
       "rede": "carrefour",
       "nome": "Hiper Vila Velha",
       "cidade": "Vila Velha",
       "uf": "ES",
       "endereco": "Avenida Luciano das Neves, Divino Espírito Santo",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-903",
+      "rede": "atacadao",
+      "nome": "Atacadão Anapolis",
+      "cidade": "Anápolis",
+      "uf": "GO",
+      "endereco": "Rodovia BR -060, KM 123, Setor Tropical",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-935",
+      "rede": "atacadao",
+      "nome": "Atacadão Aparecida de Goiania Vera Cruz",
+      "cidade": "Aparecida de Goiania Vera Cruz",
+      "uf": "GO",
+      "endereco": "Endereço não informado no site, GO",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-936",
+      "rede": "atacadao",
+      "nome": "Atacadão Goiania Romeiros",
+      "cidade": "Goiania Romeiros",
+      "uf": "GO",
+      "endereco": "Endereço não informado no site, GO",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-817",
+      "rede": "atacadao",
+      "nome": "Atacadão Goiânia Av Independência",
+      "cidade": "Goiânia",
+      "uf": "GO",
+      "endereco": "Av. Independência, 4950, Setor Central",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-701",
+      "rede": "atacadao",
+      "nome": "Atacadão Goiânia Flamboyant",
+      "cidade": "Goiânia",
+      "uf": "GO",
+      "endereco": "Av. Dep. Jamel Cecílio, 3901, Jardim Goiás",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-929",
+      "rede": "atacadao",
+      "nome": "Atacadão Goiania Goias Norte",
+      "cidade": "Goiânia",
+      "uf": "GO",
+      "endereco": "Avenida Goiás, 6505, Fazenda Crimeia",
       "carregar": false
     },
     {
@@ -223,6 +736,60 @@
       "cidade": "Goiânia",
       "uf": "GO",
       "endereco": "Avenida Deputado Jamel Cecílio, 3901, Jardim Goiás",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-904",
+      "rede": "atacadao",
+      "nome": "Atacadão Itumbiara",
+      "cidade": "Itumbiara",
+      "uf": "GO",
+      "endereco": "Rua Mauro Borges, 775, St. Burritys",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-922",
+      "rede": "atacadao",
+      "nome": "Atacadão Rio Verde",
+      "cidade": "Rio Verde",
+      "uf": "GO",
+      "endereco": "Rodovia BR60 - S/N, St. Industrial",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-748",
+      "rede": "atacadao",
+      "nome": "Atacadão Imperatriz",
+      "cidade": "Imperatriz",
+      "uf": "MA",
+      "endereco": "BR-010 S/N próximo ao Parque Freitas, Morada do Sol",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-611",
+      "rede": "atacadao",
+      "nome": "Atacadão Sao Jose Aracagy",
+      "cidade": "Sao Jose Aracagy",
+      "uf": "MA",
+      "endereco": "Endereço não informado no site, MA",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-747",
+      "rede": "atacadao",
+      "nome": "Atacadão São Luís",
+      "cidade": "São Luís",
+      "uf": "MA",
+      "endereco": "Avenida Jerônimo de Albuquerque, 160, Angelim",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-684",
+      "rede": "atacadao",
+      "nome": "Atacadão Pampulha",
+      "cidade": "Belo Horizonte",
+      "uf": "MG",
+      "endereco": "Avenida Portugal, 5500, Itapoã",
       "carregar": false
     },
     {
@@ -271,12 +838,48 @@
       "carregar": false
     },
     {
+      "id": "atacadao-167",
+      "rede": "atacadao",
+      "nome": "Atacadão Betim",
+      "cidade": "Betim",
+      "uf": "MG",
+      "endereco": "Rua da Sertaneja, 100, Morada do Trevo",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-180",
+      "rede": "atacadao",
+      "nome": "Atacadão Contagem",
+      "cidade": "Contagem",
+      "uf": "MG",
+      "endereco": "2.5 BR-040, 2420, Morada Nova",
+      "carregar": false
+    },
+    {
       "id": "sams-contagem",
       "rede": "sams",
       "nome": "Sam's Contagem",
       "cidade": "Contagem",
       "uf": "MG",
       "endereco": "Avenida General David Sarnoff, 5100, Cidade Industrial",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-170",
+      "rede": "atacadao",
+      "nome": "Atacadão Governador Valadares",
+      "cidade": "Governador Valadares",
+      "uf": "MG",
+      "endereco": "Travessa Rio Bahia, 667, Itaobim",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-147",
+      "rede": "atacadao",
+      "nome": "Atacadão Juiz de Fora",
+      "cidade": "Juiz de Fora",
+      "uf": "MG",
+      "endereco": "Avenida Garcia Rodrigues Paes, 12415, Industrial",
       "carregar": false
     },
     {
@@ -289,12 +892,75 @@
       "carregar": false
     },
     {
+      "id": "atacadao-337",
+      "rede": "atacadao",
+      "nome": "Atacadão Sete Lagoas",
+      "cidade": "Sete Lagoas",
+      "uf": "MG",
+      "endereco": "Endereço não informado no site, MG",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-241",
+      "rede": "atacadao",
+      "nome": "Atacadão Uberaba",
+      "cidade": "Uberaba",
+      "uf": "MG",
+      "endereco": "Endereço não informado no site, MG",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-30",
+      "rede": "atacadao",
+      "nome": "Atacadão Uberlândia",
+      "cidade": "Uberlândia",
+      "uf": "MG",
+      "endereco": "Avenida Cesário Crosara, 925, Presidente Roosevelt",
+      "carregar": false
+    },
+    {
       "id": "hiper-uberlandia",
       "rede": "carrefour",
       "nome": "Hiper Uberlândia",
       "cidade": "Uberlândia",
       "uf": "MG",
       "endereco": "Av Joao Naves de Ávila, Santa Mônica",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-137",
+      "rede": "atacadao",
+      "nome": "Atacadão Campo Grande Aeroporto",
+      "cidade": "Campo Grande Aeroporto",
+      "uf": "MS",
+      "endereco": "Endereço não informado no site, MS",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-355",
+      "rede": "atacadao",
+      "nome": "Atacadão Campo Grande Centenario",
+      "cidade": "Campo Grande Centenario",
+      "uf": "MS",
+      "endereco": "Endereço não informado no site, MS",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-3",
+      "rede": "atacadao",
+      "nome": "Atacadão Campo Grande - Coronel Antonino",
+      "cidade": "Campo Grande",
+      "uf": "MS",
+      "endereco": "Avenida Consul Assaf Trad, 3671, Morada Verde",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-31",
+      "rede": "atacadao",
+      "nome": "Atacadão Campo Grande C. Silva",
+      "cidade": "Campo Grande",
+      "uf": "MS",
+      "endereco": "Av. Costa e Silva, 1525, Residencial Betaville",
       "carregar": false
     },
     {
@@ -316,12 +982,192 @@
       "carregar": false
     },
     {
+      "id": "atacadao-7",
+      "rede": "atacadao",
+      "nome": "Atacadão Dourados",
+      "cidade": "Dourados",
+      "uf": "MS",
+      "endereco": "Endereço não informado no site, MS",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-891",
+      "rede": "atacadao",
+      "nome": "Atacadão Cuiabá CPA",
+      "cidade": "Cuiabá CPA",
+      "uf": "MT",
+      "endereco": "Endereço não informado no site, MT",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-927",
+      "rede": "atacadao",
+      "nome": "Atacadão Cuiabá - Tijucal",
+      "cidade": "Cuiabá",
+      "uf": "MT",
+      "endereco": "Avenida Fernando Corrêa da Costa, 7975, Tijucal",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-889",
+      "rede": "atacadao",
+      "nome": "Atacadão Cuiaba Miguel Sutil",
+      "cidade": "Cuiabá",
+      "uf": "MT",
+      "endereco": "Avenida Miguel Sútil, 7582, Jardim Mariana",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-928",
+      "rede": "atacadao",
+      "nome": "Atacadão Cuiabá Porto",
+      "cidade": "Cuiabá",
+      "uf": "MT",
+      "endereco": "Avenida XV de Novembro, 981, Porto",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-892",
+      "rede": "atacadao",
+      "nome": "Atacadão Lucas do Rio Verde 892",
+      "cidade": "Lucas do Rio Verde",
+      "uf": "MT",
+      "endereco": "Endereço não informado no site, MT",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-893",
+      "rede": "atacadao",
+      "nome": "Atacadão Lucas do Rio Verde 893",
+      "cidade": "Lucas do Rio Verde",
+      "uf": "MT",
+      "endereco": "Endereço não informado no site, MT",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-886",
+      "rede": "atacadao",
+      "nome": "Atacadão Rondonópolis",
+      "cidade": "Rondonópolis",
+      "uf": "MT",
+      "endereco": "Endereço não informado no site, MT",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-905",
+      "rede": "atacadao",
+      "nome": "Atacadão Sinop",
+      "cidade": "Sinop",
+      "uf": "MT",
+      "endereco": "Endereço não informado no site, MT",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-898",
+      "rede": "atacadao",
+      "nome": "Atacadão Tangara da Serra",
+      "cidade": "Tangara da Serra",
+      "uf": "MT",
+      "endereco": "Endereço não informado no site, MT",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-238",
+      "rede": "atacadao",
+      "nome": "Atacadão Ananindeua Castanheira",
+      "cidade": "Ananindeua",
+      "uf": "PA",
+      "endereco": "Rodovia BR 316 km 03, S/N, Coqueiro",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-276",
+      "rede": "atacadao",
+      "nome": "Atacadão Ananindeua Coqueiro",
+      "cidade": "Ananindeua",
+      "uf": "PA",
+      "endereco": "Rod. Bernardo Sayão, 1250 - BR 316, Guanabara",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-153",
+      "rede": "atacadao",
+      "nome": "Atacadão Belém Icoaraci",
+      "cidade": "Belém",
+      "uf": "PA",
+      "endereco": "Avenida Augusto Montenegro, S/N, Icoaraci",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-215",
+      "rede": "atacadao",
+      "nome": "Atacadão Belém Portal da Amazônia",
+      "cidade": "Belém",
+      "uf": "PA",
+      "endereco": "R. Arsenal, 380, Cidade Velha",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-200",
+      "rede": "atacadao",
+      "nome": "Atacadão MARABA",
+      "cidade": "Maraba",
+      "uf": "PA",
+      "endereco": "Endereço não informado no site, PA",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-335",
+      "rede": "atacadao",
+      "nome": "Atacadão Redencao",
+      "cidade": "Redencao",
+      "uf": "PA",
+      "endereco": "Endereço não informado no site, PA",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-182",
+      "rede": "atacadao",
+      "nome": "Atacadão Santarem",
+      "cidade": "Santarem",
+      "uf": "PA",
+      "endereco": "Endereço não informado no site, PA",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-829",
+      "rede": "atacadao",
+      "nome": "Atacadão Campina Grande Floriano Peixoto",
+      "cidade": "Campina Grande",
+      "uf": "PB",
+      "endereco": "Av. Mal. Floriano Peixoto, 3150, Dinamérica",
+      "carregar": false
+    },
+    {
       "id": "hiper-campina-grande",
       "rede": "carrefour",
       "nome": "Hiper Campina Grande",
       "cidade": "Campina Grande",
       "uf": "PB",
       "endereco": "AV PROFESSOR ALMEIDA BARRETO, S JOSE",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-745",
+      "rede": "atacadao",
+      "nome": "Atacadão João Pessoa Bessa",
+      "cidade": "João Pessoa Bessa",
+      "uf": "PB",
+      "endereco": "Endereço não informado no site, PB",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-688",
+      "rede": "atacadao",
+      "nome": "Atacadão João Pessoa",
+      "cidade": "João Pessoa",
+      "uf": "PB",
+      "endereco": "R. Manoel Lopes de Carvalho, 200, Ernesto Geisel",
       "carregar": false
     },
     {
@@ -352,6 +1198,15 @@
       "carregar": false
     },
     {
+      "id": "atacadao-56",
+      "rede": "atacadao",
+      "nome": "Atacadão Caruaru Petropolis",
+      "cidade": "Caruaru",
+      "uf": "PE",
+      "endereco": "Avenida João de Barros, 101, Petrópolis",
+      "carregar": false
+    },
+    {
       "id": "hiper-shopping-guararapes",
       "rede": "carrefour",
       "nome": "Hiper Shopping Guararapes",
@@ -361,12 +1216,66 @@
       "carregar": false
     },
     {
+      "id": "atacadao-217",
+      "rede": "atacadao",
+      "nome": "Atacadão Maceio Praia",
+      "cidade": "Maceió",
+      "uf": "PE",
+      "endereco": "Av. Josepha Hollanda de Mello, S/N, Jacarecica",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-264",
+      "rede": "atacadao",
+      "nome": "Atacadão Paulista",
+      "cidade": "Paulista",
+      "uf": "PE",
+      "endereco": "Rodovia PE 15, 3993, Centro",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-244",
+      "rede": "atacadao",
+      "nome": "Atacadão Petrolina",
+      "cidade": "Petrolina",
+      "uf": "PE",
+      "endereco": "Avenida Dr. Ulisses Guimarães, 423, Jardim Amazonas",
+      "carregar": false
+    },
+    {
       "id": "hiper-shopping-petrolina",
       "rede": "carrefour",
       "nome": "Hiper Shopping Petrolina",
       "cidade": "Petrolina",
       "uf": "PE",
       "endereco": "AV MONSENHOR ÂNGELO SAMPAIO, CENTRO",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-293",
+      "rede": "atacadao",
+      "nome": "Atacadão Recife Av. Recife",
+      "cidade": "Recife",
+      "uf": "PE",
+      "endereco": "Av. Recife, 5005, Areias",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-228",
+      "rede": "atacadao",
+      "nome": "Atacadão Recife Boa Viagem",
+      "cidade": "Recife",
+      "uf": "PE",
+      "endereco": "R. Francisco Correia de Morais, 100, Imbiribeira",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-47",
+      "rede": "atacadao",
+      "nome": "Atacadão Recife Iputinga",
+      "cidade": "Recife",
+      "uf": "PE",
+      "endereco": "Rua Prof. Joaquim Cavalcanti, 721, Iputinga",
       "carregar": false
     },
     {
@@ -424,12 +1333,111 @@
       "carregar": false
     },
     {
+      "id": "atacadao-253",
+      "rede": "atacadao",
+      "nome": "Atacadão Picos",
+      "cidade": "Picos",
+      "uf": "PI",
+      "endereco": "Avenida Deputado Sá Urtiga, 2869, Bomba",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-160",
+      "rede": "atacadao",
+      "nome": "Atacadão Teresina Bela Vista",
+      "cidade": "Teresina",
+      "uf": "PI",
+      "endereco": "Avenida Prefeito Wall Ferraz, 10197, Bela Vista",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-298",
+      "rede": "atacadao",
+      "nome": "Atacadão Teresina Ilhotas",
+      "cidade": "Teresina",
+      "uf": "PI",
+      "endereco": "Av. Higino Cunha, 2055, Ilhotas",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-849",
+      "rede": "atacadao",
+      "nome": "Atacadão Teresina Ladeira do Uruguai",
+      "cidade": "Teresina",
+      "uf": "PI",
+      "endereco": "Av. Dep. Paulo Ferraz, 5695, Recanto das Palmeiras",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-126",
+      "rede": "atacadao",
+      "nome": "Atacadão Teresina Primavera",
+      "cidade": "Teresina",
+      "uf": "PI",
+      "endereco": "Avenida Duque de Caxias, 2732, Primavera",
+      "carregar": false
+    },
+    {
       "id": "sams-barigui",
       "rede": "sams",
       "nome": "Sam's Barigui",
       "cidade": "Barigui",
       "uf": "PR",
       "endereco": "Rodovia BR-277 Curitiba-Ponta Grossa, 65, Ponta Grossa",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-172",
+      "rede": "atacadao",
+      "nome": "Atacadão Cascavel",
+      "cidade": "Cascavel",
+      "uf": "PR",
+      "endereco": "Avenida Tancredo Neves, 3401, Pioneiros Catarinenses",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-859",
+      "rede": "atacadao",
+      "nome": "Atacadão Curitiba Arthur Bernardes",
+      "cidade": "Curitiba",
+      "uf": "PR",
+      "endereco": "Av. Presidente Arthur da Silva Bernardes, 1250, Fazendinha",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-839",
+      "rede": "atacadao",
+      "nome": "Atacadão Curitiba Av. das Torres",
+      "cidade": "Curitiba",
+      "uf": "PR",
+      "endereco": "BR-116, 10, Jardim Botânico",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-246",
+      "rede": "atacadao",
+      "nome": "Atacadão Curitiba Bairro Alto",
+      "cidade": "Curitiba",
+      "uf": "PR",
+      "endereco": "Rod. BR-116, 3041, Bairro Alto",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-837",
+      "rede": "atacadao",
+      "nome": "Atacadão Curitiba Santa Felicidade",
+      "cidade": "Curitiba",
+      "uf": "PR",
+      "endereco": "Av. Vereador Toaldo Tulio, 2780, Santa Felicidade",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-853",
+      "rede": "atacadao",
+      "nome": "Atacadão Curitiba Xaxim",
+      "cidade": "Curitiba",
+      "uf": "PR",
+      "endereco": "Rua Francisco Derosso, 2973, Xaxim",
       "carregar": false
     },
     {
@@ -496,6 +1504,33 @@
       "carregar": false
     },
     {
+      "id": "atacadao-178",
+      "rede": "atacadao",
+      "nome": "Atacadão Foz Do Iguaçu",
+      "cidade": "Foz Do Iguaçu",
+      "uf": "PR",
+      "endereco": "Rua Nelson Da Cunha Júnior, 350, Vila Perola",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-171",
+      "rede": "atacadao",
+      "nome": "Atacadão Londrina Ceasa",
+      "cidade": "Londrina",
+      "uf": "PR",
+      "endereco": "Avenida Brasília, 5650, Jardim Ideal",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-39",
+      "rede": "atacadao",
+      "nome": "Atacadão Londrina Tiradentes",
+      "cidade": "Londrina",
+      "uf": "PR",
+      "endereco": "Avenida Tiradentes, 313, Jardim Shangrilá",
+      "carregar": false
+    },
+    {
       "id": "hiper-londrina",
       "rede": "carrefour",
       "nome": "Hiper Londrina",
@@ -505,12 +1540,93 @@
       "carregar": false
     },
     {
+      "id": "atacadao-227",
+      "rede": "atacadao",
+      "nome": "Atacadão Maringá Colombo",
+      "cidade": "Maringá",
+      "uf": "PR",
+      "endereco": "Av. Colombo, 67, Vila Nova",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-42",
+      "rede": "atacadao",
+      "nome": "Atacadão Maringá Fernão Dias",
+      "cidade": "Maringá",
+      "uf": "PR",
+      "endereco": "Av. Fernão Dias, 300 - Loja 02, Vila Castelande",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-135",
+      "rede": "atacadao",
+      "nome": "Atacadão Ponta Grossa",
+      "cidade": "Ponta Grossa",
+      "uf": "PR",
+      "endereco": "Avenida Visconde De Taunay, Contorno",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-222",
+      "rede": "atacadao",
+      "nome": "Atacadão São José dos Pinhais",
+      "cidade": "São José dos Pinhais",
+      "uf": "PR",
+      "endereco": "Avenida Rui Barbosa, 7992, Boneca do Iguacu",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-679",
+      "rede": "atacadao",
+      "nome": "Atacadão Belford Roxo",
+      "cidade": "Belford Roxo",
+      "uf": "RJ",
+      "endereco": "Av. Prefeito Jorge Júlio Costa dos Santos, 200, Centro",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-157",
+      "rede": "atacadao",
+      "nome": "Atacadão Cabo Frio 24hrs",
+      "cidade": "Cabo Frio 24hrs",
+      "uf": "RJ",
+      "endereco": "Endereço não informado no site, RJ",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-102",
+      "rede": "atacadao",
+      "nome": "Atacadão Goytacazes Guarus",
+      "cidade": "Campos Dos Goytacazes",
+      "uf": "RJ",
+      "endereco": "Avenida Carlos Alberto Chebabe, KM 4, Parque Guarus",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-292",
+      "rede": "atacadao",
+      "nome": "Atacadão Goytacazes Santo Amaro",
+      "cidade": "Campos Dos Goytacazes",
+      "uf": "RJ",
+      "endereco": "Avenida Doutor Nilo Peçanha, 1038, Parque Santo Amaro",
+      "carregar": false
+    },
+    {
       "id": "hiper-campos-de-goytacazes",
       "rede": "carrefour",
       "nome": "Hiper Campos de Goytacazes",
       "cidade": "Campos dos Goytacazes",
       "uf": "RJ",
       "endereco": "Avenida Nilo Peçanha, Queimados",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-174",
+      "rede": "atacadao",
+      "nome": "Atacadão Duque de Caxias",
+      "cidade": "Duque de Caxias",
+      "uf": "RJ",
+      "endereco": "Rodovia Washington Luiz, 12139, Vila Actura",
       "carregar": false
     },
     {
@@ -547,6 +1663,132 @@
       "cidade": "Niterói",
       "uf": "RJ",
       "endereco": "Rodovia BR 101, S/N, Barreto",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-259",
+      "rede": "atacadao",
+      "nome": "Atacadão Nova Friburgo",
+      "cidade": "Nova Friburgo",
+      "uf": "RJ",
+      "endereco": "Endereço não informado no site, RJ",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-291",
+      "rede": "atacadao",
+      "nome": "Atacadão Nova Iguaçu Comendador Soares",
+      "cidade": "Nova Iguaçu",
+      "uf": "RJ",
+      "endereco": "Rod. Presidente Dutra, Km 185, Comendador Soares",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-67",
+      "rede": "atacadao",
+      "nome": "Atacadão Nova Iguaçu Maria da Luz",
+      "cidade": "Nova Iguaçu",
+      "uf": "RJ",
+      "endereco": "Rua Alan Kardec, 464, Maria da Luz",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-207",
+      "rede": "atacadao",
+      "nome": "Atacadão Resende",
+      "cidade": "Resende",
+      "uf": "RJ",
+      "endereco": "Av. Francisco Fortes Filho, 5, Jardim Aliança",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-270",
+      "rede": "atacadao",
+      "nome": "Atacadão Rio das Ostras",
+      "cidade": "Rio das Ostras",
+      "uf": "RJ",
+      "endereco": "Estrada Professor Leandro Faria Sarzedas, S/N, Atlantica",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-63",
+      "rede": "atacadao",
+      "nome": "Atacadão Automóvel Clube",
+      "cidade": "Rio de Janeiro",
+      "uf": "RJ",
+      "endereco": "Avenida Vicente de Carvalho, 730, Vicente de Carvalho",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-699",
+      "rede": "atacadao",
+      "nome": "Atacadão Bangu",
+      "cidade": "Rio de Janeiro",
+      "uf": "RJ",
+      "endereco": "Rua Fonseca, 240, Bangu",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-294",
+      "rede": "atacadao",
+      "nome": "Atacadão Barra",
+      "cidade": "Rio de Janeiro",
+      "uf": "RJ",
+      "endereco": "Av. Ayrton Senna, 2300, Barra da Tijuca",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-249",
+      "rede": "atacadao",
+      "nome": "Atacadão Benfica",
+      "cidade": "Rio de Janeiro",
+      "uf": "RJ",
+      "endereco": "Avenida Brasil, 3702, Manguinhos",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-65",
+      "rede": "atacadao",
+      "nome": "Atacadão Guadalupe",
+      "cidade": "Rio De Janeiro",
+      "uf": "RJ",
+      "endereco": "Avenida Brasil, 22950, Guadalupe",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-210",
+      "rede": "atacadao",
+      "nome": "Atacadão Jacarepaguá",
+      "cidade": "Rio de Janeiro",
+      "uf": "RJ",
+      "endereco": "Estrada dos Bandeirantes, 3285, Jacarepaguá",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-681",
+      "rede": "atacadao",
+      "nome": "Atacadão Manilha",
+      "cidade": "Rio de Janeiro",
+      "uf": "RJ",
+      "endereco": "Rua Oliveira Botelho, 349, São Gonçalo",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-247",
+      "rede": "atacadao",
+      "nome": "Atacadão Realengo",
+      "cidade": "Rio De Janeiro",
+      "uf": "RJ",
+      "endereco": "Rua Bernardo De Vasconcelos, 702, Realengo",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-136",
+      "rede": "atacadao",
+      "nome": "Atacadão Santa Cruz",
+      "cidade": "Rio De Janeiro",
+      "uf": "RJ",
+      "endereco": "Avenida Brasil S/N, Área Remanescente 2, Santa Cruz",
       "carregar": false
     },
     {
@@ -613,12 +1855,39 @@
       "carregar": false
     },
     {
+      "id": "atacadao-815",
+      "rede": "atacadao",
+      "nome": "Atacadão Volta Redonda Sao Geraldo",
+      "cidade": "Volta Redonda",
+      "uf": "RJ",
+      "endereco": "Rodovia dos Metalúrgicos, 1085, São Geraldo",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-69",
+      "rede": "atacadao",
+      "nome": "Atacadão Mossoró",
+      "cidade": "Mossoró",
+      "uf": "RN",
+      "endereco": "Endereço não informado no site, RN",
+      "carregar": false
+    },
+    {
       "id": "hiper-mossoro",
       "rede": "carrefour",
       "nome": "Hiper Mossoró",
       "cidade": "Mossoró",
       "uf": "RN",
       "endereco": "R DIOCESANA, DOZE ANOS",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-51",
+      "rede": "atacadao",
+      "nome": "Atacadão Natal Sul",
+      "cidade": "Natal",
+      "uf": "RN",
+      "endereco": "Avenida Dão Silveira, 7796, Pitimbu",
       "carregar": false
     },
     {
@@ -649,12 +1918,48 @@
       "carregar": false
     },
     {
+      "id": "atacadao-179",
+      "rede": "atacadao",
+      "nome": "Atacadão Boa Vista Centenario",
+      "cidade": "Boa Vista Centenario",
+      "uf": "RR",
+      "endereco": "Endereço não informado no site, RR",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-359",
+      "rede": "atacadao",
+      "nome": "Atacadão Boa Vista Shopping",
+      "cidade": "Boa Vista",
+      "uf": "RR",
+      "endereco": "Av Joao Alencar, 2261, Cauamé",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-831",
+      "rede": "atacadao",
+      "nome": "Atacadão Bagé",
+      "cidade": "Bagé",
+      "uf": "RS",
+      "endereco": "Av. Santa Tecla, 1451, Getúlio Vargas",
+      "carregar": false
+    },
+    {
       "id": "carrefour-barra-do-ribeiro",
       "rede": "carrefour",
       "nome": "Carrefour Barra do Ribeiro",
       "cidade": "Barra do Ribeiro",
       "uf": "RS",
       "endereco": "Avenida Visconde do Rio Grande, Centro",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-740",
+      "rede": "atacadao",
+      "nome": "Atacadão Cachoeirinha",
+      "cidade": "Cachoeirinha",
+      "uf": "RS",
+      "endereco": "Av Gal Flores da Cunha, 4000, Bom Princípio",
       "carregar": false
     },
     {
@@ -712,6 +2017,24 @@
       "carregar": false
     },
     {
+      "id": "atacadao-876",
+      "rede": "atacadao",
+      "nome": "Atacadão Novo Hamburgo Ouro branco",
+      "cidade": "Novo Hamburgo",
+      "uf": "RS",
+      "endereco": "R. Primeiro de Março, 2400, Centro",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-865",
+      "rede": "atacadao",
+      "nome": "Atacadão Pelotas Centro",
+      "cidade": "Pelotas",
+      "uf": "RS",
+      "endereco": "Av. Fernando Osório, 2072, Centro",
+      "carregar": false
+    },
+    {
       "id": "carrefour-general-osorio",
       "rede": "carrefour",
       "nome": "Carrefour General Osório",
@@ -727,6 +2050,33 @@
       "cidade": "Pelotas",
       "uf": "RS",
       "endereco": "Avenida Presidente Juscelino Kubtscheck De Oliveira, AREAL",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-847",
+      "rede": "atacadao",
+      "nome": "Atacadão Porto Alegre Humaitá",
+      "cidade": "Porto Alegre",
+      "uf": "RS",
+      "endereco": "Av. A. J. Renner, 1603, Humaitá",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-838",
+      "rede": "atacadao",
+      "nome": "Atacadão Porto Alegre Vila Nova",
+      "cidade": "Porto Alegre",
+      "uf": "RS",
+      "endereco": "Av. Eduardo Prado, 330, Vila Nova",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-88",
+      "rede": "atacadao",
+      "nome": "Atacadão Sertório",
+      "cidade": "Porto Alegre",
+      "uf": "RS",
+      "endereco": "Avenida Sertório - Loja 01, 6767, Sarandi",
       "carregar": false
     },
     {
@@ -775,12 +2125,75 @@
       "carregar": false
     },
     {
+      "id": "atacadao-123",
+      "rede": "atacadao",
+      "nome": "Atacadão Rio Grande",
+      "cidade": "Rio Grande",
+      "uf": "RS",
+      "endereco": "Avenida Itália, 1343, Carreiros",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-857",
+      "rede": "atacadao",
+      "nome": "Atacadão Santa Maria Patronato",
+      "cidade": "Santa Maria",
+      "uf": "RS",
+      "endereco": "Av. Gov. Walter Jobim, 382, Santa Maria",
+      "carregar": false
+    },
+    {
       "id": "hiper-santa-maria",
       "rede": "carrefour",
       "nome": "Hiper Santa Maria",
       "cidade": "Santa Maria",
       "uf": "RS",
       "endereco": "Avenida Rio Branco, Centro",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-858",
+      "rede": "atacadao",
+      "nome": "Atacadão Sant´Ana do Livramento",
+      "cidade": "Santana do Livramento",
+      "uf": "RS",
+      "endereco": "Av. João Belchior Goulart, 1837, Fluminense",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-852",
+      "rede": "atacadao",
+      "nome": "Atacadão Sapiranga",
+      "cidade": "Sapiranga",
+      "uf": "RS",
+      "endereco": "Av. Mauá, 1734, Sapiranga",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-75",
+      "rede": "atacadao",
+      "nome": "Atacadão Sapucaia do Sul",
+      "cidade": "Sapucaia do Sul",
+      "uf": "RS",
+      "endereco": "Rodovia BR 116, 958, Cohab",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-856",
+      "rede": "atacadao",
+      "nome": "Atacadão Uruguaiana",
+      "cidade": "Uruguaiana",
+      "uf": "RS",
+      "endereco": "R. Duque de Caxias, 3447, Centro",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-242",
+      "rede": "atacadao",
+      "nome": "Atacadão Viamao",
+      "cidade": "Viamão",
+      "uf": "RS",
+      "endereco": "Av Sen. Salgado Filho, 4742, São Lucas",
       "carregar": false
     },
     {
@@ -802,12 +2215,48 @@
       "carregar": false
     },
     {
+      "id": "atacadao-212",
+      "rede": "atacadao",
+      "nome": "Atacadão Blumenau",
+      "cidade": "Blumenau",
+      "uf": "SC",
+      "endereco": "Endereço não informado no site, SC",
+      "carregar": false
+    },
+    {
       "id": "sams-blumenau-b-velha",
       "rede": "sams",
       "nome": "Sam's Blumenau-B.Velha",
       "cidade": "Blumenau",
       "uf": "SC",
       "endereco": "Rua 7 de Setembro, 2883, Velha",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-254",
+      "rede": "atacadao",
+      "nome": "Atacadão Criciúma",
+      "cidade": "Criciúma",
+      "uf": "SC",
+      "endereco": "Endereço não informado no site, SC",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-290",
+      "rede": "atacadao",
+      "nome": "Atacadão Florianópolis JK",
+      "cidade": "Florianópolis",
+      "uf": "SC",
+      "endereco": "Av. Juscelino K. de Oliveira, 469, Estreito",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-362",
+      "rede": "atacadao",
+      "nome": "Atacadão Florianópolis Via Expressa",
+      "cidade": "Florianópolis",
+      "uf": "SC",
+      "endereco": "R. Paralela Novo Horizonte, 3530, Capoeiras",
       "carregar": false
     },
     {
@@ -829,12 +2278,57 @@
       "carregar": false
     },
     {
+      "id": "atacadao-168",
+      "rede": "atacadao",
+      "nome": "Atacadão Itajaí",
+      "cidade": "Itajaí",
+      "uf": "SC",
+      "endereco": "Avenida Governador Adolfo Konder, 555, Cidade Nova",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-282",
+      "rede": "atacadao",
+      "nome": "Atacadão Joinville",
+      "cidade": "Joinville",
+      "uf": "SC",
+      "endereco": "Endereço não informado no site, SC",
+      "carregar": false
+    },
+    {
       "id": "sams-joinville",
       "rede": "sams",
       "nome": "Sam's Joinville",
       "cidade": "Joinville",
       "uf": "SC",
       "endereco": "Avenida José Vieira, 720, América",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-303",
+      "rede": "atacadao",
+      "nome": "Atacadão São José Educandário",
+      "cidade": "São José",
+      "uf": "SC",
+      "endereco": "R. João Grumiche, 756, Roçado",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-862",
+      "rede": "atacadao",
+      "nome": "Atacadão Aracaju Gonçalo Prado",
+      "cidade": "Aracaju Gonçalo Prado",
+      "uf": "SE",
+      "endereco": "Endereço não informado no site, SE",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-68",
+      "rede": "atacadao",
+      "nome": "Atacadão Aracaju BR",
+      "cidade": "Aracaju",
+      "uf": "SE",
+      "endereco": "Avenida Chanceler Osvaldo Aranha 2445, BR 235, Nova Paraíso",
       "carregar": false
     },
     {
@@ -853,6 +2347,60 @@
       "cidade": "Americana",
       "uf": "SP",
       "endereco": "Avenida Brasil, 1313, Parque Residencial Nardini",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-648",
+      "rede": "atacadao",
+      "nome": "Atacadão Aracatuba",
+      "cidade": "Aracatuba",
+      "uf": "SP",
+      "endereco": "Endereço não informado no site, SP",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-738",
+      "rede": "atacadao",
+      "nome": "Atacadão Araraquara",
+      "cidade": "Araraquara",
+      "uf": "SP",
+      "endereco": "Avenida Aroeiras, 285, Aroeiras",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-616",
+      "rede": "atacadao",
+      "nome": "Atacadão Atibaia",
+      "cidade": "Atibaia",
+      "uf": "SP",
+      "endereco": "Rua Sever do Vouga, 295, Recreio Estoril",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-651",
+      "rede": "atacadao",
+      "nome": "Atacadão Barretos",
+      "cidade": "Barretos",
+      "uf": "SP",
+      "endereco": "Av. Antonio José Junqueira de Azevedo, 25, Jockey Club",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-655",
+      "rede": "atacadao",
+      "nome": "Atacadão Barueri",
+      "cidade": "Barueri",
+      "uf": "SP",
+      "endereco": "Estrada de Itapevi, 2819, Jardim Tupã",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-734",
+      "rede": "atacadao",
+      "nome": "Atacadão Tamboré",
+      "cidade": "Barueri",
+      "uf": "SP",
+      "endereco": "Avenida Piracema, 1605, Tamboré",
       "carregar": false
     },
     {
@@ -883,6 +2431,15 @@
       "carregar": false
     },
     {
+      "id": "atacadao-139",
+      "rede": "atacadao",
+      "nome": "Atacadão Bauru",
+      "cidade": "Bauru",
+      "uf": "SP",
+      "endereco": "Avenida das Nações Unidas, 50/98, Nucleo Hab. Pres. Geisel",
+      "carregar": false
+    },
+    {
       "id": "sams-bauru",
       "rede": "sams",
       "nome": "Sam's Bauru",
@@ -892,12 +2449,48 @@
       "carregar": false
     },
     {
+      "id": "atacadao-645",
+      "rede": "atacadao",
+      "nome": "Atacadão Botucatu",
+      "cidade": "Botucatu",
+      "uf": "SP",
+      "endereco": "Endereço não informado no site, SP",
+      "carregar": false
+    },
+    {
       "id": "bairro-cacapava",
       "rede": "carrefour",
       "nome": "Bairro Caçapava",
       "cidade": "Caçapava",
       "uf": "SP",
       "endereco": "Avenida Brasil, Centro",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-677",
+      "rede": "atacadao",
+      "nome": "Atacadão Campinas Dunlop",
+      "cidade": "Campina Grande",
+      "uf": "SP",
+      "endereco": "Avenida Manoel Tavares, 1800, Jardim Tavares",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-663",
+      "rede": "atacadao",
+      "nome": "Atacadão Campinas Dom Pedro",
+      "cidade": "Campinas",
+      "uf": "SP",
+      "endereco": "Rodovia Dom Pedro I, KM 139. 9, Jardim Santa Genebra",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-662",
+      "rede": "atacadao",
+      "nome": "Atacadão Campinas Jd. Yeda",
+      "cidade": "Campinas",
+      "uf": "SP",
+      "endereco": "Avenida Ruy Rodriguez, 3100, Jardim Yeda",
       "carregar": false
     },
     {
@@ -946,6 +2539,69 @@
       "carregar": false
     },
     {
+      "id": "atacadao-646",
+      "rede": "atacadao",
+      "nome": "Atacadão Caraguatatuba",
+      "cidade": "Caraguatatuba",
+      "uf": "SP",
+      "endereco": "Av. José Herculano, 8200, Travessão",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-654",
+      "rede": "atacadao",
+      "nome": "Atacadão Carapicuíba Gopiuva",
+      "cidade": "Carapicuíba",
+      "uf": "SP",
+      "endereco": "Estrada da Gabiroba, 750, Jardim Gopiuva",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-612",
+      "rede": "atacadao",
+      "nome": "Atacadão Carapicuíba Km21",
+      "cidade": "Carapicuíba",
+      "uf": "SP",
+      "endereco": "Avenida Antonio Faustino dos Santos,310, Vila Municipal",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-624",
+      "rede": "atacadao",
+      "nome": "Atacadão Catanduva",
+      "cidade": "Catanduva",
+      "uf": "SP",
+      "endereco": "Av. Comendador Antônio Stocco, 660, Parque Joaquim Lopes",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-642",
+      "rede": "atacadao",
+      "nome": "Atacadão Cotia Raposo Km 21 642",
+      "cidade": "Cotia Raposo Km 21",
+      "uf": "SP",
+      "endereco": "Endereço não informado no site, SP",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-739",
+      "rede": "atacadao",
+      "nome": "Atacadão Cotia Centro",
+      "cidade": "Cotia",
+      "uf": "SP",
+      "endereco": "Avenida Professor José Barreto, 1217, Jardim Dinorah",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-652",
+      "rede": "atacadao",
+      "nome": "Atacadão Cotia Raposo Km 21",
+      "cidade": "Cotia",
+      "uf": "SP",
+      "endereco": "Rua Sítio do Ribeirão, Km 21, Jardim Santa Maria",
+      "carregar": false
+    },
+    {
       "id": "sams-cotia",
       "rede": "sams",
       "nome": "Sam's Cotia",
@@ -955,12 +2611,93 @@
       "carregar": false
     },
     {
+      "id": "atacadao-812",
+      "rede": "atacadao",
+      "nome": "Atacadão Diadema Canhema",
+      "cidade": "Diadema",
+      "uf": "SP",
+      "endereco": "Av. Antônio Piranga, 2085, Canhema",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-640",
+      "rede": "atacadao",
+      "nome": "Atacadão Diadema Cupecê",
+      "cidade": "Diadema",
+      "uf": "SP",
+      "endereco": "Av. Pres. Kennedy, , 635, Jardim Remanso",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-675",
+      "rede": "atacadao",
+      "nome": "Atacadão Diadema Serraria",
+      "cidade": "Diadema",
+      "uf": "SP",
+      "endereco": "Av. Dona Ruyce Ferraz Alvim, 2250, Serraria",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-733",
+      "rede": "atacadao",
+      "nome": "Atacadão Ferraz de Vasconcelos",
+      "cidade": "Ferraz de Vasconcelos",
+      "uf": "SP",
+      "endereco": "Avenida Presidente Tancredo de Almeida Neves, 1000, Jardim Nossa Senhora do Carmo",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-947",
+      "rede": "atacadao",
+      "nome": "Atacadão Guaratinguetá",
+      "cidade": "Guaratinguetá",
+      "uf": "SP",
+      "endereco": "Rod. Presidente Dutra Km 59, Vila São José",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-730",
+      "rede": "atacadao",
+      "nome": "Atacadão Guarujá",
+      "cidade": "Guarujá",
+      "uf": "SP",
+      "endereco": "Via Tancredo Neves 191 Esq. Via Acesso Rodovia SP 55, Sitio da Gloria",
+      "carregar": false
+    },
+    {
       "id": "hiper-guaruja",
       "rede": "carrefour",
       "nome": "Hiper Guarujá",
       "cidade": "Guarujá",
       "uf": "SP",
       "endereco": "Avenida Dom Pedro I, Jardim Bel Mar",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-617",
+      "rede": "atacadao",
+      "nome": "Atacadão Guarulhos Aeroporto",
+      "cidade": "Guarulhos",
+      "uf": "SP",
+      "endereco": "Avenida Otávio Braga de Mesquita, 3116, Jardim São Geraldo",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-623",
+      "rede": "atacadao",
+      "nome": "Atacadão Guarulhos Centro",
+      "cidade": "Guarulhos",
+      "uf": "SP",
+      "endereco": "Rua José Bernardo Medeiros, 235, São Francisco",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-629",
+      "rede": "atacadao",
+      "nome": "Atacadão Guarulhos Dutra",
+      "cidade": "Guarulhos",
+      "uf": "SP",
+      "endereco": "Rodovia Presidente Dutra - S/N - KM 213, Q L3, Cumbica",
       "carregar": false
     },
     {
@@ -1009,6 +2746,51 @@
       "carregar": false
     },
     {
+      "id": "atacadao-622",
+      "rede": "atacadao",
+      "nome": "Atacadão Itanhaém",
+      "cidade": "Itanhaém",
+      "uf": "SP",
+      "endereco": "Rua Jordão Brambilla, 1128, Corumbá",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-941",
+      "rede": "atacadao",
+      "nome": "Atacadão Itapecerica da Serra",
+      "cidade": "Itapecerica da Serra",
+      "uf": "SP",
+      "endereco": "Rodovia Armando Salles (Estrada Velha de Itapecerica), 5888, Recreio Campestre",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-664",
+      "rede": "atacadao",
+      "nome": "Atacadão Itapevi",
+      "cidade": "Itapevi",
+      "uf": "SP",
+      "endereco": "Rodovia Engenheiro Renê Benedito Silva, 965, Loteamento Sitio Moinhos",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-627",
+      "rede": "atacadao",
+      "nome": "Atacadão Itaquaquecetuba",
+      "cidade": "Itaquaquecetuba",
+      "uf": "SP",
+      "endereco": "Rodovia Henrique Eroles, 1414, Jardim Valparaíso",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-816",
+      "rede": "atacadao",
+      "nome": "Atacadão Itu",
+      "cidade": "Itu",
+      "uf": "SP",
+      "endereco": "Av. Dr. Ermelindo Maffei, 945, Brasil",
+      "carregar": false
+    },
+    {
       "id": "bairro-itu",
       "rede": "carrefour",
       "nome": "Bairro Itu",
@@ -1018,12 +2800,120 @@
       "carregar": false
     },
     {
+      "id": "atacadao-814",
+      "rede": "atacadao",
+      "nome": "Atacadão Jacarei Centro",
+      "cidade": "Jacarei Centro",
+      "uf": "SP",
+      "endereco": "Endereço não informado no site, SP",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-635",
+      "rede": "atacadao",
+      "nome": "Atacadão Jacareí",
+      "cidade": "Jacareí",
+      "uf": "SP",
+      "endereco": "Rodovia Presidente Dutra KM 161, S/N, Parque Meia Lua",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-650",
+      "rede": "atacadao",
+      "nome": "Atacadão Jandira",
+      "cidade": "Jandira",
+      "uf": "SP",
+      "endereco": "Avenida João Vicente do Nascimento, 400, Centro",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-633",
+      "rede": "atacadao",
+      "nome": "Atacadão Jundiaí",
+      "cidade": "Jundiaí",
+      "uf": "SP",
+      "endereco": "Avenida Antônio Frederico Ozanan, S/N, Jardim Liberdade",
+      "carregar": false
+    },
+    {
       "id": "hiper-jundiai",
       "rede": "carrefour",
       "nome": "Hiper Jundiaí",
       "cidade": "Jundiaí",
       "uf": "SP",
       "endereco": "Avenida Professora Maria do Carmo Guimarães Pellegrini, Moisés",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-614",
+      "rede": "atacadao",
+      "nome": "Atacadão Limeira",
+      "cidade": "Limeira",
+      "uf": "SP",
+      "endereco": "Rua Miguel Guidote, 2315, Parque Egisto Ragazzo",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-630",
+      "rede": "atacadao",
+      "nome": "Atacadão Marília",
+      "cidade": "Marília",
+      "uf": "SP",
+      "endereco": "Rua Luiz Gabaldi Filho, 50, Jardim Rivera",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-631",
+      "rede": "atacadao",
+      "nome": "Atacadão Mauá Itapark",
+      "cidade": "Mauá",
+      "uf": "SP",
+      "endereco": "Avenida Itapark, 3633, Jardim Itapark Velho",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-676",
+      "rede": "atacadao",
+      "nome": "Atacadão Mauá João Ramalho",
+      "cidade": "Mauá",
+      "uf": "SP",
+      "endereco": "Av. João Ramalho, 1504, Vila Noemia",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-940",
+      "rede": "atacadao",
+      "nome": "Atacadão Mogi das Cruzes",
+      "cidade": "Mogi das Cruzes",
+      "uf": "SP",
+      "endereco": "Rua Ipiranga, 1418, Jardim Santista",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-945",
+      "rede": "atacadao",
+      "nome": "Atacadão Mogi Mirim",
+      "cidade": "Mogi Mirim",
+      "uf": "SP",
+      "endereco": "Av. Pedro Botesi, 2855, Jardim Scomparim",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-637",
+      "rede": "atacadao",
+      "nome": "Atacadão Osasco Centro",
+      "cidade": "Osasco",
+      "uf": "SP",
+      "endereco": "Av. Hilário Pereira de Souza, 588/652, Industrial Autonomistas",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-649",
+      "rede": "atacadao",
+      "nome": "Atacadão Osasco Yolanda",
+      "cidade": "Osasco",
+      "uf": "SP",
+      "endereco": "Rua Humberto de Campos, 311, Vila Yolanda",
       "carregar": false
     },
     {
@@ -1054,6 +2944,24 @@
       "carregar": false
     },
     {
+      "id": "atacadao-946",
+      "rede": "atacadao",
+      "nome": "Atacadão Piracicaba",
+      "cidade": "Piracicaba",
+      "uf": "SP",
+      "endereco": "Rua Ricardo Melotto, 578, Santa Terezinha",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-819",
+      "rede": "atacadao",
+      "nome": "Atacadão Piracicaba Piracicamirim",
+      "cidade": "Piracicaba",
+      "uf": "SP",
+      "endereco": "Av. Dr. Cássio Paschoal Padovani, 150, Morumbi",
+      "carregar": false
+    },
+    {
       "id": "hiper-nova-piracicaba",
       "rede": "carrefour",
       "nome": "Hiper Nova Piracicaba",
@@ -1063,12 +2971,48 @@
       "carregar": false
     },
     {
+      "id": "atacadao-656",
+      "rede": "atacadao",
+      "nome": "Atacadão Poá",
+      "cidade": "Poá",
+      "uf": "SP",
+      "endereco": "Rod. João Afonso de Souza Castellano, 1500, Vila Lucia",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-658",
+      "rede": "atacadao",
+      "nome": "Atacadão Poá 658",
+      "cidade": "Poá",
+      "uf": "SP",
+      "endereco": "Endereço não informado no site, SP",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-731",
+      "rede": "atacadao",
+      "nome": "Atacadão Praia Grande",
+      "cidade": "Praia Grande",
+      "uf": "SP",
+      "endereco": "Av. Pres. Kennedy, 1876, Vila Guilhermina",
+      "carregar": false
+    },
+    {
       "id": "bairro-praia-grande",
       "rede": "carrefour",
       "nome": "Bairro Praia Grande",
       "cidade": "Praia Grande",
       "uf": "SP",
       "endereco": "Avenida Castelo Branco, Vila Guilhermina",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-660",
+      "rede": "atacadao",
+      "nome": "Atacadão Presidente Prudente Raposo",
+      "cidade": "Presidente Prudente",
+      "uf": "SP",
+      "endereco": "Rua José Palácio, S/N, Parque Cedral",
       "carregar": false
     },
     {
@@ -1087,6 +3031,33 @@
       "cidade": "Presidente Prudente",
       "uf": "SP",
       "endereco": "Avenida Salim Farah Maluf, 17, Uep3-S.2",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-678",
+      "rede": "atacadao",
+      "nome": "Atacadão Ribeirão Pires",
+      "cidade": "Ribeirão Pires",
+      "uf": "SP",
+      "endereco": "Av. Francisco Monteiro, 1701, Vila Fiorentino",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-626",
+      "rede": "atacadao",
+      "nome": "Atacadão Ribeirão Anhanguera",
+      "cidade": "Ribeirão Preto",
+      "uf": "SP",
+      "endereco": "Avenida Henri Nestlé, 100, Jardim Interlagos",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-641",
+      "rede": "atacadao",
+      "nome": "Atacadão Ribeirão Preto Via Norte",
+      "cidade": "Ribeirão Preto",
+      "uf": "SP",
+      "endereco": "Avenida Eduardo Andréia Matarazzo, 4015, Ipiranga",
       "carregar": false
     },
     {
@@ -1126,6 +3097,15 @@
       "carregar": false
     },
     {
+      "id": "atacadao-638",
+      "rede": "atacadao",
+      "nome": "Atacadão Rio Claro",
+      "cidade": "Rio Claro",
+      "uf": "SP",
+      "endereco": "Endereço não informado no site, SP",
+      "carregar": false
+    },
+    {
       "id": "bairro-salto",
       "rede": "carrefour",
       "nome": "Bairro Salto",
@@ -1135,12 +3115,39 @@
       "carregar": false
     },
     {
+      "id": "atacadao-948",
+      "rede": "atacadao",
+      "nome": "Atacadão Santa Barbara d’Oeste",
+      "cidade": "Santa Bárbara d’Oeste",
+      "uf": "SP",
+      "endereco": "Rua da Agricultura, 3650, Loteamento Industrial",
+      "carregar": false
+    },
+    {
       "id": "bairro-alphaville",
       "rede": "carrefour",
       "nome": "Bairro Alphaville",
       "cidade": "Santana de Parnaíba",
       "uf": "SP",
       "endereco": "Avenida Dr. Yojiro Takaoka, Tamboré",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-811",
+      "rede": "atacadao",
+      "nome": "Atacadão Santo André Capuava",
+      "cidade": "Santo André",
+      "uf": "SP",
+      "endereco": "Avenida dos Estados, 8500, Jardim Alzira Franco",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-636",
+      "rede": "atacadao",
+      "nome": "Atacadão Santo André Estado",
+      "cidade": "Santo André",
+      "uf": "SP",
+      "endereco": "Avenida dos Estados, 5200, Vila Metalúrgica",
       "carregar": false
     },
     {
@@ -1180,6 +3187,15 @@
       "carregar": false
     },
     {
+      "id": "atacadao-46",
+      "rede": "atacadao",
+      "nome": "Atacadão Santos",
+      "cidade": "Santos",
+      "uf": "SP",
+      "endereco": "Av. Nossa Senhora de Fátima, 298, Chico de Paula",
+      "carregar": false
+    },
+    {
       "id": "hiper-praiamar-shopping",
       "rede": "carrefour",
       "nome": "Hiper Praiamar Shopping",
@@ -1195,6 +3211,24 @@
       "cidade": "Santos",
       "uf": "SP",
       "endereco": "Av. Conselheiro Nébias, Boqueirão",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-682",
+      "rede": "atacadao",
+      "nome": "Atacadão São Bernardo do Campo Centro",
+      "cidade": "São Bernardo do Campo",
+      "uf": "SP",
+      "endereco": "Rua Marechal Deodoro, 2785, Centro",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-943",
+      "rede": "atacadao",
+      "nome": "Atacadão São Bernardo do Campo Piraporinha",
+      "cidade": "São Bernardo do Campo",
+      "uf": "SP",
+      "endereco": "Avenida Piraporinha, 837, Planalto",
       "carregar": false
     },
     {
@@ -1243,6 +3277,15 @@
       "carregar": false
     },
     {
+      "id": "atacadao-639",
+      "rede": "atacadao",
+      "nome": "Atacadão São Caetano do Sul",
+      "cidade": "São Caetano do Sul",
+      "uf": "SP",
+      "endereco": "Av. Guido Aliberti, 1285, Santo Antônio",
+      "carregar": false
+    },
+    {
       "id": "hiper-sao-caetano-do-sul",
       "rede": "carrefour",
       "nome": "Hiper São Caetano do Sul",
@@ -1258,6 +3301,15 @@
       "cidade": "São Caetano do Sul",
       "uf": "SP",
       "endereco": "Avenida Conde Francisco Matarazzo, 838, Fundação",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-735",
+      "rede": "atacadao",
+      "nome": "Atacadão São Carlos",
+      "cidade": "São Carlos",
+      "uf": "SP",
+      "endereco": "Rua Miguel Petroni, 5170, Loteamento Habitacional São Carlos I",
       "carregar": false
     },
     {
@@ -1279,6 +3331,15 @@
       "carregar": false
     },
     {
+      "id": "atacadao-949",
+      "rede": "atacadao",
+      "nome": "Atacadão São José do Rio Preto América",
+      "cidade": "São José do Rio Preto",
+      "uf": "SP",
+      "endereco": "Rua Silva Jardim, 4141, Vila Santa Cruz",
+      "carregar": false
+    },
+    {
       "id": "hiper-sao-jose-do-rio-preto",
       "rede": "carrefour",
       "nome": "Hiper São José do Rio Preto",
@@ -1297,6 +3358,33 @@
       "carregar": false
     },
     {
+      "id": "atacadao-744",
+      "rede": "atacadao",
+      "nome": "Atacadão SJ Campos Aquarius Dutra",
+      "cidade": "São José dos Campos",
+      "uf": "SP",
+      "endereco": "Av Deputado Benedito Matarazzo, 5601, Pq. Aquarius",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-737",
+      "rede": "atacadao",
+      "nome": "Atacadão SJ Campos JK",
+      "cidade": "São José dos Campos",
+      "uf": "SP",
+      "endereco": "Avenida Presidente Juscelino Kubitschek, 6005, Vila Industrial",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-813",
+      "rede": "atacadao",
+      "nome": "Atacadão SJ Campos Shopping",
+      "cidade": "São José dos Campos",
+      "uf": "SP",
+      "endereco": "Av. Andromeda, 227, Jd. Satelite",
+      "carregar": false
+    },
+    {
       "id": "hiper-sao-jose-dos-campos",
       "rede": "carrefour",
       "nome": "Hiper São José dos Campos",
@@ -1312,6 +3400,177 @@
       "cidade": "São José dos Campos",
       "uf": "SP",
       "endereco": "Avenida Cassiano Ricardo, 1993, Jardim Alvorada",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-269",
+      "rede": "atacadao",
+      "nome": "Atacadão Anchieta",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "endereco": "Av. Marginal Direita Anchieta km 11, S/N, Jardim Santa Cruz - Sacomã",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-226",
+      "rede": "atacadao",
+      "nome": "Atacadão Aricanduva",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "endereco": "Av. Aricanduva, 3600, Vila Califórnia",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-680",
+      "rede": "atacadao",
+      "nome": "Atacadão Cambuci",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "endereco": "Pc. Alberto Lion, Cambuci",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-698",
+      "rede": "atacadao",
+      "nome": "Atacadão Indianópolis",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "endereco": "Av. Jabaquara, 3063, Mirandópolis",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-229",
+      "rede": "atacadao",
+      "nome": "Atacadão Interlagos",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "endereco": "Avenida Interlagos, 4237, Interlagos",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-133",
+      "rede": "atacadao",
+      "nome": "Atacadão Ipiranga",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "endereco": "Rua do Manifesto, 931, Ipiranga",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-48",
+      "rede": "atacadao",
+      "nome": "Atacadão Itaquera",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "endereco": "Estrada do Pêssego, 100, Itaquera",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-120",
+      "rede": "atacadao",
+      "nome": "Atacadão Jacuí",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "endereco": "Avenida Dr. Custódio de Lima, 297 A, Parque Cruzeiro do Sul",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-697",
+      "rede": "atacadao",
+      "nome": "Atacadão Pacaembu",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "endereco": "R. James Holland, 668, Pacaembu",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-57",
+      "rede": "atacadao",
+      "nome": "Atacadão Parelheiros",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "endereco": "Avenida Senador Teotônio Vilela, 8030, Jardim São Rafael",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-937",
+      "rede": "atacadao",
+      "nome": "Atacadão Penha",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "endereco": "Av. Amador Bueno da Veiga, 2521, Penha de França",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-938",
+      "rede": "atacadao",
+      "nome": "Atacadão Pirituba",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "endereco": "Av. Mutinga,1300, Jardim Santo Elias",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-20",
+      "rede": "atacadao",
+      "nome": "Atacadão Santo Amaro",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "endereco": "Estrada M.Boi Mirim, 380, Pq Novo Santo Amaro",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-35",
+      "rede": "atacadao",
+      "nome": "Atacadão São Miguel",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "endereco": "Av. Marechal Tito, 2501, São Miguel Paulista",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-6",
+      "rede": "atacadao",
+      "nome": "Atacadão Taipas",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "endereco": "Avenida Raimundo Pereira de Magalhães, 11980, Jardim Pirituba",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-340",
+      "rede": "atacadao",
+      "nome": "Atacadão Tatuapé",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "endereco": "Av. SALIM FARAH MALUF, s/n, PARQUE SEVILHA",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-810",
+      "rede": "atacadao",
+      "nome": "Atacadão Vila Guilherme",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "endereco": "Av. Joaquina Ramalho, 340, Vila Guilherme",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-60",
+      "rede": "atacadao",
+      "nome": "Atacadão Vila Maria",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "endereco": "Avenida Morvan Dias de Figueiredo, 6157, Vila Maria",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-939",
+      "rede": "atacadao",
+      "nome": "Atacadão Villa Lobos",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "endereco": "Av. José Cesar de Oliveira, 500, Vila Leopoldina",
       "carregar": false
     },
     {
@@ -1576,12 +3835,30 @@
       "carregar": false
     },
     {
+      "id": "atacadao-644",
+      "rede": "atacadao",
+      "nome": "Atacadão São Vicente",
+      "cidade": "São Vicente",
+      "uf": "SP",
+      "endereco": "Avenida Penedo, 585, Catiapoã",
+      "carregar": false
+    },
+    {
       "id": "hiper-sao-vicente",
       "rede": "carrefour",
       "nome": "Hiper São Vicente",
       "cidade": "São Vicente",
       "uf": "SP",
       "endereco": "Avenida Prefeito José Monteiro, Jardim Independência",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-657",
+      "rede": "atacadao",
+      "nome": "Atacadão Sorocaba Campolim",
+      "cidade": "Sorocaba",
+      "uf": "SP",
+      "endereco": "Rodovia Raposo Tavares, S/N, Parque Campolim",
       "carregar": false
     },
     {
@@ -1612,12 +3889,48 @@
       "carregar": false
     },
     {
+      "id": "atacadao-736",
+      "rede": "atacadao",
+      "nome": "Atacadão Sumaré",
+      "cidade": "Sumaré",
+      "uf": "SP",
+      "endereco": "Rod. Virgínia Viel Campos Dall’Orto, S/N, Chácara Monte Alegre",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-732",
+      "rede": "atacadao",
+      "nome": "Atacadão Suzano",
+      "cidade": "Suzano",
+      "uf": "SP",
+      "endereco": "Rua Vereador João Batista Fitipaldi, 380, Vila Maluf",
+      "carregar": false
+    },
+    {
       "id": "drogaria-suzano",
       "rede": "carrefour",
       "nome": "Drogaria Suzano",
       "cidade": "Suzano",
       "uf": "SP",
       "endereco": "Avenida Vereador João Batista Fitipaldi, Vila Maluf",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-634",
+      "rede": "atacadao",
+      "nome": "Atacadão Taboão da Serra",
+      "cidade": "Taboão da Serra",
+      "uf": "SP",
+      "endereco": "Rodovia Régis Bittencourt, 759, Centro",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-653",
+      "rede": "atacadao",
+      "nome": "Atacadão Taubaté",
+      "cidade": "Taubaté",
+      "uf": "SP",
+      "endereco": "Avenida Dom Pedro I, 3060, Jardim Baronesa",
       "carregar": false
     },
     {
@@ -1639,12 +3952,39 @@
       "carregar": false
     },
     {
+      "id": "atacadao-743",
+      "rede": "atacadao",
+      "nome": "Atacadão Varzea Paulista",
+      "cidade": "Várzea Paulista",
+      "uf": "SP",
+      "endereco": "Av. Duque de Caxias, 1380, Jardim Promeca",
+      "carregar": false
+    },
+    {
       "id": "bairro-vinhedo",
       "rede": "carrefour",
       "nome": "Bairro Vinhedo",
       "cidade": "Vinhedo",
       "uf": "SP",
       "endereco": "Estrada da Boiada, Jardim Casa Verde",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-674",
+      "rede": "atacadao",
+      "nome": "Atacadão Araguaína",
+      "cidade": "Araguaína",
+      "uf": "TO",
+      "endereco": "Avenida Amazílio Correa Camargo Neto, 140, Residencial Camargo",
+      "carregar": false
+    },
+    {
+      "id": "atacadao-671",
+      "rede": "atacadao",
+      "nome": "Atacadão Palmas Rodoviária",
+      "cidade": "Palmas",
+      "uf": "TO",
+      "endereco": "1212 Sul Alameda Jandaia, S/N, Plano Diretor Sul",
       "carregar": false
     }
   ],

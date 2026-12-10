@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ofertas Carrefour e Sam's Club</title>
+<title>Ofertas Carrefour, Sam's Club e Atacadão</title>
 <style>
   :root {
     --fundo: #f5f6f8; --painel: #fff; --borda: #e2e5ea; --texto: #1d2230; --suave: #5d6576;
@@ -113,7 +113,7 @@
 </head>
 <body>
 <header>
-  <h1>Ofertas Carrefour e Sam's Club</h1>
+  <h1>Ofertas Carrefour, Sam's e Atacadão</h1>
   <button class="btn primario" id="btnLojas" type="button">Lojas…</button>
   <span class="meta" id="meta"></span>
   <input type="search" id="busca" placeholder="Buscar produto ou marca (ex.: cerveja lata, omo, picanha)" autocomplete="off">
@@ -126,8 +126,8 @@
       <div id="lojas"></div>
       <div class="ajuda">Nenhuma marcada = todas. Cada produto aparece uma vez, com o menor preço entre as lojas marcadas.</div>
       <div id="duasRedesBox">
-        <label><input type="checkbox" id="duasRedes"> Só produtos do Carrefour e do Sam's <span class="ajuda" style="margin:0" id="qtdDuasRedes"></span></label>
-        <div class="ajuda" style="padding-left:24px">O mesmo produto (mesmo código de barras) nas duas redes, para comparar lado a lado.</div>
+        <label><input type="checkbox" id="duasRedes"> Só produtos em mais de uma rede <span class="ajuda" style="margin:0" id="qtdDuasRedes"></span></label>
+        <div class="ajuda" style="padding-left:24px">O mesmo produto (mesmo código de barras) em duas ou mais redes, para comparar lado a lado.</div>
       </div>
     </div>
 
@@ -259,7 +259,6 @@
   let sel = new Set();
   const CHAVE_UF = 'carrefour-ofertas:uf';
   const CHAVE_REDE = 'carrefour-ofertas:rede';
-  const NOME_REDE = { carrefour: 'Carrefour', sams: "Sam's Club" };
   const minDe = (l) => info.minPorLoja[l.rede] ?? info.minPorLoja.carrefour;
 
   function lista(v) {
@@ -273,15 +272,15 @@
     corpo.innerHTML = `
       ${falhou ? `<p class="erro">A última varredura parou (${esc(quando(v.fim))}).</p><pre>${esc(v.log.slice(-8).join('\n'))}</pre>
         ${info.temProgresso ? '<p><button class="btn primario" type="button" id="dlgContinuar">Continuar de onde parou</button></p>' : ''}` : ''}
-      <p class="ajuda" style="margin-top:0">Marque as lojas que quer comparar, do Carrefour e do Sam's Club. As novas são lidas do site
-        (~${info.minPorLoja.carrefour} min cada loja Carrefour, ~${info.minPorLoja.sams} min cada clube Sam's), as já carregadas ficam como estão
-        e as desmarcadas saem da tela. Com as duas redes, o mesmo produto aparece lado a lado (pelo código de barras).
+      <p class="ajuda" style="margin-top:0">Marque as lojas que quer comparar, do Carrefour, do Sam's Club e do Atacadão. As novas são lidas do site
+        (~${info.minPorLoja.carrefour} min cada loja Carrefour, ~${info.minPorLoja.sams} min cada clube Sam's, ~${info.minPorLoja.atacadao} min cada Atacadão), as já carregadas ficam como estão
+        e as desmarcadas saem da tela. Com mais de uma rede, o mesmo produto aparece lado a lado (pelo código de barras).
         Preços do Sam's são para sócios.</p>
       <h3>Escolhidas</h3>
       <div class="atalhos" id="dlgEscolhidas"></div>
       <h3>Lojas</h3>
       <div class="linha">
-        <select id="dlgRede" style="flex:0 0 150px">${[['', 'As duas redes'], ['carrefour', 'Carrefour'], ['sams', "Sam's Club"]].map(([v, t]) =>
+        <select id="dlgRede" style="flex:0 0 150px">${[['', 'Todas as redes'], ['carrefour', 'Carrefour'], ['sams', "Sam's Club"], ['atacadao', 'Atacadão']].map(([v, t]) =>
           `<option value="${v}" ${v === (localStorage.getItem(CHAVE_REDE) ?? '') ? 'selected' : ''}>${t}${v ? ` (${info.lojas.filter((l) => l.tipo === 'loja' && !l.soManter && l.rede === v).length})` : ''}</option>`).join('')}</select>
         <select id="dlgUf" style="flex:0 0 190px"><option value="">Todos os estados (${info.lojas.filter((l) => !l.soManter && l.tipo === 'loja').length})</option>
           ${ufs.map((uf) => `<option value="${uf}" ${uf === ufInicial ? 'selected' : ''}>${uf} — ${contagem(uf)} loja${contagem(uf) > 1 ? 's' : ''}</option>`).join('')}</select>
@@ -293,7 +292,7 @@
       <div class="linha"><input type="text" id="dlgCep" inputmode="numeric" placeholder="00000-000" maxlength="9"><button class="btn" type="button" id="dlgAddCep" style="flex:0;white-space:nowrap">Adicionar CEP</button></div>
       <h3>Opções</h3>
       <label><input type="checkbox" id="dlgAtualizar"> Ler de novo as já carregadas (preços de hoje)</label>
-      <label><input type="checkbox" id="dlgComparar" checked> Comparar com o preço sem CEP, sem loja escolhida (alguns minutos a mais por rede)</label>
+      <label><input type="checkbox" id="dlgComparar" checked> Comparar com o preço sem CEP, sem loja escolhida (Carrefour e Sam's; alguns minutos a mais por rede)</label>
       <div class="dlg-rodape"><span class="resumo" id="dlgResumo"></span><button class="btn primario" type="button" id="dlgCarregar">Carregar</button></div>`;
     if (!ufs.includes(q('#dlgUf').value)) q('#dlgUf').value = '';
     corpo.onchange = (e) => {
@@ -391,7 +390,7 @@
     const redesLidas = [...new Set(lidas.map((l) => l.rede))];
     const redesFinal = new Set([...ler, ...manter].map((id) => porId.get(id)?.rede).filter(Boolean));
     const min = !lidas.length ? 0 : lidas.reduce((s, l) => s + minDe(l), 0)
-      + (comparar ? redesLidas.reduce((s, r) => s + (info.minPorLoja[r] ?? 7), 0) : 0)
+      + (comparar ? redesLidas.filter((r) => r !== 'atacadao').reduce((s, r) => s + (info.minPorLoja[r] ?? 7), 0) : 0)
       + (redesFinal.size > 1 && !info.eansGuardados ? 7 : 0);
     const partes = [];
     if (ler.length) partes.push(`<b>Lê ${ler.length} loja${ler.length > 1 ? 's' : ''}</b> (~${min < 60 ? `${min} min` : `${Math.floor(min / 60)} h ${min % 60} min`})`);
@@ -637,7 +636,7 @@ function filtrar() {
     : r._tipos.has(t);
   const passa = (r) => {
     if (E.soDisponiveis && !r.disponivel) return false;
-    if (E.soCarrefour && r.vendedor && !/carrefour|sam\W?s/i.test(r.vendedor)) return false;
+    if (E.soCarrefour && r.vendedor && !/carrefour|sam\W?s|atacad/i.test(r.vendedor)) return false;
     if (min != null && (r.preco ?? 0) < min) return false;
     if (max != null && (r.preco ?? Infinity) > max) return false;
     if (E.descMin > 0 && r.descontoEfetivoPct < E.descMin) return false;
@@ -774,7 +773,7 @@ function renderAtivos() {
   if (E.departamento) c.push(['departamento', [E.departamento, E.categoria, E.subcategoria].filter(Boolean).join(' › ')]);
   if (E.marca) c.push(['marca', `Marca: ${E.marca}`]);
   if (E.precoMin !== '' || E.precoMax !== '') c.push(['preco', `R$ ${E.precoMin || '0'} – ${E.precoMax || '∞'}`]);
-  if (E.duasRedes && VARIAS_REDES) c.push(['duasRedes', "Carrefour e Sam's"]);
+  if (E.duasRedes && VARIAS_REDES) c.push(['duasRedes', 'Em mais de uma rede']);
   const combinar = E.tipos.length >= 2
     ? `<span class="combinar">Combinar os tipos de oferta:<span class="seg">${[['ou', 'OU'], ['e', 'E']].map(([v, t]) =>
         `<button data-modo="${v}" class="${E.modoTipo === v ? 'ativo' : ''}">${t}</button>`).join('')}</span></span>`
@@ -879,7 +878,7 @@ const ATALHOS = [
   ['Mais barato que sem CEP', { tipos: ['regional'], ordem1: 'descRegional' }],
   ['Maior economia em R$', { tipos: ['desconto'], ordem1: 'economia' }],
   ...(VARIAS ? [['Mais barato que nas outras lojas', { tipos: ['lojas'], ordem1: 'descLojas' }]] : []),
-  ...(VARIAS_REDES ? [["Carrefour × Sam's", { duasRedes: true, tipos: ['lojas'], ordem1: 'descLojas' }]] : []),
+  ...(VARIAS_REDES ? [['Comparar redes', { duasRedes: true, tipos: ['lojas'], ordem1: 'descLojas' }]] : []),
 ];
 $('#atalhos').innerHTML = ATALHOS.map(([n], i) => `<button class="chip" data-i="${i}">${esc(n)}</button>`).join('');
 $('#atalhos').addEventListener('click', (e) => {

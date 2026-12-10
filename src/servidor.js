@@ -2,8 +2,8 @@
 // Servidor local da tela: npm start → http://localhost:3210
 //
 // Serve a tela com os dados atuais e deixa escolher as lojas pela própria
-// tela (botão "Lojas"): lista as lojas de retirada do Carrefour e os clubes do
-// Sam's Club do Brasil todo (e aceita CEPs de entrega do Carrefour), e
+// tela (botão "Lojas"): lista as lojas de retirada do Carrefour, os clubes do
+// Sam's Club e as lojas do Atacadão do Brasil todo (e aceita CEPs de entrega do Carrefour), e
 // "Carregar" roda src/varrer.js com as novas, mantendo
 // as que já estavam carregadas. Uma varredura por vez. Só escuta em 127.0.0.1.
 
@@ -26,7 +26,7 @@ const ARQUIVO = join(DADOS, 'produtos.json');
 const PROGRESSO = join(DADOS, 'progresso.json');
 const PORTA = Number(process.env.PORTA || 3210);
 // Estimativas mostradas na tela, em minutos por loja (e pela passada sem CEP).
-const MIN_POR_LOJA = { carrefour: 7, sams: 2 };
+const MIN_POR_LOJA = { carrefour: 7, sams: 2, atacadao: 4 };
 
 const lerJson = async (f, padrao) => (existsSync(f) ? JSON.parse(await readFile(f, 'utf8')) : padrao);
 const lerDados = async () => (existsSync(ARQUIVO) ? converterAntigo(await lerJson(ARQUIVO)) : null);
@@ -67,7 +67,7 @@ function iniciarVarredura(argumentos, descricao) {
 }
 
 // ---------- rotas ----------
-// Todas as lojas (Carrefour e Sam's) + os locais já carregados (lojas e CEPs).
+// Todas as lojas (Carrefour, Sam's e Atacadão) + os locais já carregados (lojas e CEPs).
 async function apiLojas() {
   const todas = await lojasDoSite();
   const dados = await lerDados();

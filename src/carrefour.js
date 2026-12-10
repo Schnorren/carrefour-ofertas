@@ -33,6 +33,15 @@ export const REDES = {
       '59010000', '60010000', '70040000', '38400000', '86010000', '66010000', '69005000',
     ],
   },
+  // Outra plataforma: o cliente próprio está em atacadao.js.
+  atacadao: {
+    id: 'atacadao',
+    nome: 'Atacadão',
+    base: 'https://www.atacadao.com.br',
+    vtex: 'atacadaobr',
+    // Sem loja escolhida o site mostra quase nada: não há preço sem CEP.
+    semPrecoSemCep: true,
+  },
 };
 
 /** Rede de uma loja ou produto salvo (os antigos, sem `rede`, são do Carrefour). */
